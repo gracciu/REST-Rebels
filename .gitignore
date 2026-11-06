@@ -7,15 +7,38 @@ build/
 
 # Environment variables
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+
+# Database lokal
+# api/database.sqlite tetap dilacak Git karena sudah tercatat sebelum aturan ini.
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
 
 # Logs
+logs/
 *.log
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# Editor
-.vscode/node_modules/
-.env
-database.sqlite
+# File lokal
+*.local
+*.tmp
+
+# Editor dan sistem operasi
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Postman
 .postman/
