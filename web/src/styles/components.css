@@ -17,7 +17,11 @@
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s var(--ease-out);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 .btn svg {
@@ -44,18 +48,22 @@
 .btn--primary {
   background: var(--color-primary-600);
   color: #fff;
+  box-shadow: 0 1px 2px rgb(37 99 235 / 30%);
 }
 .btn--primary:hover:not(:disabled) {
   background: var(--color-primary-700);
+  box-shadow: 0 6px 14px -6px rgb(37 99 235 / 55%);
 }
 
 .btn--secondary {
   background: var(--color-bg-surface);
   border-color: var(--color-border-strong);
   color: var(--color-text-primary);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
 }
 .btn--secondary:hover:not(:disabled) {
-  background: var(--color-bg-subtle);
+  background: var(--color-row-hover);
+  border-color: #94a3b8;
 }
 
 .btn--danger {
@@ -64,6 +72,7 @@
 }
 .btn--danger:hover:not(:disabled) {
   background: var(--color-error-text);
+  box-shadow: 0 6px 14px -6px rgb(220 38 38 / 55%);
 }
 
 .btn--success {
@@ -72,6 +81,7 @@
 }
 .btn--success:hover:not(:disabled) {
   background: var(--color-success-text);
+  box-shadow: 0 6px 14px -6px rgb(22 163 74 / 55%);
 }
 
 .btn--ghost {
@@ -104,12 +114,15 @@
   height: 32px;
   display: inline-grid;
   place-items: center;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   border: 1px solid var(--color-border-default);
   background: var(--color-bg-surface);
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s var(--ease-out);
+}
+.icon-btn:active:not(:disabled) {
+  transform: scale(0.94);
 }
 .icon-btn--default {
   color: var(--color-text-muted);
@@ -123,9 +136,22 @@
 .icon-btn--success {
   color: var(--color-success);
 }
-.icon-btn:hover:not(:disabled) {
-  background: var(--color-bg-subtle);
-  border-color: var(--color-border-strong);
+.icon-btn--default:hover:not(:disabled) {
+  background: var(--color-primary-50);
+  border-color: #bfdbfe;
+  color: var(--color-primary-600);
+}
+.icon-btn--danger:hover:not(:disabled) {
+  background: var(--color-error-soft);
+  border-color: #fecaca;
+}
+.icon-btn--warning:hover:not(:disabled) {
+  background: var(--color-warning-soft);
+  border-color: #fde68a;
+}
+.icon-btn--success:hover:not(:disabled) {
+  background: var(--color-success-soft);
+  border-color: #bbf7d0;
 }
 .icon-btn:disabled {
   opacity: 0.5;
@@ -145,6 +171,7 @@
   gap: 6px;
   padding: 4px 10px;
   border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px rgb(15 23 42 / 5%);
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
@@ -205,10 +232,10 @@
 
 /* ---------- StatCard ---------- */
 .stat-card {
-  padding: 24px 24px 16px;
+  padding: 20px 20px 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 .stat-card__top {
   display: flex;
@@ -216,9 +243,9 @@
   gap: 16px;
 }
 .stat-card__icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -255,8 +282,12 @@
   font-size: 28px;
   line-height: 34px;
   font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
 }
 .stat-card__caption {
+  padding-top: 12px;
+  border-top: 1px solid var(--color-bg-subtle);
   font-size: 13px;
   line-height: 18px;
   color: var(--color-text-muted);
@@ -310,12 +341,17 @@
   height: var(--control-height);
   padding: 0 12px;
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--color-bg-surface);
   font-size: 14px;
   line-height: 20px;
   color: var(--color-text-primary);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.input:hover:not(:disabled, [readonly], :focus, :focus-within),
+.search-input:hover:not(:focus-within) {
+  border-color: #94a3b8;
 }
 
 .input::placeholder {
@@ -358,6 +394,48 @@ input[type='date'].input {
 input[type='date'].input::-webkit-calendar-picker-indicator {
   cursor: pointer;
   opacity: 0.6;
+}
+
+/* Input tanggal DD/MM/YYYY */
+.date-input {
+  position: relative;
+}
+.date-input .input {
+  padding-right: 42px;
+}
+.date-input__button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.date-input__button:hover:not(:disabled) {
+  background: var(--color-primary-50);
+  color: var(--color-primary-600);
+}
+.date-input__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+/* Hanya penentu posisi date picker bawaan; tidak terlihat dan tidak menerima klik. */
+.date-input__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .radio-group {
@@ -409,8 +487,9 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   height: var(--control-height);
   padding: 0 12px;
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--color-bg-surface);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 .search-input:focus-within {
   border-color: var(--color-primary-600);
@@ -487,6 +566,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   overflow-y: auto;
   margin: 0;
   padding: 4px;
+  animation: pop-in 0.14s var(--ease-out);
   list-style: none;
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border-default);
@@ -580,6 +660,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 }
 .info-note {
   background: var(--color-primary-50);
+  box-shadow: inset 0 0 0 1px #dbeafe;
   color: var(--color-primary-700);
 }
 .info-note svg,
@@ -587,7 +668,8 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   flex-shrink: 0;
 }
 .alert--error {
-  background: var(--color-error-soft);
+  background: #fef2f2;
+  box-shadow: inset 0 0 0 1px #fecaca;
   color: var(--color-error-text);
   font-weight: 600;
 }
@@ -595,6 +677,8 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 /* ---------- Tabel ---------- */
 .table-wrap {
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
 }
 
 .table {
@@ -606,7 +690,8 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 
 .table th {
   height: 44px;
-  background: var(--color-bg-subtle);
+  background: var(--color-row-hover);
+  border-block: 1px solid var(--color-border-default);
   padding: 0 8px 0 16px;
   text-align: left;
   font-size: 12px;
@@ -625,6 +710,19 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   vertical-align: middle;
 }
 
+/* Tepi tabel sejajar dengan isi kartu (24 px). */
+.table th:first-child,
+.table td:first-child {
+  padding-left: 24px;
+}
+.table th:last-child,
+.table td:last-child {
+  padding-right: 24px;
+}
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
 .table--tall {
   /* Tabel janji temu: 7 kolom, digulir horizontal di layar sempit */
   min-width: 980px;
@@ -641,11 +739,11 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 }
 
 .table tbody tr {
-  transition: background-color 0.12s ease;
+  transition: background-color 0.14s ease;
 }
 
 .table tbody tr:hover {
-  background: #fbfcfe;
+  background: var(--color-row-hover);
 }
 
 .cell-main {
@@ -699,9 +797,11 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   height: 32px;
   border-radius: var(--radius-sm);
   background: var(--color-primary-50);
+  box-shadow: inset 0 0 0 1px #dbeafe;
   color: var(--color-primary-600);
   font-size: 15px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .table-toolbar {
@@ -722,7 +822,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 .toolbar-field {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 6px;
 }
 
 .toolbar-field__label {
@@ -739,6 +839,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 24px;
+  border-top: 1px solid var(--color-border-default);
   flex-wrap: wrap;
 }
 .pagination__info {
@@ -752,7 +853,8 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   min-width: 32px;
   height: 32px;
   padding: 0 8px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
   border: 1px solid var(--color-border-default);
   background: var(--color-bg-surface);
   color: var(--color-text-muted);
@@ -762,7 +864,9 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   cursor: pointer;
 }
 .pagination__btn:hover:not(:disabled):not(.is-active) {
-  background: var(--color-bg-subtle);
+  background: var(--color-primary-50);
+  border-color: #bfdbfe;
+  color: var(--color-primary-600);
 }
 .pagination__btn.is-active {
   background: var(--color-primary-600);
@@ -818,19 +922,21 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   gap: 8px;
 }
 .state__icon {
-  width: 88px;
-  height: 88px;
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 .state__icon--neutral {
   background: var(--color-neutral-soft);
+  box-shadow: 0 0 0 8px rgb(241 245 249 / 50%);
   color: var(--color-text-subtle);
 }
 .state__icon--error {
   background: var(--color-error-soft);
+  box-shadow: 0 0 0 8px rgb(254 226 226 / 45%);
   color: var(--color-error);
 }
 .state__title {
@@ -853,7 +959,8 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   display: grid;
   place-items: center;
   padding: 16px;
-  animation: fade-in 0.15s ease;
+  backdrop-filter: blur(2px);
+  animation: fade-in 0.18s ease;
 }
 .modal {
   width: 100%;
@@ -862,7 +969,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   background: var(--color-bg-surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-modal);
-  animation: pop-in 0.15s ease;
+  animation: pop-in 0.2s var(--ease-out);
 }
 .modal__header {
   display: flex;
@@ -883,6 +990,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   border-radius: var(--radius-sm);
   cursor: pointer;
   display: grid;
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 .modal__close:hover {
   background: var(--color-bg-subtle);
@@ -994,10 +1102,11 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   gap: 12px;
   padding: 16px 16px 16px 20px;
   background: var(--color-bg-surface);
-  border-radius: 10px;
+  border: 1px solid var(--color-border-default);
+  border-radius: 12px;
   box-shadow: var(--shadow-modal);
   overflow: hidden;
-  animation: slide-in 0.2s ease;
+  animation: slide-in 0.24s var(--ease-out);
 }
 .toast::before {
   content: '';

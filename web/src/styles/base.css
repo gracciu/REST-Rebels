@@ -41,6 +41,10 @@ a {
   text-decoration: none;
 }
 
+::selection {
+  background: rgb(37 99 235 / 18%);
+}
+
 :focus-visible {
   outline: 2px solid var(--color-primary-600);
   outline-offset: 2px;
@@ -51,6 +55,7 @@ a {
   font-size: 24px;
   line-height: 32px;
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 .text-heading-card {
   font-size: 16px;
@@ -82,6 +87,15 @@ a {
 }
 .text-subtle {
   color: var(--color-text-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .sr-only {

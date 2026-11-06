@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { X } from 'lucide-react';
+import { MedicareLogo } from '../ui/MedicareLogo';
 import { NAV_ITEMS } from './navItems';
 
 interface SidebarProps {
@@ -14,7 +15,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
       <aside className={`sidebar${open ? ' is-open' : ''}`} aria-label="Navigasi utama">
         <div className="sidebar__brand">
           <div className="sidebar__logo">
-            <img src="/medicare-logo.png" alt="Logo MediCare" />
+            <MedicareLogo />
           </div>
           <div className="sidebar__brand-text">
             <span className="sidebar__brand-name">MediCare</span>

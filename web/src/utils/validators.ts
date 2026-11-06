@@ -1,7 +1,7 @@
 import type { AppointmentInput } from '../types/appointment';
 import type { DoctorInput } from '../types/doctor';
 import type { PatientInput } from '../types/patient';
-import { todayIso } from './format';
+import { isValidIsoDate, todayIso } from './format';
 
 /** Aturan validasi di sisi Web — selaras dengan validasi API agar pesan muncul sebelum request dikirim. */
 export type FieldErrors<T> = Partial<Record<keyof T, string>>;
@@ -16,6 +16,7 @@ export function validatePatient(p: PatientInput): FieldErrors<PatientInput> {
   else if (name.length < 3 || name.length > 100) e.name = 'Nama pasien harus 3–100 karakter';
   if (!p.gender) e.gender = 'Jenis kelamin wajib dipilih';
   if (!p.birth_date) e.birth_date = 'Tanggal lahir wajib diisi';
+  else if (!isValidIsoDate(p.birth_date)) e.birth_date = 'Tanggal lahir tidak valid (format: dd/mm/yyyy)';
   else if (p.birth_date > todayIso()) e.birth_date = 'Tanggal lahir tidak boleh melebihi hari ini';
   // REST API saat ini mewajibkan nomor HP pasien.
   if (!p.phone.trim()) e.phone = 'Nomor HP wajib diisi';

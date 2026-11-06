@@ -4,6 +4,7 @@ import { CalendarPlus, CircleX, RefreshCw, SearchX } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
+import { DateInput } from '../components/ui/DateInput';
 import { Select } from '../components/ui/Select';
 import { Pagination } from '../components/ui/Pagination';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
@@ -15,7 +16,7 @@ import { useToast } from '../context/useToast';
 import { appointmentService } from '../services/appointmentService';
 import { doctorService } from '../services/doctorService';
 import type { Appointment, AppointmentStatus } from '../types/appointment';
-import { STATUS_OPTIONS, todayIso } from '../utils/format';
+import { STATUS_OPTIONS, isValidIsoDate, todayIso } from '../utils/format';
 import { errorMessage } from '../utils/apiErrors';
 
 /** Janji Temu (HF-09): daftar janji temu dengan filter tanggal, status, dan dokter. */
@@ -23,6 +24,8 @@ export function DaftarJanjiTemu() {
   const navigate = useNavigate();
   const { showToast } = useToast();
   const [date, setDate] = useState(todayIso());
+  // Teks di kolom tanggal. Filter baru diterapkan saat tanggal lengkap atau dikosongkan.
+  const [dateInput, setDateInput] = useState(todayIso());
   const [status, setStatus] = useState<AppointmentStatus | ''>('');
   const [doctorId, setDoctorId] = useState<number | ''>('');
 
@@ -40,10 +43,19 @@ export function DaftarJanjiTemu() {
   const [toCancel, setToCancel] = useState<Appointment | null>(null);
   const [cancelling, setCancelling] = useState(false);
 
-  const isDefault = date === todayIso() && status === '' && doctorId === '';
+  const isDefault = dateInput === todayIso() && status === '' && doctorId === '';
+
+  function onDateChange(value: string) {
+    setDateInput(value);
+    if (value === '' || isValidIsoDate(value)) {
+      setDate(value);
+      setPage(1);
+    }
+  }
 
   function resetFilter() {
     setDate(todayIso());
+    setDateInput(todayIso());
     setStatus('');
     setDoctorId('');
     setPage(1);
@@ -123,16 +135,7 @@ export function DaftarJanjiTemu() {
             <label className="toolbar-field__label" htmlFor="filter-date">
               Tanggal
             </label>
-            <input
-              id="filter-date"
-              type="date"
-              className="input"
-              value={date}
-              onChange={(e) => {
-                setDate(e.target.value);
-                setPage(1);
-              }}
-            />
+            <DateInput id="filter-date" value={dateInput} onChange={onDateChange} />
           </div>
           <div className="toolbar-field toolbar-field--status">
             <label className="toolbar-field__label" htmlFor="filter-status">

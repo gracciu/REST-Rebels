@@ -8,6 +8,30 @@ export function formatDate(iso: string | null | undefined): string {
   return y && m && d ? `${d}/${m}/${y}` : iso;
 }
 
+/** True bila teks berformat YYYY-MM-DD dan tanggalnya benar-benar ada di kalender. */
+export function isValidIsoDate(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return false;
+  const [y, m, d] = match.slice(1).map(Number);
+  const date = new Date(0);
+  date.setUTCFullYear(y, m - 1, d);
+  return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
+}
+
+/** Hanya angka, dengan garis miring otomatis: 14032000 → 14/03/2000 */
+export function maskDateInput(value: string): string {
+  const digits = value.replace(/\D/g, '').slice(0, 8);
+  return [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4)].filter(Boolean).join('/');
+}
+
+/** DD/MM/YYYY → YYYY-MM-DD; null bila belum lengkap atau tanggalnya tidak ada. */
+export function displayToIso(value: string): string | null {
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
+  if (!match) return null;
+  const iso = `${match[3]}-${match[2]}-${match[1]}`;
+  return isValidIsoDate(iso) ? iso : null;
+}
+
 /** Tanggal hari ini (zona waktu perangkat) dalam format YYYY-MM-DD */
 export function todayIso(): string {
   const d = new Date();

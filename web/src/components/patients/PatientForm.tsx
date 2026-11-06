@@ -5,6 +5,7 @@ import { hasErrors, validatePatient, type FieldErrors } from '../../utils/valida
 import { todayIso } from '../../utils/format';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
+import { DateInput } from '../ui/DateInput';
 import { FormField } from '../ui/FormField';
 import { describedBy } from '../../utils/aria';
 import { Alert } from '../ui/Alert';
@@ -111,13 +112,11 @@ export function PatientForm({ mode, initialValues, medicalRecordNo, onSubmit, on
           </fieldset>
 
           <FormField id="birth_date" label="Tanggal Lahir" required error={errors.birth_date}>
-            <input
+            <DateInput
               id="birth_date"
-              type="date"
-              className="input"
               max={todayIso()}
               value={values.birth_date}
-              onChange={(e) => update('birth_date', e.target.value)}
+              onChange={(value) => update('birth_date', value)}
               {...describedBy('birth_date', errors.birth_date)}
             />
           </FormField>

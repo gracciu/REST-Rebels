@@ -7,6 +7,7 @@ import { hasErrors, validateAppointment, type FieldErrors } from '../../utils/va
 import { todayIso } from '../../utils/format';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
+import { DateInput } from '../ui/DateInput';
 import { FormField } from '../ui/FormField';
 import { describedBy } from '../../utils/aria';
 import { InfoNote } from '../ui/InfoNote';
@@ -122,14 +123,12 @@ export function AppointmentForm({
             hint="Tidak boleh sebelum hari ini"
             error={errors.appointment_date}
           >
-            <input
+            <DateInput
               id="appointment_date"
-              type="date"
-              className="input"
               min={mode === 'create' ? todayIso() : undefined}
               value={values.appointment_date}
               disabled={locked}
-              onChange={(e) => update('appointment_date', e.target.value)}
+              onChange={(value) => update('appointment_date', value)}
               {...describedBy('appointment_date', errors.appointment_date, 'hint')}
             />
           </FormField>
