@@ -76,7 +76,7 @@ const createPatient = async (req, res) => {
 };
 
 /* =========================================================
-     PUT /api/patients/:name — update data pasien
+     PUT /api/patients/:id — update data pasien
  * ========================================================= */
 const updatePatient = async (req, res) => {
   try {
@@ -104,7 +104,7 @@ const updatePatient = async (req, res) => {
 };
 
 /* =========================================================
- *  DELETE /api/patients/:name — hapus data pasien
+ *  DELETE /api/patients/:id — hapus data pasien
  * ========================================================= */
 const deletePatient = async (req, res) => {
   try {

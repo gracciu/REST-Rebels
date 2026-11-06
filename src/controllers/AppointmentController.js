@@ -95,7 +95,7 @@ const updateAppointment = async (req, res) => {
 };
 
 /* =========================================================
- *  DELETE /api/Appointment/:id — hapus janji temu
+    DELETE /api/Appointment/:id — hapus janji temu
  * ========================================================= */
 const deleteAppointment = async (req, res) => {
   try {

@@ -17,8 +17,8 @@ const findAllAppointments = async () => {
   return await dbAll(query);
 };
 
-/* =============== READ (ById / ByQueue) =============== */
-// DITAMBAHKAN: Fungsi ini sangat penting untuk mendukung return setelah CREATE atau UPDATE
+/* =============== READ (ById) =============== */
+
 const findAppointmentById = async (id) => {
   const query = `
     SELECT appointments.id AS Queue,

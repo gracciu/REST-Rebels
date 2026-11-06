@@ -23,7 +23,7 @@ const getAllDoctors = async (req, res) => {
 };
 
 /* =========================================================
-   GET /api/doctors/:name — ambil satu data dokter
+   GET /api/doctors/:id — ambil satu data dokter
  * ========================================================= */
 const getDoctorById = async (req, res) => {
   try {
