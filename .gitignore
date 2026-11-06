@@ -15,4 +15,7 @@ build/
 npm-debug.log*
 
 # Editor
-.vscode/
+.vscode/node_modules/
+.env
+database.sqlite
+.postman/
