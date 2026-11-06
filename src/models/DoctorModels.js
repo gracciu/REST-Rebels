@@ -3,84 +3,75 @@ const { dbRun, dbGet, dbAll } = require('../middlewares_helpers/sqlite3_helpers'
 /* =============== READ (all) =============== */
 const findAllDoctors = async () =>{
     const query = `
-    SELECT id, name, specialization, phone,
-           CASE 
-             WHEN is_active = 1 THEN 'Aktif'
-             ELSE 'Tidak Aktif'
-           END AS status
+    SELECT id, name, email, phone,str_number
     FROM doctors 
     ORDER BY id DESC
   `;
   return await dbAll(query);
 };
 
-/* =============== READ (by name) =============== */
-const findDoctorByname = async (name) => 
-{const query = `SELECT id, name, specialization, phone,
-           CASE 
-             WHEN is_active = 1 THEN 'Aktif'
-             ELSE 'Tidak Aktif'
-           END AS status
+/* =============== READ (by id) =============== */
+// UBAH/TAMBAH: Fungsi pencarian utama sekarang menggunakan ID
+const findDoctorById = async (id) => {
+  const query = `
+    SELECT id, name, email, phone, str_number
     FROM doctors 
     WHERE id = ?
   `;
-  return await dbGet(query, [name]);
+  return await dbGet(query, [id]);
 };
 
-/* =============== CREATE =============== */
+/* ======== CREATE Akun Baru =============== */
 const createDoctor = async (body) => {
   const query = `
-    INSERT INTO doctors (name, specialization, phone, is_active)
-    VALUES (?, ?, ?, ?)
+    INSERT INTO doctors (id,name, email, phone, str_number)
+    VALUES (?, ?, ?, ?, ?)
   `;
 
-  const statusValue = body.status === "Tidak Aktif" ? 0 : 1;
   const values = [
+    body.id,
     body.name,
-    body.specialization,
+    body.email,
     body.phone ?? null,
-    statusValue
+    body.str_number
   ];
 
-  const { lastID } = await dbRun(query, values);
-  return await findDoctorById(lastID);
+  await dbRun(query, values);
+  return await findDoctorById(body.id);
 };
 
-/* =============== UPDATE =============== */
-const updateDoctor = async (name, body) => {
-  const existing = await findDoctorByname(name);
+/* ======== UPDATE Data Dokter =============== */
+const updateDoctor = async (id, body) => {
+  const existing = await findDoctorById(id);
   if (!existing) return null;
 
   const query = `
     UPDATE doctors
-    SET name = ?, specialization = ?, phone = ?, is_active = ?
+    SET name = ?, email = ?, phone = ?, str_number = ?, 
+        updated_at = CURRENT_TIMESTAMP
     WHERE id = ?
   `;
-   let statusValue = existing.status === 'Aktif' ? 1 : 0;
-  if (body.status !== undefined) {
-    statusValue = body.status === 'Aktif' ? 1 : 0;
-  }
-  const values = [
-    body.name ?? existing.name,
-    body.specialization ?? existing.specialization,
+  const values =
+   [
+    body.name ?? existing.name, 
+    body.email ?? existing.email,
     body.phone ?? existing.phone,
-    statusValue,
-    id
-  ];
-
+    body.str_number !== undefined ? body.str_number : existing.str_number,
+    id 
+  ]
   await dbRun(query, values);
-  return await findDoctorByname(name);
+  return await findDoctorById(id);
 };
 
 /* =============== DELETE =============== */
-const deleteDoctor = async (name) => {
-  const { changes } = await dbRun('DELETE FROM doctors WHERE name = ?', [name]);
+const deleteDoctor = async (id) => {
+  const { changes } = await dbRun('DELETE FROM doctors WHERE name = ?', [id]);
   return changes > 0;
 };
 
 module.exports = {
   findAllDoctors,
-  findDoctorByname,
+  findDoctorById,
   createDoctor,
   updateDoctor,
   deleteDoctor

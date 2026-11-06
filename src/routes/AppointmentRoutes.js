@@ -1,11 +1,10 @@
 const express = require('express');
 const router = express.Router();
-const appointmentController = require('../controllers/appointmentController');
+const appointmentController = require('../controllers/AppointmentController');
 
 router.get('/', appointmentController.getAllAppointments);
-router.get('/:id', appointmentController.getAppointmentById);
+router.get('/filter', appointmentController.getFilteredAppointments);
 router.post('/', appointmentController.createAppointment);
-router.post('/bulk', appointmentController.bulkCreateAppointments);
 router.put('/:id', appointmentController.updateAppointment);
 router.delete('/:id', appointmentController.deleteAppointment);
 

@@ -21,29 +21,29 @@ app.get('/', (req, res) => {
     message: '🚀 Clinic appointment API is running',
     endpoints: {
       'GET    /api/Appointments':      'Ambil semua Jadwal janji temu',
-      'GET    /api/patients':          'Ambil semua data pasien',
-      'GET    /api/doctors':           'Ambil semua data dokter',
+      'GET    /api/Patients':          'Ambil semua data pasien',
+      'GET    /api/Doctor':           'Ambil semua data dokter',
      
 
 
       'GET    /api/Appointments/:id':      'Ambil detail janji temu by id',
-      'GET    /api/patients/:id':          'Ambil semua data pasien by id',
-      'GET    /api/doctors/:id':           'Ambil semua data dokter by id',
+      'GET    /api/Patients/:name':          'Ambil semua data pasien by id',
+      'GET    /api/Doctor/:name':           'Ambil semua data dokter by id',
      
 
       'POST   /api/Appointments':      'Buat Jadwal janji temu baru',
-      'POST   /api/patients':          'Buat data pasien baru',
-      'POST   /api/doctors':           'Buat data dokter baru',
+      'POST   /api/Patients':          'Buat data pasien baru',
+      'POST   /api/Doctor':           'Buat data dokter baru',
       
 
       'PUT   /api/Appointments/:id':   'Update Status janji temu',
-      'PUT   /api/patients/:id':       'Update data pasien baru',
-      'PUT   /api/doctors/:id':        'Update data dokter baru',
+      'PUT   /api/Patients/:name':       'Update data pasien baru',
+      'PUT   /api/Doctor/:name':        'Update data dokter baru',
       
 
       'DELETE /api/Appointments/:id':  'Hapus data janji temu',
-      'DELETE /api/patients/:id':      'Hapus semua data pasien',
-      'DELETE /api/doctors/:id':       'Hapus semua data dokter',
+      'DELETE /api/patients/:name':      'Hapus semua data pasien',
+      'DELETE /api/Doctor/:name':       'Hapus semua data dokter',
       
     },
   });

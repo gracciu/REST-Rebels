@@ -15,9 +15,23 @@ const fail = (res, code, message, error = null) =>
 const getAllPatients = async (req, res) => {
   try {
     const patients = await PatientsModels.findAllPatients();
-    success(res, 200, 'Berhasil mengambil semua data pasien klinik', patients);
+    success(res, 200, 'Berhasil mengambil semua data pasien', patients);
   } catch (error) {
     console.error('[getAllPatients]', error);
+    fail(res, 500, 'Server Error', error.message);
+  }
+};
+
+/* =========================================================
+     GET /api/patients/:id — ambil satu data pasien
+ * ========================================================= */
+const getPatientByid = async (req, res) => {
+  try {
+    const patient = await PatientsModels.findPatientsByid(req.params.id);
+    if (!patient) return fail(res, 404, 'Data pasien tidak ditemukan');
+    success(res, 200, 'Berhasil mengambil data pasien', patient);
+  } catch (error) {
+    console.error('[getPatientByid]', error);
     fail(res, 500, 'Server Error', error.message);
   }
 };
@@ -27,7 +41,7 @@ const getAllPatients = async (req, res) => {
  * ========================================================= */
 const getPatientByname = async (req, res) => {
   try {
-    const patient = await PatientsModels.findPatientByname(req.params.name);
+    const patient = await PatientsModels.findPatientsByname(req.params.name);
     if (!patient) return fail(res, 404, 'Data pasien tidak ditemukan');
     success(res, 200, 'Berhasil mengambil data pasien', patient);
   } catch (error) {
@@ -66,8 +80,8 @@ const createPatient = async (req, res) => {
  * ========================================================= */
 const updatePatient = async (req, res) => {
   try {
-    const { name } = req.params;
-    const { phone, gender } = req.body;
+    
+    const { name,phone, gender } = req.body;
 
     if (!name || name.trim() === '') {
       return fail(res, 400, 'Validasi gagal', 'name wajib diisi');
@@ -79,7 +93,7 @@ const updatePatient = async (req, res) => {
       return fail(res, 400, 'Validasi gagal', 'gender wajib bernilai L atau P');
     }
 
-    const updated = await PatientsModels.updatePatient(id, req.body);
+    const updated = await PatientsModels.updatePatient(req.params.id, req.body);
     if (!updated) return fail(res, 404, 'Data pasien tidak ditemukan');
 
     success(res, 200, 'Data pasien berhasil diupdate', updated);
@@ -94,7 +108,7 @@ const updatePatient = async (req, res) => {
  * ========================================================= */
 const deletePatient = async (req, res) => {
   try {
-    const deleted = await PatientsModels.deletePatient(req.params.name);
+    const deleted = await PatientsModels.deletePatient(req.params.id);
     if (!deleted) return fail(res, 404, 'Data pasien tidak ditemukan');
 
     success(res, 200, 'Data pasien berhasil dihapus secara permanen');
@@ -106,6 +120,7 @@ const deletePatient = async (req, res) => {
 
 module.exports = {
   getAllPatients,
+  getPatientByid,
   getPatientByname,
   createPatient,
   updatePatient,

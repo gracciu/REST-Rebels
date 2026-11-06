@@ -1,7 +1,7 @@
 const AppointmentModel = require('../models/AppointmentModel');
 
 /* =========================================================
- *  Helper: standard response biar konsisten
+   Helper: standard response biar konsisten
  * ========================================================= */
 const success = (res, code, message, data = null) =>
   res.status(code).json({ success: true, message, data });
@@ -22,31 +22,41 @@ const getAllAppointments = async (req, res) => {
   }
 };
 
-/* =========================================================
- *  GET /api/Appointments/:id — satu janji temu
- * ========================================================= */
-const getAppointmentById = async (req, res) => {
+
+/* =============================================================
+   GET /api/appointments/filter — janji temu berdasarkan filter 
+/* ============================================================= */
+const getFilteredAppointments = async (req, res) => {
   try {
-    const appointment = await AppointmentModel.findAppointmentById(req.params.id);
-    if (!appointment) return fail(res, 404, 'Janji temu tidak ditemukan');
-    success(res, 200, 'Berhasil mengambil data janji temu', appointment);
+    const { date, status, doctor_id, search } = req.query;
+
+    // Memanggil fungsi model dengan parameter filter 
+    const appointments = await AppointmentModel.findAppointmentsWithFilters({
+      date: date || null,
+      status: status || null,
+      doctor_id: doctor_id || null,
+      search: search || null
+    });
+
+    success(res, 200, 'Berhasil mengambil data janji temu berdasarkan filter', appointments);
   } catch (error) {
-    console.error('[getAppointmentById]', error);
+    console.error('[getFilteredAppointments]', error);
     fail(res, 500, 'Server Error', error.message);
   }
 };
+
 
 /* =========================================================
  *  POST /api/Appointment — buat janji temu baru
  * ========================================================= */
 const createAppointment = async (req, res) => {
   try {
-    const { patient_id, doctor_id, appointment_date } = req.body;
+    const { patients_id, doctors_id, appointment_date } = req.body;
 
-    if (!patient_id || isNaN(patient_id)) {
+    if (!patients_id || isNaN(patients_id)) {
       return fail(res, 400, 'Validasi gagal', 'patient_id wajib diisi dengan angka');
     }
-    if (!doctor_id || isNaN(doctor_id)) {
+    if (!doctors_id || isNaN(doctors_id)) {
       return fail(res, 400, 'Validasi gagal', 'doctor_id wajib diisi dengan angka');
     }
     if (!appointment_date || appointment_date.trim() === '') {
@@ -62,11 +72,11 @@ const createAppointment = async (req, res) => {
 };
 
 /* =========================================================
- *  PUT /api/Appointements/:id — update status janji temu
+ *  PUT /api/Appointements/: — update status janji temu
  * ========================================================= */
 const updateAppointment = async (req, res) => {
   try {
-    const { id } = req.params;
+    const { Queue } = req.params;
     const { status } = req.body;
 
     // Validasi status
@@ -74,7 +84,7 @@ const updateAppointment = async (req, res) => {
       return fail(res, 400, 'Validasi gagal', 'status wajib diisi (contoh: Confirmed / Cancelled)');
     }
 
-    const updated = await AppointmentModel.updateAppointmentStatus(id, status);
+    const updated = await AppointmentModel.updateAppointmentStatus(Queue, status);
     if (!updated) return fail(res, 404, 'janji temu tidak ditemukan');
 
     success(res, 200, 'Status berhasil diupdate', updated);
@@ -99,68 +109,10 @@ const deleteAppointment = async (req, res) => {
   }
 };
 
-/* =========================================================
- *  POST /api/Appointments/bulk — kelompok janji temu sekaligus
- * ========================================================= */
-const bulkCreateAppointments = async (req, res) => {
-  try {
-    const { appointments } = req.body;
-
-    if (!Array.isArray(appointments) || appointments.length === 0) {
-      return fail(
-        res,
-        400,
-        'Validasi gagal',
-        'appointments harus berupa array yang tidak kosong'
-      );
-    }
-
-     for (const [index, appItem] of appointments.entries()) {
-      if (!appItem || !appItem.patient_id || typeof appItem.patient_id !== 'number') {
-        return fail(
-          res,
-          400,
-          'Validasi gagal',
-          `appointments[${index}].patient_id wajib angka`
-        );
-      }
-      if (!appItem.doctor_id || typeof appItem.doctor_id !== 'number') {
-        return fail(
-          res,
-          400,
-          'Validasi gagal',
-          `appointments[${index}].doctor_id wajib angka`
-        );
-      }
-      if (!appItem.appointment_date || typeof appItem.appointment_date !== 'string' || appItem.appointment_date.trim() === '') {
-        return fail(
-          res,
-          400,
-          'Validasi gagal',
-          `appointments[${index}].appointment_date wajib diisi teks`
-        );
-      }
-    }
-
-    const created = await AppointmentModel.bulkCreateAppointments(appointments);
-
-    success(
-      res,
-      201,
-      `${created.length} jadwal janji temu berhasil dibuat sekaligus`,
-      created
-    );
-  } catch (error) {
-    console.error('[bulkCreateAppointments]', error);
-    fail(res, 500, 'Server Error', error.message);
-  }
-};
-
 module.exports = {
   getAllAppointments,
-  getAppointmentById,
+  getFilteredAppointments,
   createAppointment,
   updateAppointment,
-  deleteAppointment,
-  bulkCreateAppointments
+  deleteAppointment
 };

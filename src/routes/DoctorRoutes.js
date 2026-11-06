@@ -5,16 +5,16 @@ const DoctorControllers = require('../controllers/DoctorControllers');
 // Mengambil semua data dokter
 router.get('/', DoctorControllers.getAllDoctors);
 
-// Mengambil data dokter berdasarkan Name
-router.get('/:name', DoctorControllers.getDoctorById);
+// Mengambil data dokter berdasarkan id
+router.get('/:id', DoctorControllers.getDoctorById);
 
 // Membuat data dokter baru
 router.post('/', DoctorControllers.createDoctor);
 
 // Mengubah data dokter berdasarkan Nama
-router.put('/:name', DoctorControllers.updateDoctor);
+router.put('/:id', DoctorControllers.updateDoctor);
 
 // Menghapus data dokter berdasarkan Nama
-router.delete('/:name', DoctorControllers.deleteDoctor);
+router.delete('/:id', DoctorControllers.deleteDoctor);
 
 module.exports = router;

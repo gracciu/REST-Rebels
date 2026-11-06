@@ -1,39 +1,36 @@
--- 1. Tabel Pasien (Menyimpan data pengguna/pasien)
-CREATE TABLE IF NOT EXISTS  patients (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    phone TEXT NOT NULL,
-    email TEXT UNIQUE,
-    birth_date DATE,
-    gender TEXT CHECK(gender IN ('L', 'P')), 
-    address TEXT,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-);
+    -- 1. Tabel Pasien (Menyimpan data pengguna/pasien)
+    CREATE TABLE IF NOT EXISTS  patients (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        phone TEXT NOT NULL,
+        birth_date DATE,
+        gender TEXT CHECK(gender IN ('L', 'P')), 
+        address TEXT 
+    );
 
 
--- 3. Tabel Dokter
-CREATE TABLE IF NOT EXISTS  doctors (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    specialization TEXT NOT NULL,
-    phone TEXT,
-    is_active INTEGER DEFAULT 1
-    
-);
+    -- 3. Tabel Dokter
+    CREATE TABLE IF NOT EXISTS  doctors (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        email TEXT NOT NULL UNIQUE,
+        phone TEXT,
+        str_number TEXT NOT NULL
+        
+    );
 
 
 -- 5. Tabel Janji Temu 
 CREATE TABLE IF NOT EXISTS appointments (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    patient_id INTEGER NOT NULL,
-    doctor_id INTEGER NOT NULL,
+    Queue TEXT NULL,
+    patients_id TIME NOT NULL,
+    doctors_id TEXT NOT NULL,
     appointment_date DATE NOT NULL, 
-    appointment_time TIME NOT NULL, 
-    queue_number INTEGER,           
-    complaint TEXT,                 
-    status TEXT DEFAULT 'Pending' CHECK(status IN ('Pending', 'Confirmed', 'Cancelled', 'Completed')),
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (patient_id) REFERENCES patients(id),
-    FOREIGN KEY (doctor_id) REFERENCES doctors(id)
+    appointment_time TIME NOT NULL,           
+    complaint TEXT NOT NULL,                 
+    status TEXT DEFAULT 'Menunggu Konfirmasi' CHECK(status IN ('Menunggu Konfirmasi', 'Dikonfirmasi', 'Dibatalkan')),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (patients_id) REFERENCES patients(id),
+    FOREIGN KEY (doctors_id) REFERENCES doctors(id)
 );

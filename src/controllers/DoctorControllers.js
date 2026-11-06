@@ -11,7 +11,7 @@ const fail = (res, code, message, error = null) =>
 
 /* =========================================================
    GET /api/doctors — ambil semua dokter
-========================================================= */
+  ========================================================= */
 const getAllDoctors = async (req, res) => {
   try {
     const doctors = await DoctorModels.findAllDoctors();
@@ -23,12 +23,15 @@ const getAllDoctors = async (req, res) => {
 };
 
 /* =========================================================
-   GET /api/doctors/:id — ambil satu data dokter
+   GET /api/doctors/:name — ambil satu data dokter
  * ========================================================= */
 const getDoctorById = async (req, res) => {
   try {
-    const doctor = await DoctorModels.findDoctorById(req.params.id);
+    const{id} = req.params;
+    const doctor = await DoctorModels.findDoctorById(id);
+
     if (!doctor) return fail(res, 404, 'Data dokter tidak ditemukan');
+    
     success(res, 200, 'Berhasil mengambil data dokter', doctor);
   } catch (error) {
     console.error('[getDoctorById]', error);
@@ -41,17 +44,26 @@ const getDoctorById = async (req, res) => {
  * ========================================================= */
 const createDoctor = async (req, res) => {
   try {
-    const { name, specialization} = req.body;
+    const { name, email, phone, str_number } = req.body;
 
+    // Validasi wajib untuk name
     if (!name || name.trim() === '') {
       return fail(res, 400, 'Validasi gagal', 'name wajib diisi');
     }
-    if (!specialization) {
-      return fail(res, 400, 'Validasi gagal', 'specialization wajib diisi');
+
+    // Validasi wajib untuk email
+    if (!email || email.trim() === '') {
+      return fail(res, 400, 'Validasi gagal', 'email wajib diisi');
     }
 
+    // Validasi wajib untuk str_number
+    if (!str_number || str_number.trim() === '') {
+      return fail(res, 400, 'Validasi gagal', 'str_number wajib diisi');
+    }
+
+    // Eksekusi pembuatan data dokter ke database
     const created = await DoctorModels.createDoctor(req.body);
-    success(res, 201, 'Data dokter berhasil ditambahkan', created);
+    success(res, 201, 'Dokter berhasil dibuat', created);
   } catch (error) {
     console.error('[createDoctor]', error);
     fail(res, 500, 'Server Error', error.message);
@@ -63,17 +75,21 @@ const createDoctor = async (req, res) => {
  * ========================================================= */
 const updateDoctor = async (req, res) => {
   try {
-    const { id } = req.params;
-    const { name, specialization } = req.body;
+    const { name,email, phone, str_number } = req.body;
 
     if (!name || name.trim() === '') {
-      return fail(res, 400, 'Validasi gagal', 'name wajib diisi');
+      return fail(res, 400, 'Validasi gagal', 'nama wajib diisi');
     }
-    if (!specialization) {
-      return fail(res, 400, 'Validasi gagal', 'specialization wajib diisi');
+    if (!email) {
+      return fail(res, 400, 'Validasi gagal', 'email wajib diisi');
+    }
+    if (!phone) {
+      return fail(res, 400, 'Validasi gagal', 'phone  wajib diisi');
+    }if (!str_number) {
+      return fail(res, 400, 'Validasi gagal', 'str_number wajib diisi');
     }
 
-    const updated = await DoctorModels.updateDoctor(id, req.body);
+    const updated = await DoctorModels.updateDoctor(req.params.id,req.body);
     if (!updated) return fail(res, 404, 'Data dokter tidak ditemukan');
 
     success(res, 200, 'Data dokter berhasil diupdate', updated);
