@@ -3,16 +3,19 @@ const { dbRun, dbGet, dbAll } = require('../middlewares_helpers/sqlite3_helpers'
 /* =============== READ (all) =============== */
 const findAllAppointments = async () => {
   const query = `
-    SELECT Appointments.id AS Queue,
-     Appointments.appointment_date,
-     appointments.appointment_time,
-     appointments.status,
-    patients.name AS patientname, 
-    doctors.name AS doctorname 
+    SELECT appointments.id AS Queue,
+           appointments.appointment_date,
+           appointments.appointment_time,
+           appointments.status,
+           appointments.complaint,
+           appointments.patients_id,
+           appointments.doctors_id,
+           patients.name AS patientname, 
+           doctors.name AS doctorname 
     FROM appointments
     LEFT JOIN patients ON appointments.patients_id = patients.id
     LEFT JOIN doctors ON appointments.doctors_id = doctors.id
-    ORDER BY Appointments.Queue DESC
+    ORDER BY appointments.id DESC
   `;
   return await dbAll(query);
 };
@@ -44,12 +47,15 @@ const findAppointmentsWithFilters = async (filters) => {
   const {date,status, doctor_id,search} = filters ;
   
   let query = `
-    SELECT appointments.id AS Queue,,
-     appointments.appointment_date,
-     appointments.appointment_time,
-     appointments.status,
-    patients.name AS patientname, 
-    doctors.name AS doctorname 
+    SELECT appointments.id AS Queue,
+           appointments.appointment_date,
+           appointments.appointment_time,
+           appointments.status,
+           appointments.complaint,
+           appointments.patients_id,
+           appointments.doctors_id,
+           patients.name AS patientname, 
+           doctors.name AS doctorname  
     FROM appointments
     LEFT JOIN patients ON appointments.patients_id = patients.id
     LEFT JOIN doctors ON appointments.doctors_id = doctors.id
@@ -117,11 +123,11 @@ const updateAppointmentStatus = async (Queue, status) => {
     SET status = ?
     WHERE id = ?
   `;
-  const values = [
-    
-    body.status ?? existing.status,
+ const values = [
+    status ?? existing.status,
     Queue,  
   ];
+
 
   await dbRun(query, values);
   return await findAppointmentById(Queue);
@@ -129,7 +135,7 @@ const updateAppointmentStatus = async (Queue, status) => {
 
 /* =============== DELETE =============== */
 const deleteAppointment = async (Queue) => {
-  const { changes } = await dbRun('DELETE FROM Appointments WHERE Queue = ?', [Queue]);
+  const { changes } = await dbRun('DELETE FROM appointments WHERE id = ?', [Queue]);
   return changes > 0;
 };
 

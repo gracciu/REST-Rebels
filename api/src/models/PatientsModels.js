@@ -2,27 +2,27 @@ const { dbRun, dbGet, dbAll } = require('../middlewares_helpers/sqlite3_helpers'
 
 /* =============== READ (all) =============== */
 const findAllPatients = async () => {
-  const query = `SELECT * FROM patients ORDER BY id DESC`;
-  return await dbAll(query);
+  return await dbAll('SELECT * FROM patients ORDER BY id DESC');
 };
 
-/* =============== READ (by id ) =============== */
+/* =============== READ (by id) =============== */
 const findPatientsByid = async (id) => {
-  const query = `SELECT * FROM patients WHERE id = ?`;
-  return await dbGet(query, [id]);
+  return await dbGet('SELECT * FROM patients WHERE id = ?', [id]);
 };
 
-/* =============== READ (by name) =============== */
+/* =============== READ (by name, pencarian parsial) =============== */
 const findPatientsByname = async (name) => {
-  const query = `SELECT * FROM patients WHERE name = ?`;
-  return await dbGet(query, [name]);
+  return await dbAll(
+    'SELECT * FROM patients WHERE name LIKE ? ORDER BY name ASC',
+    [`%${name}%`]
+  );
 };
 
 /* =============== CREATE =============== */
 const createPatient = async (body) => {
   const query = `
     INSERT INTO patients (name, phone, birth_date, gender, address)
-    VALUES ( ?, ?, ?, ?, ?)
+    VALUES (?, ?, ?, ?, ?)
   `;
   const values = [
     body.name,
@@ -32,11 +32,12 @@ const createPatient = async (body) => {
     body.address ?? null
   ];
 
-  await dbRun(query, values);
-  return await findPatientsByname(body.name);
+  // Ambil data lewat id baru, bukan lewat name (name bisa kembar)
+  const { lastID } = await dbRun(query, values);
+  return await findPatientsByid(lastID);
 };
 
-/* =============== UPDATE =============== */
+/* =============== UPDATE (PUT = ganti penuh) =============== */
 const updatePatient = async (id, body) => {
   const existing = await findPatientsByid(id);
   if (!existing) return null;
@@ -47,13 +48,12 @@ const updatePatient = async (id, body) => {
     WHERE id = ?
   `;
   const values = [
-    body.name ?? existing.name,
-    body.phone ?? existing.phone,
-    body.birth_date ?? existing.birth_date,
-    body.gender ?? existing.gender,
-    body.address ?? existing.address,
+    body.name,
+    body.phone,
+    body.birth_date ?? null,
+    body.gender,
+    body.address ?? null,
     id
-    
   ];
 
   await dbRun(query, values);

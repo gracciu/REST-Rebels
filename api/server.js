@@ -7,6 +7,8 @@ const AppointmentRoutes = require('./src/routes/AppointmentRoutes');
 const PatientsRoutes = require('./src/routes/PatientsRoutes');
 const DoctorRoutes = require('./src/routes/DoctorRoutes');
 
+
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -20,40 +22,33 @@ app.get('/', (req, res) => {
   res.json({
     message: '🚀 Clinic appointment API is running',
     endpoints: {
-      'GET    /api/Appointments':      'Ambil semua Jadwal janji temu',
-      'GET    /api/Patients':          'Ambil semua data pasien',
-      'GET    /api/Doctor':           'Ambil semua data dokter',
-     
+      'GET    /api/appointments':          'Ambil semua jadwal janji temu',
+      'GET    /api/appointments/filter':   'Ambil janji temu dengan filter ?date=&status=&doctor_id=&search=',
+      'GET    /api/patients':              'Ambil semua data pasien',
+      'GET    /api/patients/:id':          'Ambil data pasien by id',
+      'GET    /api/patients/name/:name':   'Cari pasien berdasarkan nama',
+      'GET    /api/doctors':               'Ambil semua data dokter',
+      'GET    /api/doctors/:id':           'Ambil data dokter by id',
 
+      'POST   /api/appointments':          'Buat jadwal janji temu baru',
+      'POST   /api/patients':              'Buat data pasien baru',
+      'POST   /api/doctors':               'Buat data dokter baru',
 
-      'GET    /api/Appointments/:id':      'Ambil detail janji temu by id',
-      'GET    /api/Patients/:name':          'Ambil semua data pasien by id',
-      'GET    /api/Doctor/:name':           'Ambil semua data dokter by id',
-     
+      'PUT    /api/appointments/:id':      'Update status janji temu',
+      'PUT    /api/patients/:id':          'Update data pasien',
+      'PUT    /api/doctors/:id':           'Update data dokter',
 
-      'POST   /api/Appointments':      'Buat Jadwal janji temu baru',
-      'POST   /api/Patients':          'Buat data pasien baru',
-      'POST   /api/Doctor':           'Buat data dokter baru',
-      
-
-      'PUT   /api/Appointments/:id':   'Update Status janji temu',
-      'PUT   /api/Patients/:name':       'Update data pasien baru',
-      'PUT   /api/Doctor/:name':        'Update data dokter baru',
-      
-
-      'DELETE /api/Appointments/:id':  'Hapus data janji temu',
-      'DELETE /api/patients/:name':      'Hapus semua data pasien',
-      'DELETE /api/Doctor/:name':       'Hapus semua data dokter',
-      
+      'DELETE /api/appointments/:id':      'Hapus data janji temu',
+      'DELETE /api/patients/:id':          'Hapus data pasien',
+      'DELETE /api/doctors/:id':           'Hapus data dokter',
     },
   });
 });
 
-/* Routes */
-app.use('/api/test', testRoutes)
-app.use('/api/Appointments', AppointmentRoutes);
-app.use('/api/Patients',PatientsRoutes);
-app.use('/api/Doctor',DoctorRoutes);
+app.use('/api/test', testRoutes);
+app.use('/api/appointments', AppointmentRoutes); 
+app.use('/api/patients', PatientsRoutes);       
+app.use('/api/doctors', DoctorRoutes);             
 
 /* 404 */
 app.use((req, res) => {

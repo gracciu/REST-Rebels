@@ -9,6 +9,10 @@ const success = (res, code, message, data = null) =>
 const fail = (res, code, message, error = null) =>
   res.status(code).json({ success: false, message, error });
 
+// Kolom email bersifat UNIQUE di tabel doctors
+const isEmailTaken = (error) =>
+  error && error.code === 'SQLITE_CONSTRAINT' && /doctors\.email/.test(error.message);
+
 /* =========================================================
    GET /api/doctors — ambil semua dokter
   ========================================================= */
@@ -57,7 +61,8 @@ const createDoctor = async (req, res) => {
     }
 
     // Validasi wajib untuk str_number
-    if (!str_number || str_number.trim() === '') {
+    // FIX: String() agar tidak error kalau str_number dikirim sebagai angka
+    if (!str_number || String(str_number).trim() === '') {
       return fail(res, 400, 'Validasi gagal', 'str_number wajib diisi');
     }
 
@@ -65,6 +70,9 @@ const createDoctor = async (req, res) => {
     const created = await DoctorModels.createDoctor(req.body);
     success(res, 201, 'Dokter berhasil dibuat', created);
   } catch (error) {
+    if (isEmailTaken(error)) {
+      return fail(res, 409, 'Data bentrok dengan data yang sudah ada', 'email sudah dipakai dokter lain');
+    }
     console.error('[createDoctor]', error);
     fail(res, 500, 'Server Error', error.message);
   }
@@ -83,9 +91,8 @@ const updateDoctor = async (req, res) => {
     if (!email) {
       return fail(res, 400, 'Validasi gagal', 'email wajib diisi');
     }
-    if (!phone) {
-      return fail(res, 400, 'Validasi gagal', 'phone  wajib diisi');
-    }if (!str_number) {
+    // FIX: validasi phone dihapus agar konsisten dengan create (phone opsional)
+    if (!str_number) {
       return fail(res, 400, 'Validasi gagal', 'str_number wajib diisi');
     }
 
@@ -94,6 +101,9 @@ const updateDoctor = async (req, res) => {
 
     success(res, 200, 'Data dokter berhasil diupdate', updated);
   } catch (error) {
+    if (isEmailTaken(error)) {
+      return fail(res, 409, 'Data bentrok dengan data yang sudah ada', 'email sudah dipakai dokter lain');
+    }
     console.error('[updateDoctor]', error);
     fail(res, 500, 'Server Error', error.message);
   }
