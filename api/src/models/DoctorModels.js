@@ -1,74 +1,66 @@
 const { dbRun, dbGet, dbAll } = require('../middlewares_helpers/sqlite3_helpers');
-
+ 
+const DOCTOR_COLUMNS = 'id, name, email, phone, str_number';
+ 
 /* =============== READ (all) =============== */
-const findAllDoctors = async () =>{
-    const query = `
-    SELECT id, name, email, phone,str_number
-    FROM doctors 
-    ORDER BY id DESC
-  `;
-  return await dbAll(query);
+const findAllDoctors = async () => {
+  return await dbAll(`SELECT ${DOCTOR_COLUMNS} FROM doctors ORDER BY id DESC`);
 };
-
+ 
 /* =============== READ (by id) =============== */
-// UBAH/TAMBAH: Fungsi pencarian utama sekarang menggunakan ID
 const findDoctorById = async (id) => {
-  const query = `
-    SELECT id, name, email, phone, str_number
-    FROM doctors 
-    WHERE id = ?
-  `;
-  return await dbGet(query, [id]);
+  return await dbGet(`SELECT ${DOCTOR_COLUMNS} FROM doctors WHERE id = ?`, [id]);
 };
-
-/* ======== CREATE Akun Baru =============== */
+ 
+/* =============== CREATE =============== */
+// id dibuat otomatis oleh database (INTEGER PRIMARY KEY AUTOINCREMENT)
 const createDoctor = async (body) => {
   const query = `
-    INSERT INTO doctors (id,name, email, phone, str_number)
-    VALUES (?, ?, ?, ?, ?)
+    INSERT INTO doctors (name, email, phone, str_number)
+    VALUES (?, ?, ?, ?)
   `;
-
   const values = [
-    body.id,
     body.name,
     body.email,
     body.phone ?? null,
     body.str_number
   ];
-
-  await dbRun(query, values);
-  return await findDoctorById(body.id);
+ 
+  const { lastID } = await dbRun(query, values);
+  return await findDoctorById(lastID);
 };
-
-/* ======== UPDATE Data Dokter =============== */
+ 
+/* =============== UPDATE =============== */
 const updateDoctor = async (id, body) => {
   const existing = await findDoctorById(id);
   if (!existing) return null;
-
+ 
+  // undefined = tidak dikirim -> pakai nilai lama; null = sengaja dikosongkan
+  const pick = (key) => (body[key] !== undefined ? body[key] : existing[key]);
+ 
   const query = `
     UPDATE doctors
-    SET name = ?, email = ?, phone = ?, str_number = ?, 
-        updated_at = CURRENT_TIMESTAMP
+    SET name = ?, email = ?, phone = ?, str_number = ?
     WHERE id = ?
   `;
-  const values =
-   [
-    body.name ?? existing.name, 
-    body.email ?? existing.email,
-    body.phone ?? existing.phone,
-    body.str_number !== undefined ? body.str_number : existing.str_number,
-    id 
-  ]
+  const values = [
+    pick('name'),
+    pick('email'),
+    pick('phone'),
+    pick('str_number'),
+    id
+  ];
+ 
   await dbRun(query, values);
   return await findDoctorById(id);
 };
-
+ 
 /* =============== DELETE =============== */
 const deleteDoctor = async (id) => {
-  const { changes } = await dbRun('DELETE FROM doctors WHERE name = ?', [id]);
+  const { changes } = await dbRun('DELETE FROM doctors WHERE id = ?', [id]);
   return changes > 0;
 };
-
+ 
 module.exports = {
   findAllDoctors,
   findDoctorById,

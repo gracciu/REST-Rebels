@@ -76,7 +76,8 @@ const createAppointment = async (req, res) => {
  * ========================================================= */
 const updateAppointment = async (req, res) => {
   try {
-    const { Queue } = req.params;
+    // Route memakai parameter :id (lihat AppointmentRoutes.js)
+    const { id } = req.params;
     const { status } = req.body;
 
     // Validasi status
@@ -84,7 +85,7 @@ const updateAppointment = async (req, res) => {
       return fail(res, 400, 'Validasi gagal', 'status wajib diisi (contoh: Confirmed / Cancelled)');
     }
 
-    const updated = await AppointmentModel.updateAppointmentStatus(Queue, status);
+    const updated = await AppointmentModel.updateAppointmentStatus(id, status);
     if (!updated) return fail(res, 404, 'janji temu tidak ditemukan');
 
     success(res, 200, 'Status berhasil diupdate', updated);
