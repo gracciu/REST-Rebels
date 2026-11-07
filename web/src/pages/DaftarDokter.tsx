@@ -40,14 +40,14 @@ export function DaftarDokter() {
   }
 
   async function handleSubmit(values: DoctorInput) {
-    // Kolom email unik di database, sedangkan API membalas pelanggarannya sebagai galat 500.
+    // Kolom email unik di database. Dicek lebih dulu di Web agar galat muncul langsung di field email.
     const email = values.email.trim();
     if (doctors.some((d) => d.email === email && d.id !== editing?.id)) {
       return { fieldErrors: { email: 'Email sudah digunakan dokter lain' } };
     }
     try {
       if (editing) {
-        await doctorService.update(editing.name, values);
+        await doctorService.update(editing.id, values);
         showToast('success', 'Data dokter berhasil diperbarui', values.name.trim());
       } else {
         await doctorService.create(values);
@@ -65,7 +65,7 @@ export function DaftarDokter() {
     if (!toDelete) return;
     setDeleting(true);
     try {
-      await doctorService.remove(toDelete.name);
+      await doctorService.remove(toDelete.id);
       showToast('success', 'Dokter berhasil dihapus', `Data ${toDelete.name} telah dihapus.`);
       reload();
     } catch (err) {

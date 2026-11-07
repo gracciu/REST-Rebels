@@ -11,29 +11,29 @@ function toBody(input: DoctorInput) {
   };
 }
 
-/** Route API memakai nama dokter sebagai parameter, bukan id. */
-function doctorPath(name: string) {
-  return `/Doctor/${encodeURIComponent(name)}`;
+/** Route API memakai id dokter sebagai parameter. */
+function doctorPath(id: number) {
+  return `/doctors/${id}`;
 }
 
 export const doctorService = {
-  /** GET /Doctor. API belum mendukung pencarian, jadi penyaringan dilakukan di Web. */
+  /** GET /doctors. API belum mendukung pencarian, jadi penyaringan dilakukan di Web. */
   async getAll(params: { search?: string } = {}) {
-    const doctors = await request(api.get<ApiSuccess<Doctor[]>>('/Doctor'));
+    const doctors = await request(api.get<ApiSuccess<Doctor[]>>('/doctors'));
     const search = params.search?.toLowerCase();
     if (!search) return doctors;
     return doctors.filter((d) => `${d.name} ${d.email} ${d.str_number}`.toLowerCase().includes(search));
   },
-  /** POST /Doctor */
+  /** POST /doctors */
   create(input: DoctorInput) {
-    return requestWithMessage(api.post<ApiSuccess<Doctor>>('/Doctor', toBody(input)));
+    return requestWithMessage(api.post<ApiSuccess<Doctor>>('/doctors', toBody(input)));
   },
-  /** PUT /Doctor/:name */
-  update(name: string, input: DoctorInput) {
-    return requestWithMessage(api.put<ApiSuccess<Doctor>>(doctorPath(name), toBody(input)));
+  /** PUT /doctors/:id */
+  update(id: number, input: DoctorInput) {
+    return requestWithMessage(api.put<ApiSuccess<Doctor>>(doctorPath(id), toBody(input)));
   },
-  /** DELETE /Doctor/:name */
-  remove(name: string) {
-    return requestWithMessage(api.delete<ApiSuccess<null>>(doctorPath(name)));
+  /** DELETE /doctors/:id */
+  remove(id: number) {
+    return requestWithMessage(api.delete<ApiSuccess<null>>(doctorPath(id)));
   },
 };
