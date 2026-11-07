@@ -14,15 +14,15 @@ function toBody(input: PatientInput) {
 }
 
 export const patientService = {
-  /** GET /patients?search= */
-  getAll(search = '') {
-    return request(api.get<ApiSuccess<Patient[]>>('/patients', { params: search ? { search } : {} }));
+  /** GET /patients. API belum mendukung parameter pencarian, jadi penyaringan dilakukan di halaman. */
+  getAll() {
+    return request(api.get<ApiSuccess<Patient[]>>('/patients'));
   },
   /** GET /patients/:id */
   getById(id: number) {
     return request(api.get<ApiSuccess<Patient>>(`/patients/${id}`));
   },
-  /** POST /patients. Field `data` bisa null: API saat ini tidak selalu mengembalikan data yang tersimpan. */
+  /** POST /patients. API mengembalikan data pasien yang tersimpan. */
   create(input: PatientInput) {
     return requestWithMessage(api.post<ApiSuccess<Patient | null>>('/patients', toBody(input)));
   },
