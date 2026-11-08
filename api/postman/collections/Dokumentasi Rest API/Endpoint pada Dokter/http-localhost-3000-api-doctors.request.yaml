@@ -1,0 +1,20 @@
+$kind: http-request
+name: http://localhost:3000/api/doctors
+url: http://localhost:3000/api/doctors
+method: GET
+body:
+  type: json
+  content: "{           \"id\": 3,\r
+
+    \            \"name\": \"Bella Hadid\",\r
+
+    \            \"phone\": \"089765431234\",\r
+
+    \            \"birth_date\": \"2001-01-08\",\r
+
+    \            \"gender\": \"P\",\r
+
+    \            \"address\": \"Jakarta\"\r
+
+    \    }"
+order: 1000
