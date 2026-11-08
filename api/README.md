@@ -1,82 +1,678 @@
-# REST API MediCare Clinic (hasil perbaikan Tahap 1)
+# REST API MediCare Clinic
 
-Paket ini berisi REST API MediCare Clinic (Node.js, Express 5, SQLite) dari branch `fix/web-api-integration`. Isinya kode dari *REST Update.zip* milik Role A ditambah perbaikan bug hasil uji integrasi dengan Web Admin.
+REST API berbasis **Node.js (Express 5)** dan **SQLite** untuk mengelola data klinik: pasien, dokter, dan janji temu. Client seperti Postman, Web Admin, Mobile, atau Desktop mengirim request HTTP ke server, lalu server membaca atau mengubah data di database dan membalas dalam format JSON.
 
-Paket ini tidak berisi `node_modules`, database, file `.env`, koleksi Postman, maupun `data.js`.
+Setiap data diperlakukan sebagai *resource* dengan alamat sendiri, yaitu `/api/patients`, `/api/doctors`, dan `/api/appointments`. Method HTTP menentukan aksinya: `GET` membaca, `POST` menambah, `PUT` mengubah, dan `DELETE` menghapus.
 
-## Instalasi dan menjalankan
+> Dokumentasi ini mengikuti kode di folder `api/` pada commit `1e3aeb7` (`origin/main`, setelah PR #4). Bila kode berubah, perbarui dokumen ini bersamaan.
 
-Butuh Node.js 18 atau lebih baru.
+---
 
-```bash
-npm ci
-npm run dev
+## Daftar Isi
+
+1. [Teknologi](#teknologi)
+2. [Struktur Proyek](#struktur-proyek)
+3. [Instalasi dan Menjalankan](#instalasi-dan-menjalankan)
+4. [Konfigurasi (.env)](#konfigurasi-env)
+5. [Konvensi API](#konvensi-api)
+6. [Ringkasan Endpoint](#ringkasan-endpoint)
+7. [Pasien](#pasien-apipatients)
+8. [Dokter](#dokter-apidoctors)
+9. [Janji Temu](#janji-temu-apiappointments)
+10. [Kode Status dan Error](#kode-status-dan-error)
+11. [Panduan Postman](#panduan-postman)
+12. [Troubleshooting](#troubleshooting)
+13. [Batasan yang Diketahui](#batasan-yang-diketahui)
+
+---
+
+## Teknologi
+
+| Komponen | Keterangan |
+|---|---|
+| Runtime | Node.js 18 atau lebih baru |
+| Framework | Express `^5.3.0` |
+| Database | SQLite melalui paket `sqlite3` `^6.0.1`, file `database.sqlite` |
+| Middleware | `cors`, `express.json()`, `express.urlencoded()` |
+| Konfigurasi | `dotenv` `^18.0.8` |
+| Pengembangan | `nodemon` (restart otomatis) |
+| Helper database | `src/middlewares_helpers/sqlite3_helpers.js` (`dbRun`, `dbGet`, `dbAll`) |
+
+## Struktur Proyek
+
+```
+api/
+├── .env.example                 # contoh konfigurasi
+├── .gitignore
+├── README.md
+├── REST.code-workspace
+├── database.sqlite              # dibuat otomatis saat server pertama kali jalan
+├── package.json
+├── package-lock.json
+├── server.js                    # entry point: middleware, route, root route, 404
+└── src/
+    ├── config/
+    │   └── database.js          # koneksi SQLite dan inisialisasi skema
+    ├── controllers/
+    │   ├── AppointmentController.js
+    │   ├── DoctorControllers.js
+    │   └── PatientsControllers.js
+    ├── middlewares_helpers/
+    │   └── sqlite3_helpers.js
+    ├── models/
+    │   ├── AppointmentModel.js
+    │   ├── DoctorModels.js
+    │   └── PatientsModels.js
+    ├── routes/
+    │   ├── AppointmentRoutes.js
+    │   ├── DoctorRoutes.js
+    │   ├── PatientsRoutes.js
+    │   └── test.js
+    └── sql_scripts/
+        └── init.sql             # skema tabel (CREATE TABLE IF NOT EXISTS)
 ```
 
-- `npm ci` memasang dependensi persis sesuai `package-lock.json`.
-- `npm run dev` menjalankan server dengan nodemon. Untuk tanpa nodemon, pakai `npm start`.
-- Server berjalan di `http://localhost:3000`. Untuk mengganti port, salin `.env.example` menjadi `.env` lalu ubah `PORT`.
-- Saat pertama kali dijalankan, file `database.sqlite` dibuat otomatis dari `src/sql_scripts/init.sql` dalam keadaan kosong.
-- Jika ingin memakai data tim yang sudah ada, salin `database.sqlite` milik tim ke folder ini sebelum menjalankan server.
+Alurnya: `routes` menerima request → `controllers` memvalidasi dan menyusun response → `models` menjalankan query SQL lewat helper.
 
-## Endpoint
+## Instalasi dan Menjalankan
 
-Semua respons memakai format `{ success, message, data }` untuk berhasil dan `{ success, message, error }` untuk gagal.
+```bash
+# 1. Masuk ke folder API
+cd api
 
-| Metode | Endpoint | Keterangan |
-| --- | --- | --- |
-| GET | `/api/patients` | Semua pasien |
-| GET | `/api/patients/:id` | Detail pasien |
-| GET | `/api/patients/name/:name` | Cari pasien berdasarkan nama (sebagian nama) |
-| POST | `/api/patients` | Tambah pasien. Wajib `name`, `phone`, `gender` (`L`/`P`); opsional `birth_date` (YYYY-MM-DD), `address` |
-| PUT | `/api/patients/:id` | Ubah pasien. Mengganti seluruh data; field yang tidak dikirim menjadi kosong |
-| DELETE | `/api/patients/:id` | Hapus pasien |
-| GET | `/api/doctors` | Semua dokter |
-| GET | `/api/doctors/:id` | Detail dokter |
-| POST | `/api/doctors` | Tambah dokter. Wajib `name`, `email` (unik), `str_number`; opsional `phone` |
-| PUT | `/api/doctors/:id` | Ubah dokter. Wajib `name`, `email`, `str_number` |
-| DELETE | `/api/doctors/:id` | Hapus dokter |
-| GET | `/api/appointments` | Semua janji temu |
-| GET | `/api/appointments/filter` | Filter `?date=YYYY-MM-DD&status=&doctor_id=&search=` (search: nama atau HP pasien) |
-| POST | `/api/appointments` | Buat janji temu. Wajib `patients_id`, `doctors_id`, `appointment_date`, `appointment_time`, `complaint` |
-| PUT | `/api/appointments/:id` | Ubah **status** janji temu. Body `{ "status": "..." }` |
-| DELETE | `/api/appointments/:id` | Hapus janji temu |
+# 2. Pasang dependensi sesuai package-lock.json
+npm ci
 
-Data janji temu dikirim dengan nama field `Queue` (berisi id janji temu), `patientname`, dan `doctorname`. Respons POST dan PUT juga memuat `complaint`, `patients_id`, dan `doctors_id`.
+# 3. (Opsional) Salin konfigurasi, lalu ubah bila perlu
+cp .env.example .env
 
-## Perbaikan yang sudah dilakukan
+# 4a. Mode pengembangan (restart otomatis dengan nodemon)
+npm run dev
 
-Perbaikan dari REST Update (Role A):
-- Rute ditulis dengan huruf kecil: `/api/patients`, `/api/doctors`, `/api/appointments`.
-- Detail pasien tidak lagi 404, karena rute `/:id` tidak lagi tertutup rute nama. Pencarian nama pindah ke `/name/:name` dan mendukung sebagian nama.
-- Validasi pasien lebih lengkap: id, gender, format `birth_date`, dan galat constraint dibalas 409.
-- Dokter memakai `id` untuk ubah dan hapus. Sebelumnya memakai nama, dan hapus memakai `WHERE name`.
-- `id` dokter dibuat otomatis oleh database. Data pasien dan dokter yang baru dibuat diambil lewat id baru.
-- Query filter janji temu tidak lagi 500 (ada koma ganda di SELECT).
+# 4b. Atau tanpa nodemon
+npm start
+```
 
-Perbaikan tambahan dari uji integrasi (Role B):
-- `PUT /api/doctors/:id` tidak lagi 500. Query sebelumnya mengisi kolom `updated_at` yang tidak ada di tabel `doctors`.
-- Email dokter yang sudah dipakai dibalas **409**, bukan 500.
-- `PUT /api/appointments/:id` tidak lagi selalu 404. Controller sebelumnya membaca `req.params.Queue`, padahal rutenya `:id`.
-- `DELETE /api/appointments/:id` tidak lagi selalu 404. Query sebelumnya memakai `WHERE Queue`, sekarang `WHERE id`.
-- `GET /api/appointments` diurutkan berdasarkan `id` terbaru. Sebelumnya berdasarkan kolom `Queue` yang selalu kosong.
-- Daftar endpoint di `GET /` disamakan dengan rute yang benar-benar ada.
+Bila `npm ci` gagal karena `package-lock.json` tidak cocok, pakai `npm install`.
 
-Semua endpoint di atas sudah diuji dengan instalasi bersih (`npm ci`) dan database baru.
+**Tanda server berhasil berjalan.** Terminal menampilkan kurang lebih:
 
-## Belum selesai dan perlu keputusan tim
+```
+◇ injected env (2) from .env
+Menghubungkan ke database...
+✅ Terhubung ke SQLite: <path-ke-proyek>\api\database.sqlite
+🚀 Server berjalan di: http://localhost:3000
+```
 
-- **Nilai status janji temu.** API memakai `Menunggu Konfirmasi`, `Dikonfirmasi`, `Dibatalkan`, `Selesai`, sedangkan Web memakai Menunggu, Dipanggil, Selesai, Dibatalkan. Ini perlu disepakati.
-- **Status `Selesai` di database lama.** Database tim yang sudah ada dibuat sebelum `Selesai` ditambahkan ke `init.sql`, sehingga status itu ditolak di sana. Di database baru, status itu diterima.
-- **Keluhan wajib.** Kolom `complaint` NOT NULL, sehingga janji temu tanpa keluhan gagal dengan galat 500, sedangkan di Web keluhan bersifat opsional.
-- **Daftar janji temu kurang lengkap.** `GET /api/appointments` dan `/filter` belum mengirim `complaint`, `patients_id`, dan `doctors_id`, sehingga Web belum bisa menampilkan keluhan, riwayat per pasien, dan antrean per dokter.
-- **Endpoint yang belum ada:**
-  - `GET /api/appointments/:id` (detail)
-  - ubah data janji temu (selain status)
-  - `PATCH /api/appointments/:id/status`
-  - ringkasan dashboard
-- **Nomor antrean.** `Queue` berisi id janji temu, bukan nomor antrean harian.
-- **Hapus pasien atau dokter yang masih punya janji temu.** Saat ini diizinkan, sehingga janji temunya tertinggal tanpa nama.
-- **Galat dokter dan janji temu.** Controller keduanya masih mengirim pesan galat SQLite mentah pada respons 500, berbeda dengan controller pasien.
-- **`GET /api/test`.** Rute ini membaca tabel `test_logs` yang tidak ada, sehingga selalu 500.
-- **Dokumentasi Postman.** Koleksi Postman lama tidak disertakan, karena masih memakai endpoint lama dan memuat data contoh. Koleksinya perlu dibuat ulang sesuai tabel endpoint di atas.
+Baris pertama berasal dari `dotenv`; angkanya adalah jumlah variabel yang dibaca dari `.env` (0 bila file `.env` tidak ada).
+
+**Uji cepat.** Buka `http://localhost:3000` di browser atau Postman. Server membalas pesan `🚀 Clinic appointment API is running` beserta daftar endpoint.
+
+**Database.** Saat start, server menjalankan `src/sql_scripts/init.sql`. Bila `database.sqlite` belum ada, file itu dibuat dengan tabel kosong. Bila sudah ada, tabel yang ada **tidak diubah**, karena skrip memakai `CREATE TABLE IF NOT EXISTS`.
+
+**Bila gagal start:**
+- Koneksi ke file database gagal → terminal menampilkan `❌ Gagal konek SQLite: ...` dan proses berhenti.
+- Skrip `init.sql` gagal → terminal menampilkan `❌ Gagal menyalakan server karena error:` diikuti detail error, dan server tidak menerima request.
+
+**Menghentikan server:** tekan `Ctrl + C` di terminal.
+
+## Konfigurasi (.env)
+
+```env
+PORT=3000
+NODE_ENV=development
+```
+
+| Variabel | Default | Keterangan |
+|---|---|---|
+| `PORT` | `3000` | Port server |
+| `NODE_ENV` | – | Bila `production`, detail error 500 **pada endpoint pasien** disembunyikan (`error: null`). Endpoint dokter dan janji temu tetap menampilkan detail error. |
+
+## Konvensi API
+
+**Base URL:** `http://localhost:3000/api`
+
+**Header untuk request yang memakai body:**
+
+```
+Content-Type: application/json
+```
+
+Server juga menerima `application/x-www-form-urlencoded`, tetapi dokumentasi ini memakai JSON.
+
+**Format response berhasil**
+
+```json
+{
+  "success": true,
+  "message": "Pesan keberhasilan",
+  "data": {}
+}
+```
+
+**Format response gagal**
+
+```json
+{
+  "success": false,
+  "message": "Pesan kesalahan",
+  "error": "Detail kesalahan atau null"
+}
+```
+
+**Endpoint tidak ditemukan (404)**
+
+```json
+{
+  "success": false,
+  "message": "Endpoint tidak ditemukan"
+}
+```
+
+**Root route `GET /`** berada di luar prefix `/api` dan **tidak** memakai format `success/message/data`:
+
+```json
+{
+  "message": "🚀 Clinic appointment API is running",
+  "endpoints": {
+    "GET    /api/appointments": "Ambil semua jadwal janji temu",
+    "GET    /api/appointments/filter": "Ambil janji temu dengan filter ?date=&status=&doctor_id=&search=",
+    "...": "..."
+  }
+}
+```
+
+Semua endpoint detail, ubah, dan hapus memakai **id angka** pada URL, bukan nama.
+
+## Ringkasan Endpoint
+
+| Resource | Method | Path | Fungsi |
+|---|---|---|---|
+| Root | GET | `/` | Pesan server berjalan dan daftar endpoint |
+| Pasien | GET | `/api/patients` | Semua pasien |
+| Pasien | GET | `/api/patients/:id` | Pasien berdasarkan id |
+| Pasien | GET | `/api/patients/name/:name` | Cari pasien berdasarkan sebagian nama |
+| Pasien | POST | `/api/patients` | Tambah pasien |
+| Pasien | PUT | `/api/patients/:id` | Ubah pasien (ganti seluruh data) |
+| Pasien | DELETE | `/api/patients/:id` | Hapus pasien |
+| Dokter | GET | `/api/doctors` | Semua dokter |
+| Dokter | GET | `/api/doctors/:id` | Dokter berdasarkan id |
+| Dokter | POST | `/api/doctors` | Tambah dokter |
+| Dokter | PUT | `/api/doctors/:id` | Ubah dokter |
+| Dokter | DELETE | `/api/doctors/:id` | Hapus dokter |
+| Janji temu | GET | `/api/appointments` | Semua janji temu |
+| Janji temu | GET | `/api/appointments/filter` | Filter janji temu |
+| Janji temu | POST | `/api/appointments` | Buat janji temu |
+| Janji temu | PUT | `/api/appointments/:id` | Ubah **status** janji temu |
+| Janji temu | DELETE | `/api/appointments/:id` | Hapus janji temu |
+
+`GET /api/test` ada di kode, tetapi selalu membalas **500** karena tabel `test_logs` tidak ada. Endpoint ini tidak dipakai.
+
+**Belum tersedia:** `GET /api/appointments/:id`, mengubah data janji temu selain status, method `PATCH`, dan endpoint dashboard. Request ke path yang tidak ada dibalas 404 `Endpoint tidak ditemukan`.
+
+---
+
+## Pasien (`/api/patients`)
+
+### Model data
+
+| Field | Tipe | Wajib (API) | Keterangan |
+|---|---|---|---|
+| `id` | integer | – | Primary key, dibuat otomatis |
+| `name` | string | Ya | Spasi di awal dan akhir dihapus. Nama boleh sama dengan pasien lain |
+| `phone` | string | Ya | Angka juga diterima dan disimpan sebagai teks |
+| `gender` | string | Ya | Hanya `L` atau `P` |
+| `birth_date` | string | Tidak | `YYYY-MM-DD` dan harus tanggal yang benar-benar ada |
+| `address` | string | Tidak | Harus teks; teks kosong disimpan sebagai `null` |
+
+Di database `gender` boleh kosong, tetapi API mewajibkannya.
+
+### Validasi (POST dan PUT)
+
+| Kondisi | `error` |
+|---|---|
+| Body tidak ada atau bukan JSON | `Body request kosong. Pastikan Content-Type: application/json` |
+| `name` kosong atau bukan teks | `name wajib diisi` |
+| `phone` kosong | `phone wajib diisi` |
+| `gender` bukan `L` atau `P` | `gender wajib diisi dengan nilai L atau P` |
+| `birth_date` salah format atau tanggal tidak ada (mis. `2023-02-30`) | `birth_date harus berformat YYYY-MM-DD yang valid` |
+| `address` bukan teks | `address harus berupa teks` |
+| `id` di URL bukan bilangan bulat positif | `id harus berupa bilangan bulat positif` |
+
+Semua kasus di atas dibalas **400** dengan `message` = `Validasi gagal`. Validasi berhenti pada kesalahan pertama.
+
+### GET `/api/patients`
+
+Semua pasien, diurutkan dari `id` terbesar.
+
+**200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Berhasil mengambil semua data pasien",
+  "data": [
+    {
+      "id": 1,
+      "name": "Budi Santoso",
+      "phone": "081234567890",
+      "birth_date": "1995-04-12",
+      "gender": "L",
+      "address": "Jl. Merdeka No. 10, Medan"
+    }
+  ]
+}
+```
+
+### GET `/api/patients/:id`
+
+| Status | Kondisi | `message` | `error` |
+|---|---|---|---|
+| 200 | Ditemukan (`data` berupa objek) | `Berhasil mengambil data pasien` | – |
+| 400 | `id` bukan bilangan bulat positif | `Validasi gagal` | `id harus berupa bilangan bulat positif` |
+| 404 | `id` tidak ada | `Data pasien tidak ditemukan` | `null` |
+
+### GET `/api/patients/name/:name`
+
+Pencarian sebagian nama, tidak membedakan huruf besar dan kecil, diurutkan A–Z. Contoh: `/api/patients/name/budi` menemukan "Budi Santoso" dan "Andi Budiman".
+
+| Status | Kondisi | `message` |
+|---|---|---|
+| 200 | Ada hasil (`data` berupa array) | `Berhasil mengambil data pasien` |
+| 404 | Tidak ada hasil | `Data pasien tidak ditemukan` |
+
+### POST `/api/patients`
+
+```json
+{
+  "name": "Budi Santoso",
+  "phone": "081234567890",
+  "gender": "L",
+  "birth_date": "1995-04-12",
+  "address": "Jl. Merdeka No. 10, Medan"
+}
+```
+
+Body minimal: `name`, `phone`, `gender`.
+
+**201 Created**
+
+```json
+{
+  "success": true,
+  "message": "Data pasien berhasil ditambahkan",
+  "data": {
+    "id": 1,
+    "name": "Budi Santoso",
+    "phone": "081234567890",
+    "birth_date": "1995-04-12",
+    "gender": "L",
+    "address": "Jl. Merdeka No. 10, Medan"
+  }
+}
+```
+
+**400 Bad Request** (contoh `gender` salah)
+
+```json
+{
+  "success": false,
+  "message": "Validasi gagal",
+  "error": "gender wajib diisi dengan nilai L atau P"
+}
+```
+
+Pelanggaran constraint database dibalas **409** dengan `message` = `Data bentrok dengan data yang sudah ada`.
+
+### PUT `/api/patients/:id`
+
+PUT **mengganti seluruh data**. `name`, `phone`, dan `gender` wajib dikirim ulang. `birth_date` dan `address` yang tidak dikirim menjadi `null`.
+
+```json
+{
+  "name": "Budi Santoso",
+  "phone": "081298765432",
+  "gender": "L",
+  "birth_date": "1995-04-12",
+  "address": "Jl. Sudirman No. 5, Medan"
+}
+```
+
+| Status | Kondisi | `message` |
+|---|---|---|
+| 200 | Berhasil (`data` berisi pasien terbaru) | `Data pasien berhasil diupdate` |
+| 400 | `id` atau body tidak valid | `Validasi gagal` |
+| 404 | `id` tidak ada | `Data pasien tidak ditemukan` |
+| 409 | Pelanggaran constraint database | `Data bentrok dengan data yang sudah ada` |
+
+### DELETE `/api/patients/:id`
+
+Hapus permanen.
+
+| Status | Kondisi | `message` |
+|---|---|---|
+| 200 | Berhasil (`data` = `null`) | `Data pasien berhasil dihapus secara permanen` |
+| 400 | `id` bukan bilangan bulat positif | `Validasi gagal` |
+| 404 | `id` tidak ada | `Data pasien tidak ditemukan` |
+
+Pasien yang masih punya janji temu **tetap terhapus**, karena foreign key belum ditegakkan. Janji temunya tertinggal dengan `patientname` bernilai `null`.
+
+### Error server
+
+**500** dengan `message` = `Server Error`. `error` berisi detail, kecuali saat `NODE_ENV=production` (`null`).
+
+---
+
+## Dokter (`/api/doctors`)
+
+### Model data
+
+| Field | Tipe | Wajib | Keterangan |
+|---|---|---|---|
+| `id` | integer | – | Primary key, dibuat otomatis |
+| `name` | string | Ya | Nama dokter |
+| `email` | string | Ya | **Unik**; format email tidak diperiksa |
+| `phone` | string | Tidak | Tanpa validasi format |
+| `str_number` | string | Ya | Nomor STR; angka juga diterima dan disimpan sebagai teks |
+
+### Validasi
+
+| Field | POST | PUT | `error` |
+|---|---|---|---|
+| `name` | Wajib, tidak boleh kosong | Wajib, tidak boleh kosong | POST: `name wajib diisi` · PUT: `nama wajib diisi` |
+| `email` | Wajib, tidak boleh kosong | Wajib | `email wajib diisi` |
+| `str_number` | Wajib, tidak boleh kosong | Wajib | `str_number wajib diisi` |
+| `phone` | Opsional | Opsional | – |
+
+Validasi yang gagal dibalas **400** dengan `message` = `Validasi gagal`.
+
+> Endpoint dokter belum memeriksa body kosong. Request POST atau PUT tanpa body JSON dibalas **500** (`Cannot destructure property 'name' of 'req.body' as it is undefined.`). Selalu kirim header `Content-Type: application/json`.
+
+### GET `/api/doctors`
+
+Semua dokter, diurutkan dari `id` terbesar.
+
+**200 OK**
+
+```json
+{
+  "success": true,
+  "message": "Berhasil mengambil semua data dokter klinik",
+  "data": [
+    {
+      "id": 1,
+      "name": "dr. Siti Aminah",
+      "email": "siti.aminah@klinik.com",
+      "phone": "081311112222",
+      "str_number": "1234567890123456"
+    }
+  ]
+}
+```
+
+### GET `/api/doctors/:id`
+
+| Status | Kondisi | `message` |
+|---|---|---|
+| 200 | Ditemukan | `Berhasil mengambil data dokter` |
+| 404 | `id` tidak ada, termasuk bila `id` berisi huruf atau nama | `Data dokter tidak ditemukan` |
+
+### POST `/api/doctors`
+
+```json
+{
+  "name": "dr. Siti Aminah",
+  "email": "siti.aminah@klinik.com",
+  "phone": "081311112222",
+  "str_number": "1234567890123456"
+}
+```
+
+**201 Created** dengan `message` = `Dokter berhasil dibuat` dan `data` berisi dokter baru. Bila `phone` tidak dikirim, nilainya `null`.
+
+**409 Conflict** (email sudah dipakai)
+
+```json
+{
+  "success": false,
+  "message": "Data bentrok dengan data yang sudah ada",
+  "error": "email sudah dipakai dokter lain"
+}
+```
+
+### PUT `/api/doctors/:id`
+
+Gunakan **id** pada URL. `PUT /api/doctors/dr.Siti` dibalas 404.
+
+`name`, `email`, dan `str_number` wajib dikirim. `phone` yang tidak dikirim mempertahankan nilai lama; `phone: null` mengosongkannya.
+
+| Status | Kondisi | `message` |
+|---|---|---|
+| 200 | Berhasil (`data` berisi dokter terbaru) | `Data dokter berhasil diupdate` |
+| 400 | `name`, `email`, atau `str_number` tidak dikirim | `Validasi gagal` |
+| 404 | `id` tidak ada | `Data dokter tidak ditemukan` |
+| 409 | Email sudah dipakai dokter lain | `Data bentrok dengan data yang sudah ada` |
+
+### DELETE `/api/doctors/:id`
+
+| Status | Kondisi | `message` |
+|---|---|---|
+| 200 | Berhasil (`data` = `null`) | `Data dokter berhasil dihapus secara permanen` |
+| 404 | `id` tidak ada | `Data dokter tidak ditemukan` |
+
+Dokter yang masih punya janji temu **tetap terhapus** (foreign key belum ditegakkan). Janji temunya tertinggal dengan `doctorname` bernilai `null`.
+
+### Error server
+
+**500** dengan `message` = `Server Error` dan `error` berisi detail (juga saat `NODE_ENV=production`).
+
+---
+
+## Janji Temu (`/api/appointments`)
+
+### Nilai status
+
+Database yang sedang dipakai hanya menerima tiga nilai:
+
+| Nilai | Keterangan |
+|---|---|
+| `Menunggu Konfirmasi` | Nilai awal bila `status` tidak dikirim |
+| `Dikonfirmasi` | – |
+| `Dibatalkan` | – |
+
+`src/sql_scripts/init.sql` juga mencantumkan `Selesai`, tetapi nilai itu **hanya** berlaku pada database yang dibuat baru dari skrip tersebut. Database yang sudah ada menolak `Selesai` dengan 500. Nilai lain, misalnya `Menunggu`, `Dipanggil`, `Confirmed`, atau `Cancelled`, juga ditolak dengan 500.
+
+### Bentuk data pada response
+
+Semua endpoint janji temu membalas objek dengan bentuk yang sama, diurutkan dari `Queue` terbesar:
+
+```json
+{
+  "Queue": 1,
+  "appointment_date": "2026-11-10",
+  "appointment_time": "09:00",
+  "status": "Menunggu Konfirmasi",
+  "complaint": "Demam tinggi",
+  "patients_id": 1,
+  "doctors_id": "1",
+  "patientname": "Budi Santoso",
+  "doctorname": "dr. Siti Aminah"
+}
+```
+
+| Field | Keterangan |
+|---|---|
+| `Queue` | **Id janji temu** (`appointments.id`), bukan nomor antrean harian. Pakai nilai ini untuk PUT dan DELETE |
+| `appointment_date` | Tanggal (`YYYY-MM-DD`) |
+| `appointment_time` | Jam, contoh `09:00` |
+| `status` | Lihat tabel nilai status |
+| `complaint` | Keluhan pasien |
+| `patients_id` | Id pasien |
+| `doctors_id` | Id dokter. Kolomnya bertipe TEXT, jadi nilainya bisa terkirim sebagai teks (`"1"`). Client sebaiknya mengubahnya ke angka |
+| `patientname` | Nama pasien dari `LEFT JOIN`; `null` bila pasien sudah tidak ada |
+| `doctorname` | Nama dokter dari `LEFT JOIN`; `null` bila dokter sudah tidak ada |
+
+Kolom `created_at` dan kolom `Queue` asli di tabel (selalu kosong) tidak dikirim.
+
+### GET `/api/appointments`
+
+**200 OK** dengan `message` = `Berhasil mengambil semua data janji temu klinik` dan `data` berupa array.
+
+### GET `/api/appointments/filter`
+
+Semua parameter opsional dan digabung dengan AND.
+
+| Parameter | Keterangan |
+|---|---|
+| `date` | Tanggal persis (`YYYY-MM-DD`) |
+| `status` | Salah satu nilai status. Nilai `Semua status` diabaikan |
+| `doctor_id` | Id dokter. Nilai `Semua dokter` diabaikan |
+| `search` | Sebagian **nama pasien** atau **nomor HP pasien** |
+
+```
+GET /api/appointments/filter?date=2026-11-10&status=Dikonfirmasi&doctor_id=1
+GET /api/appointments/filter?search=Budi
+```
+
+**200 OK** dengan `message` = `Berhasil mengambil data janji temu berdasarkan filter`. Bila tidak ada yang cocok, `data` berupa `[]`, bukan 404. Filter dengan nilai status yang tidak ada (mis. `Menunggu`) juga membalas `[]`.
+
+### POST `/api/appointments`
+
+```json
+{
+  "patients_id": 1,
+  "doctors_id": 1,
+  "appointment_date": "2026-11-10",
+  "appointment_time": "09:00",
+  "complaint": "Demam tinggi"
+}
+```
+
+| Field | Wajib | Diperiksa oleh | Bila kosong |
+|---|---|---|---|
+| `patients_id` | Ya | API | 400 `patient_id wajib diisi dengan angka` |
+| `doctors_id` | Ya | API | 400 `doctor_id wajib diisi dengan angka` |
+| `appointment_date` | Ya | API (hanya tidak kosong) | 400 `appointment_date wajib diisi (format: YYYY-MM-DD)` |
+| `appointment_time` | Ya | Database saja | **500** `NOT NULL constraint failed: appointments.appointment_time` |
+| `complaint` | Ya | Database saja | **500** `NOT NULL constraint failed: appointments.complaint` |
+| `status` | Tidak | Database | Bila dikirim dengan nilai di luar tabel status: **500** |
+
+Format tanggal dan jam belum diperiksa. Keberadaan pasien dan dokter juga belum diperiksa: id yang tidak ada tetap diterima (201) dengan `patientname` dan `doctorname` bernilai `null`.
+
+**201 Created**
+
+```json
+{
+  "success": true,
+  "message": "Janji temu berhasil dijadwalkan",
+  "data": {
+    "Queue": 1,
+    "appointment_date": "2026-11-10",
+    "appointment_time": "09:00",
+    "status": "Menunggu Konfirmasi",
+    "complaint": "Demam tinggi",
+    "patients_id": 1,
+    "doctors_id": "1",
+    "patientname": "Budi Santoso",
+    "doctorname": "dr. Siti Aminah"
+  }
+}
+```
+
+Request tanpa body JSON dibalas **500**, sama seperti endpoint dokter.
+
+### PUT `/api/appointments/:id`
+
+Hanya mengubah **status**. Field lain di body diabaikan. `:id` adalah nilai `Queue`.
+
+```json
+{
+  "status": "Dikonfirmasi"
+}
+```
+
+| Status | Kondisi | `message` |
+|---|---|---|
+| 200 | Berhasil (`data` berisi janji temu terbaru) | `Status berhasil diupdate` |
+| 400 | `status` kosong atau tidak dikirim | `Validasi gagal` |
+| 404 | `id` tidak ada | `janji temu tidak ditemukan` |
+| 500 | `status` di luar tabel nilai status | `Server Error` |
+
+Pesan error 400 menyebut contoh `Confirmed / Cancelled`, tetapi kedua nilai itu ditolak database. Pakai nilai dari tabel status.
+
+### DELETE `/api/appointments/:id`
+
+| Status | Kondisi | `message` |
+|---|---|---|
+| 200 | Berhasil (`data` = `null`) | `Data janji temu berhasil dihapus secara permanen` |
+| 404 | `id` tidak ada | `Janji temu tidak ditemukan` |
+
+### Error server
+
+**500** dengan `message` = `Server Error` dan `error` berisi detail dari SQLite.
+
+---
+
+## Kode Status dan Error
+
+| Kode | Arti | Kapan terjadi |
+|---|---|---|
+| 200 | OK | GET, PUT, dan DELETE berhasil |
+| 201 | Created | POST berhasil |
+| 400 | Bad Request | Validasi gagal: field wajib kosong, `gender` salah, tanggal lahir salah, `id` pasien bukan angka positif, `status` kosong |
+| 404 | Not Found | Id tidak ada, pencarian nama pasien tanpa hasil, atau path tidak dikenal (`Endpoint tidak ditemukan`) |
+| 409 | Conflict | Pasien: pelanggaran constraint database. Dokter: email sudah dipakai |
+| 500 | Internal Server Error | Kesalahan server atau database. Juga terjadi pada kasus validasi yang belum ditangani API (lihat tabel berikut) |
+
+**Kasus yang saat ini berakhir 500, bukan 400:**
+
+| Kasus | Endpoint |
+|---|---|
+| Body JSON tidak dikirim | POST/PUT dokter, POST janji temu |
+| `appointment_time` atau `complaint` tidak dikirim | POST janji temu |
+| `status` di luar nilai yang sah | POST dan PUT janji temu |
+| Constraint database selain email | Dokter dan janji temu |
+| `GET /api/test` | Tabel `test_logs` tidak ada |
+
+## Panduan Postman
+
+1. Buat **Collection** baru, misalnya `MediCare REST API`.
+2. Tambahkan variable collection `base_url` = `http://localhost:3000/api`.
+3. Buat folder `Patients`, `Doctors`, `Appointments`, lalu tambahkan request sesuai [Ringkasan Endpoint](#ringkasan-endpoint) dengan URL `{{base_url}}/patients`, `{{base_url}}/doctors/1`, dan seterusnya.
+4. Untuk POST dan PUT: tab **Body** → **raw** → **JSON**, lalu tempel contoh body dari dokumen ini. Pastikan header `Content-Type: application/json` ikut terkirim.
+5. Urutan uji yang disarankan:
+   1. `POST /doctors`, lalu `POST /patients`. Catat `id` yang dibalas.
+   2. `POST /appointments` memakai kedua id tersebut. Catat `Queue` yang dibalas.
+   3. `GET` semua resource dan `GET /appointments/filter`.
+   4. `PUT /appointments/{Queue}` dengan `{"status": "Dikonfirmasi"}`.
+   5. `DELETE` janji temu lebih dulu, baru pasien dan dokter.
+6. Uji juga kasus gagal: body kosong, `gender` salah, email dokter ganda, id yang tidak ada.
+
+> Koleksi di folder `postman/` masih memakai route lama (`/api/Doctor` dan pencarian dokter berdasarkan nama) dan hanya berisi dua request. Route itu sudah tidak ada. Koleksi tersebut perlu dibuat ulang mengikuti dokumen ini.
+
+## Troubleshooting
+
+| Gejala | Penyebab dan solusi |
+|---|---|
+| Terminal menampilkan `Server berjalan`, tetapi request ke port itu dibalas server lain atau Web menampilkan data asing | Port sudah dipakai proses lain (misalnya API versi lama). Express 5 tetap mencetak pesan berhasil. Hentikan proses lama atau ubah `PORT` di `.env` |
+| Web menampilkan "Server tidak dapat dihubungi" | API belum dijalankan. Jalankan `npm run dev` di folder `api` |
+| 404 `Endpoint tidak ditemukan` pada `GET /api/appointments/1` | Endpoint detail janji temu belum ada. Pakai `GET /api/appointments` atau `/filter` |
+| 404 pada `PUT /api/doctors/...` | Pakai id angka, bukan nama |
+| 500 saat membuat janji temu | `appointment_time` atau `complaint` tidak dikirim, atau `status` bernilai tidak sah |
+| 500 saat mengubah status | Nilai status harus `Menunggu Konfirmasi`, `Dikonfirmasi`, atau `Dibatalkan` |
+| 500 `Cannot destructure property ... of 'req.body'` | Body JSON tidak terkirim. Periksa header `Content-Type: application/json` dan tab Body di Postman |
+| 409 saat tambah atau ubah dokter | Email sudah dipakai dokter lain |
+| 500 pada `GET /api/test` | Normal untuk saat ini; tabel `test_logs` tidak ada |
+
+## Batasan yang Diketahui
+
+Batasan berikut ada di kode saat ini. Perubahannya menunggu keputusan tim (lihat dokumen *Keputusan Data Model MediCare*).
+
+- Foreign key tidak ditegakkan (`PRAGMA foreign_keys` nonaktif). Janji temu bisa menunjuk pasien atau dokter yang tidak ada, dan menghapus pasien atau dokter meninggalkan janji temu tanpa pemilik.
+- `Queue` adalah id janji temu, bukan nomor antrean harian per dokter.
+- Nilai status di database (`Menunggu Konfirmasi`, `Dikonfirmasi`, `Dibatalkan`) berbeda dengan `init.sql` (yang juga memuat `Selesai`).
+- `PUT /api/appointments/:id` hanya mengubah status; data janji temu lain tidak bisa diubah.
+- `status` dari body POST diterima apa adanya.
+- Format tanggal dan jam janji temu belum divalidasi.
+- `doctors_id` bisa terkirim sebagai teks.
+- Endpoint `GET /api/appointments/:id`, dashboard, dan autentikasi belum ada.
