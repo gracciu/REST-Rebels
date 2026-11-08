@@ -1,5 +1,0 @@
-$kind: http-request
-url: http://localhost:3000/api/Doctor/Dr. Hendra Kusuma, Sp.M
-method: GET
-examples: .resources/Mengambil Data Dokter berdasarkan nama.resources/examples
-order: 2000
