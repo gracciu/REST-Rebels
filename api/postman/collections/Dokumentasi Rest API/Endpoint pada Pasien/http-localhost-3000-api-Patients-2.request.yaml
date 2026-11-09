@@ -1,0 +1,5 @@
+$kind: http-request
+name: http://localhost:3000/api/Patients/2
+url: http://localhost:3000/api/Patients/2
+method: DELETE
+order: 1000

@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS appointments (
     appointment_date DATE NOT NULL, 
     appointment_time TIME NOT NULL,           
     complaint TEXT NOT NULL,                 
-    status TEXT DEFAULT 'Menunggu Konfirmasi' CHECK(status IN ('Menunggu Konfirmasi', 'Dikonfirmasi', 'Dibatalkan', 'Selesai')),
+    status TEXT DEFAULT 'Menunggu' CHECK(status IN ('Menunggu', 'Dipanggil', 'Dibatalkan', 'Selesai')),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (patients_id) REFERENCES patients(id),
     FOREIGN KEY (doctors_id) REFERENCES doctors(id)
