@@ -1,5 +1,0 @@
-$kind: http-request
-name: http://localhost:3000/api/Appointments/6
-url: http://localhost:3000/api/Appointments/6
-method: DELETE
-order: 3000
