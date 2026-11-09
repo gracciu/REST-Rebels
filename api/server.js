@@ -24,6 +24,7 @@ app.get('/', (req, res) => {
     endpoints: {
       'GET    /api/appointments':          'Ambil semua jadwal janji temu',
       'GET    /api/appointments/filter':   'Ambil janji temu dengan filter ?date=&status=&doctor_id=&search=',
+      'GET    /api/appointments/:id':      'Ambil janji temu berdasarkan id',
       'GET    /api/patients':              'Ambil semua data pasien',
       'GET    /api/patients/:id':          'Ambil data pasien by id',
       'GET    /api/patients/name/:name':   'Cari pasien berdasarkan nama',

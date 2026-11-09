@@ -106,7 +106,7 @@ const createAppointment = async (body) => {
     body.appointment_date,
     body.appointment_time,
     body.complaint ?? null,
-    body.status ?? "Menunggu"
+    body.status ?? "Menunggu Konfirmasi"
   ];
 
   const { lastID } = await dbRun(query, values);
