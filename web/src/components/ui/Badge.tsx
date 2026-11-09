@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { AppointmentStatus } from '../../types/appointment';
-import { STATUS_LABEL } from '../../utils/format';
+import { statusLabel } from '../../utils/format';
 
 export type BadgeTone = 'warning' | 'info' | 'success' | 'neutral' | 'error';
 
@@ -27,8 +27,10 @@ const STATUS_TONE: Record<AppointmentStatus, BadgeTone> = {
   cancelled: 'neutral',
 };
 
+/** Status di luar daftar Web ditampilkan dengan teks asli dari API dan warna netral. */
 export function AppointmentStatusBadge({ status }: { status: AppointmentStatus }) {
-  return <Badge tone={STATUS_TONE[status]}>{STATUS_LABEL[status]}</Badge>;
+  const tone = (STATUS_TONE as Record<string, BadgeTone>)[status] ?? 'neutral';
+  return <Badge tone={tone}>{statusLabel(status)}</Badge>;
 }
 
 export function ActiveBadge({ active }: { active: boolean }) {

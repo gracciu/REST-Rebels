@@ -85,6 +85,14 @@ export const STATUS_LABEL: Record<AppointmentStatus, string> = {
   cancelled: 'Dibatalkan',
 };
 
+/**
+ * Label status untuk ditampilkan. Bila API mengirim status di luar daftar Web
+ * (mis. "Menunggu Konfirmasi"), teks asli dari API ditampilkan apa adanya.
+ */
+export function statusLabel(status: string): string {
+  return (STATUS_LABEL as Record<string, string>)[status] ?? status;
+}
+
 export const STATUS_OPTIONS: { value: AppointmentStatus; label: string }[] = [
   { value: 'waiting', label: 'Menunggu' },
   { value: 'called', label: 'Dipanggil' },

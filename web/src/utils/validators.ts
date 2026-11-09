@@ -44,7 +44,9 @@ export function validateAppointment(a: AppointmentInput, opts: { allowPastDate?:
   if (!a.appointment_date) e.appointment_date = 'Tanggal janji temu wajib diisi';
   else if (!opts.allowPastDate && a.appointment_date < todayIso()) e.appointment_date = 'Tanggal janji temu tidak boleh sebelum hari ini';
   if (!a.appointment_time) e.appointment_time = 'Waktu janji temu wajib diisi';
-  if (a.complaint.trim().length > 500) e.complaint = 'Keluhan maksimal 500 karakter';
+  // Kolom complaint wajib (NOT NULL) di database; keluhan kosong ditolak server dengan 500.
+  if (!a.complaint.trim()) e.complaint = 'Keluhan pasien wajib diisi';
+  else if (a.complaint.trim().length > 500) e.complaint = 'Keluhan maksimal 500 karakter';
   return e;
 }
 
