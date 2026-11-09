@@ -12,7 +12,7 @@ import { appointmentService } from '../services/appointmentService';
 import { doctorService } from '../services/doctorService';
 import { patientService } from '../services/patientService';
 import type { Appointment, AppointmentInput } from '../types/appointment';
-import { STATUS_LABEL, todayIso } from '../utils/format';
+import { statusLabel, todayIso } from '../utils/format';
 import { toSubmitResult } from '../utils/apiErrors';
 
 interface SupportData {
@@ -133,7 +133,7 @@ export function FormJanjiTemu() {
         doctors={doctors}
         lockedReason={
           a && a.status !== 'waiting'
-            ? `Janji temu berstatus ${STATUS_LABEL[a.status]} tidak dapat diubah. Hanya status Menunggu yang dapat diubah.`
+            ? `Janji temu ini berstatus ${statusLabel(a.status)}. Fitur ubah data janji temu belum tersedia, jadi data di bawah hanya dapat dilihat.`
             : undefined
         }
         onSubmit={handleSubmit}

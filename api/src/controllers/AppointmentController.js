@@ -21,7 +21,20 @@ const getAllAppointments = async (req, res) => {
     fail(res, 500, 'Server Error', error.message);
   }
 };
+/* =========================================================
+ *  GET /api/appointments/:id — janji temu berdasarkan id
+ * ========================================================= */
+const getAppointmentById = async (req, res) => {
+  try {
+    const appointment = await AppointmentModel.findAppointmentById(req.params.id);
+    if (!appointment) return fail(res, 404, 'Janji temu tidak ditemukan');
 
+    success(res, 200, 'Berhasil mengambil data janji temu', appointment);
+  } catch (error) {
+    console.error('[getAppointmentById]', error);
+    fail(res, 500, 'Server Error', error.message);
+  }
+};
 
 /* =============================================================
    GET /api/appointments/filter — janji temu berdasarkan filter 
@@ -112,6 +125,7 @@ const deleteAppointment = async (req, res) => {
 
 module.exports = {
   getAllAppointments,
+  getAppointmentById, 
   getFilteredAppointments,
   createAppointment,
   updateAppointment,

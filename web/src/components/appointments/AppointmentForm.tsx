@@ -145,7 +145,7 @@ export function AppointmentForm({
             />
           </FormField>
 
-          <FormField id="complaint" label="Keluhan Pasien" error={errors.complaint} className="form-grid__full">
+          <FormField id="complaint" label="Keluhan Pasien" required error={errors.complaint} className="form-grid__full">
             <textarea
               id="complaint"
               className="input"

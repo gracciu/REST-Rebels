@@ -4,7 +4,7 @@ REST API berbasis **Node.js (Express 5)** dan **SQLite** untuk mengelola data kl
 
 Setiap data diperlakukan sebagai *resource* dengan alamat sendiri, yaitu `/api/patients`, `/api/doctors`, dan `/api/appointments`. Method HTTP menentukan aksinya: `GET` membaca, `POST` menambah, `PUT` mengubah, dan `DELETE` menghapus.
 
-> Dokumentasi ini mengikuti kode di folder `api/` pada commit `1e3aeb7` (`origin/main`, setelah PR #4). Bila kode berubah, perbarui dokumen ini bersamaan.
+> Dokumentasi ini mengikuti kode di folder `api/` setelah integrasi PR #8 (endpoint `GET /api/appointments/:id` dan koleksi Postman resmi). Bila kode berubah, perbarui dokumen ini bersamaan.
 
 ---
 
@@ -50,6 +50,8 @@ api/
 ├── package.json
 ├── package-lock.json
 ├── server.js                    # entry point: middleware, route, root route, 404
+├── postman/
+│   └── MediCare-Clinic-API.postman_collection.json   # koleksi Postman resmi (v2.1)
 └── src/
     ├── config/
     │   └── database.js          # koneksi SQLite dan inisialisasi skema
@@ -202,13 +204,14 @@ Semua endpoint detail, ubah, dan hapus memakai **id angka** pada URL, bukan nama
 | Dokter | DELETE | `/api/doctors/:id` | Hapus dokter |
 | Janji temu | GET | `/api/appointments` | Semua janji temu |
 | Janji temu | GET | `/api/appointments/filter` | Filter janji temu |
+| Janji temu | GET | `/api/appointments/:id` | Janji temu berdasarkan id |
 | Janji temu | POST | `/api/appointments` | Buat janji temu |
 | Janji temu | PUT | `/api/appointments/:id` | Ubah **status** janji temu |
 | Janji temu | DELETE | `/api/appointments/:id` | Hapus janji temu |
 
 `GET /api/test` ada di kode, tetapi selalu membalas **500** karena tabel `test_logs` tidak ada. Endpoint ini tidak dipakai.
 
-**Belum tersedia:** `GET /api/appointments/:id`, mengubah data janji temu selain status, method `PATCH`, dan endpoint dashboard. Request ke path yang tidak ada dibalas 404 `Endpoint tidak ditemukan`.
+**Belum tersedia:** mengubah data janji temu selain status, method `PATCH`, dan endpoint dashboard. Request ke path yang tidak ada dibalas 404 `Endpoint tidak ditemukan`.
 
 ---
 
@@ -480,7 +483,7 @@ Database yang sedang dipakai hanya menerima tiga nilai:
 | `Dikonfirmasi` | – |
 | `Dibatalkan` | – |
 
-`src/sql_scripts/init.sql` juga mencantumkan `Selesai`, tetapi nilai itu **hanya** berlaku pada database yang dibuat baru dari skrip tersebut. Database yang sudah ada menolak `Selesai` dengan 500. Nilai lain, misalnya `Menunggu`, `Dipanggil`, `Confirmed`, atau `Cancelled`, juga ditolak dengan 500.
+`src/sql_scripts/init.sql` memakai tiga nilai yang sama, jadi database yang baru dibuat dan database yang sudah ada menerima nilai yang sama. Nilai lain, misalnya `Selesai`, `Menunggu`, `Dipanggil`, `Confirmed`, atau `Cancelled`, ditolak dengan 500. Perubahan daftar status menunggu keputusan tim dan memerlukan migrasi database.
 
 ### Bentuk data pada response
 
@@ -502,7 +505,7 @@ Semua endpoint janji temu membalas objek dengan bentuk yang sama, diurutkan dari
 
 | Field | Keterangan |
 |---|---|
-| `Queue` | **Id janji temu** (`appointments.id`), bukan nomor antrean harian. Pakai nilai ini untuk PUT dan DELETE |
+| `Queue` | **Id janji temu** (`appointments.id`), bukan nomor antrean harian. Pakai nilai ini untuk GET detail, PUT, dan DELETE |
 | `appointment_date` | Tanggal (`YYYY-MM-DD`) |
 | `appointment_time` | Jam, contoh `09:00` |
 | `status` | Lihat tabel nilai status |
@@ -535,6 +538,33 @@ GET /api/appointments/filter?search=Budi
 ```
 
 **200 OK** dengan `message` = `Berhasil mengambil data janji temu berdasarkan filter`. Bila tidak ada yang cocok, `data` berupa `[]`, bukan 404. Filter dengan nilai status yang tidak ada (mis. `Menunggu`) juga membalas `[]`.
+
+### GET `/api/appointments/:id`
+
+Satu janji temu berdasarkan id, yaitu nilai `Queue` dari response lain. Contoh: `GET /api/appointments/1`.
+
+| Status | Kondisi | `message` |
+|---|---|---|
+| 200 | Ditemukan (`data` berupa satu objek dengan bentuk yang sama seperti daftar) | `Berhasil mengambil data janji temu` |
+| 404 | `id` tidak ada, termasuk bila `id` berisi huruf | `Janji temu tidak ditemukan` |
+
+```json
+{
+  "success": true,
+  "message": "Berhasil mengambil data janji temu",
+  "data": {
+    "Queue": 1,
+    "appointment_date": "2026-11-10",
+    "appointment_time": "09:00",
+    "status": "Menunggu Konfirmasi",
+    "complaint": "Demam tinggi",
+    "patients_id": 1,
+    "doctors_id": "1",
+    "patientname": "Budi Santoso",
+    "doctorname": "dr. Siti Aminah"
+  }
+}
+```
 
 ### POST `/api/appointments`
 
@@ -636,19 +666,33 @@ Pesan error 400 menyebut contoh `Confirmed / Cancelled`, tetapi kedua nilai itu 
 
 ## Panduan Postman
 
-1. Buat **Collection** baru, misalnya `MediCare REST API`.
-2. Tambahkan variable collection `base_url` = `http://localhost:3000/api`.
-3. Buat folder `Patients`, `Doctors`, `Appointments`, lalu tambahkan request sesuai [Ringkasan Endpoint](#ringkasan-endpoint) dengan URL `{{base_url}}/patients`, `{{base_url}}/doctors/1`, dan seterusnya.
-4. Untuk POST dan PUT: tab **Body** → **raw** → **JSON**, lalu tempel contoh body dari dokumen ini. Pastikan header `Content-Type: application/json` ikut terkirim.
-5. Urutan uji yang disarankan:
-   1. `POST /doctors`, lalu `POST /patients`. Catat `id` yang dibalas.
-   2. `POST /appointments` memakai kedua id tersebut. Catat `Queue` yang dibalas.
-   3. `GET` semua resource dan `GET /appointments/filter`.
-   4. `PUT /appointments/{Queue}` dengan `{"status": "Dikonfirmasi"}`.
-   5. `DELETE` janji temu lebih dulu, baru pasien dan dokter.
-6. Uji juga kasus gagal: body kosong, `gender` salah, email dokter ganda, id yang tidak ada.
+Koleksi resmi ada di `postman/MediCare-Clinic-API.postman_collection.json` (format Postman Collection v2.1).
 
-> Koleksi di folder `postman/` masih memakai route lama (`/api/Doctor` dan pencarian dokter berdasarkan nama) dan hanya berisi dua request. Route itu sudah tidak ada. Koleksi tersebut perlu dibuat ulang mengikuti dokumen ini.
+**Memakai di Postman**
+
+1. Jalankan API (`npm run dev`).
+2. Di Postman: **Import** → pilih file koleksi di atas.
+3. Bila API tidak berjalan di `http://localhost:3000/api`, ubah variabel koleksi `base_url`.
+4. Jalankan koleksi dengan **Run collection**, atau jalankan request satu per satu **sesuai urutan folder**.
+
+**Isi koleksi (21 request, masing-masing dengan test)**
+
+| Folder | Request |
+|---|---|
+| 1. Pasien | Ambil semua, tambah, ambil berdasarkan id, cari berdasarkan nama, ubah, tambah tidak valid (400) |
+| 2. Dokter | Ambil semua, tambah, ambil berdasarkan id, ubah, tambah dengan email ganda (409) |
+| 3. Janji Temu | Ambil semua, buat, ambil berdasarkan id, ambil id yang tidak ada (404), filter, ubah status, ubah status tanpa nilai (400) |
+| 4. Bersihkan Data Uji | Hapus janji temu, pasien, dan dokter yang dibuat koleksi ini |
+
+- Request POST menyimpan id baru ke variabel koleksi (`patient_id`, `doctor_id`, `appointment_id`), jadi tidak ada id yang di-hardcode.
+- Email dan No. STR dokter uji memakai `{{$timestamp}}`, sehingga koleksi bisa dijalankan berulang tanpa 409.
+- Koleksi menulis lalu menghapus data uji. Jalankan pada database uji bila tidak ingin `id` di database utama ikut bertambah.
+
+**Menjalankan dari terminal dengan Newman**
+
+```bash
+npx newman run postman/MediCare-Clinic-API.postman_collection.json --env-var base_url=http://localhost:3000/api
+```
 
 ## Troubleshooting
 
@@ -656,7 +700,7 @@ Pesan error 400 menyebut contoh `Confirmed / Cancelled`, tetapi kedua nilai itu 
 |---|---|
 | Terminal menampilkan `Server berjalan`, tetapi request ke port itu dibalas server lain atau Web menampilkan data asing | Port sudah dipakai proses lain (misalnya API versi lama). Express 5 tetap mencetak pesan berhasil. Hentikan proses lama atau ubah `PORT` di `.env` |
 | Web menampilkan "Server tidak dapat dihubungi" | API belum dijalankan. Jalankan `npm run dev` di folder `api` |
-| 404 `Endpoint tidak ditemukan` pada `GET /api/appointments/1` | Endpoint detail janji temu belum ada. Pakai `GET /api/appointments` atau `/filter` |
+| 404 `Janji temu tidak ditemukan` pada `GET /api/appointments/:id` | Id tidak ada. Ambil id dari field `Queue` pada `GET /api/appointments` |
 | 404 pada `PUT /api/doctors/...` | Pakai id angka, bukan nama |
 | 500 saat membuat janji temu | `appointment_time` atau `complaint` tidak dikirim, atau `status` bernilai tidak sah |
 | 500 saat mengubah status | Nilai status harus `Menunggu Konfirmasi`, `Dikonfirmasi`, atau `Dibatalkan` |
@@ -670,9 +714,10 @@ Batasan berikut ada di kode saat ini. Perubahannya menunggu keputusan tim (lihat
 
 - Foreign key tidak ditegakkan (`PRAGMA foreign_keys` nonaktif). Janji temu bisa menunjuk pasien atau dokter yang tidak ada, dan menghapus pasien atau dokter meninggalkan janji temu tanpa pemilik.
 - `Queue` adalah id janji temu, bukan nomor antrean harian per dokter.
-- Nilai status di database (`Menunggu Konfirmasi`, `Dikonfirmasi`, `Dibatalkan`) berbeda dengan `init.sql` (yang juga memuat `Selesai`).
+- Nilai status janji temu (`Menunggu Konfirmasi`, `Dikonfirmasi`, `Dibatalkan`) belum final. Web Admin masih memakai nilai status lain, sehingga badge status, filter status, dan halaman antrean di Web belum menampilkan status dengan benar.
 - `PUT /api/appointments/:id` hanya mengubah status; data janji temu lain tidak bisa diubah.
+- `GET /api/appointments/:id` belum memvalidasi id: id berupa huruf dibalas 404, bukan 400.
 - `status` dari body POST diterima apa adanya.
 - Format tanggal dan jam janji temu belum divalidasi.
 - `doctors_id` bisa terkirim sebagai teks.
-- Endpoint `GET /api/appointments/:id`, dashboard, dan autentikasi belum ada.
+- Endpoint dashboard dan autentikasi belum ada.
