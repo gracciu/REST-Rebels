@@ -1,5 +1,12 @@
 # Dokumentasi MEDICARE CLINIC
 
-Folder ini berisi dokumentasi proyek dan dikelola oleh Role E.
+Folder ini berisi dokumentasi perancangan dan analisis sistem MEDICARE CLINIC yang dikelola oleh Role E.
 
-Dokumentasi tim belum dipindahkan ke folder ini. Saat dipindahkan, kelompokkan sesuai jenis dokumennya, misalnya analisis sistem, desain UI, flowchart, dan use case.
+Dokumentasi yang tersedia meliputi:
+- Entity Relationship Diagram (ERD)
+- Flowchart sistem
+- Use Case Diagram
+- Arsitektur sistem
+- Laporan Project UTS
+
+Seluruh dokumentasi disimpan dalam folder ini sebagai referensi pengembangan dan pemahaman sistem MEDICARE CLINIC.
