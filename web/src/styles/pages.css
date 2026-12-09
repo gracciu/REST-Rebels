@@ -358,6 +358,58 @@
   white-space: nowrap;
 }
 
+/* ---------- Data Dokter ---------- */
+.doctor-list .toolbar-search--doctor {
+  width: auto;
+  flex: 0 1 480px;
+  min-width: 0;
+}
+.doctor-table .table {
+  table-layout: fixed;
+}
+.doctor-col--name {
+  width: 26%;
+}
+.doctor-col--email {
+  width: 30%;
+}
+.doctor-col--phone {
+  width: 18%;
+}
+.doctor-col--str {
+  width: 26%;
+}
+.doctor-col--actions {
+  width: 112px;
+}
+.doctor-table .actions {
+  margin-left: -10px;
+}
+.cell-ellipsis {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Kartu ponsel: email selebar kartu; isi kartu dokter boleh turun baris. */
+.patient-card__info .is-wide {
+  grid-column: 1 / -1;
+}
+.patient-card__info .is-wide dd,
+.doctor-cards .patient-card__info dd {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Modal dokter: label 14 px, tombol 44 px minimal 128 px. */
+.doctor-form .field__label {
+  font-size: 14px;
+  line-height: 20px;
+}
+.modal:has(.doctor-form) .modal__footer .btn {
+  min-width: 128px;
+}
+
 /* ---------- Detail Pasien ---------- */
 .patient-detail {
   display: grid;
@@ -857,14 +909,17 @@
   .list-toolbar {
     padding: 12px 16px;
   }
-  .patient-list .toolbar-search--patient {
+  .patient-list .toolbar-search--patient,
+  .doctor-list .toolbar-search--doctor {
     flex: 1 1 100%;
   }
+  .doctor-table,
   .patient-table,
   .patient-history__table {
     display: none;
   }
   .patient-cards,
+  .doctor-cards,
   .patient-history__list {
     display: block;
   }
