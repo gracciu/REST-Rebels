@@ -8,15 +8,30 @@ interface StatCardProps {
   label: string;
   value: number | string;
   caption: string;
+  /** Kartu navy yang ditonjolkan (Antrean Hari Ini). */
+  highlight?: boolean;
 }
 
-/** Kartu statistik Dashboard (ikon, label, nilai besar, keterangan). */
-export function StatCard({ icon: Icon, tone, label, value, caption }: StatCardProps) {
+const RINGS = [
+  { r: 149, opacity: 0.08 },
+  { r: 117, opacity: 0.11 },
+  { r: 85, opacity: 0.14 },
+];
+
+/** Kartu statistik Dashboard (ikon, label, nilai, keterangan). */
+export function StatCard({ icon: Icon, tone, label, value, caption, highlight = false }: StatCardProps) {
   return (
-    <div className="card stat-card">
+    <div className={`card stat-card${highlight ? ' stat-card--highlight' : ''}`}>
+      {highlight && (
+        <svg className="stat-card__rings" viewBox="0 0 300 300" aria-hidden>
+          {RINGS.map(({ r, opacity }) => (
+            <circle key={r} cx="150" cy="150" r={r} strokeOpacity={opacity} strokeWidth="1.2" />
+          ))}
+        </svg>
+      )}
       <div className="stat-card__top">
         <div className={`stat-card__icon stat-card__icon--${tone}`}>
-          <Icon size={24} aria-hidden />
+          <Icon size={highlight ? 22 : 20} aria-hidden />
         </div>
         <div className="stat-card__text">
           <p className="stat-card__label">{label}</p>

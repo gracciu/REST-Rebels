@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Plus, SearchX } from 'lucide-react';
+import { Plus, SearchX, Stethoscope } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -129,8 +129,8 @@ export function DaftarDokter() {
         }
       />
 
-      <Card className="card--table">
-        <div className="table-toolbar">
+      <Card className="card--table doctor-list">
+        <div className="table-toolbar list-toolbar">
           <SearchInput
             className="toolbar-search toolbar-search--doctor"
             value={search}
@@ -141,7 +141,8 @@ export function DaftarDokter() {
             label="Cari dokter"
             placeholder="Cari nama, email, atau No. STR…"
           />
-          <span className="table-toolbar__count" aria-live="polite">
+          <span className="table-toolbar__count list-count" aria-live="polite">
+            {data && <Stethoscope size={14} aria-hidden />}
             {loading && data ? 'Memuat…' : data ? `${doctors.length} dokter` : ''}
           </span>
         </div>

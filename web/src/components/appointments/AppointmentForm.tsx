@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Check, Ticket } from 'lucide-react';
+import { CalendarCheck, Check, Ticket } from 'lucide-react';
 import type { AppointmentInput } from '../../types/appointment';
 import type { Doctor } from '../../types/doctor';
 import type { Patient } from '../../types/patient';
@@ -70,96 +70,104 @@ export function AppointmentForm({
     }
   }
 
+  // Opsi pasien hanya nama (No. RM tidak ditampilkan di Web).
   const patientOptions = patients.map((p) => ({
     value: p.id,
     label: p.name,
-    description: p.medical_record_no ?? undefined,
     keywords: p.nik ?? undefined,
   }));
 
   return (
-    <Card className="form-card">
+    <Card className="form-card form-card--sectioned">
       <form onSubmit={handleSubmit} noValidate>
-        <h2 className="text-heading-card form-card__title">Data Janji Temu</h2>
-        {lockedReason && <Alert message={lockedReason} />}
-        {formError && <Alert message={formError} />}
+        <div className="form-section">
+          <div className="form-section__intro">
+            <span className="form-section__icon" aria-hidden>
+              <CalendarCheck size={20} />
+            </span>
+            <h2 className="text-heading-card">Data Janji Temu</h2>
+            <p>Daftarkan pasien ke dokter pada tanggal dan waktu kunjungan.</p>
+            <InfoNote icon={Ticket}>Nomor antrean dan status ditentukan otomatis oleh sistem.</InfoNote>
+          </div>
 
-        <div className="form-grid">
-          <FormField id="patient_id" label="Nama Pasien" required hint="Ketik untuk mencari pasien" error={errors.patient_id}>
-            <SearchSelect
-              id="patient_id"
-              options={patientOptions}
-              value={values.patient_id}
-              onChange={(v) => update('patient_id', v)}
-              placeholder="Pilih pasien"
-              disabled={locked}
-              invalid={Boolean(errors.patient_id)}
-              describedById={errors.patient_id ? 'patient_id-error' : 'patient_id-hint'}
-              emptyText="Pasien tidak ditemukan"
-            />
-          </FormField>
+          <div className="form-grid">
+            {lockedReason && <Alert message={lockedReason} />}
+            {formError && <Alert message={formError} />}
 
-          <FormField id="doctor_id" label="Nama Dokter" required error={errors.doctor_id}>
-            <Select
-              id="doctor_id"
-              value={values.doctor_id ?? ''}
-              disabled={locked}
-              onChange={(e) => update('doctor_id', e.target.value ? Number(e.target.value) : null)}
-              {...describedBy('doctor_id', errors.doctor_id)}
-            >
-              <option value="">Pilih dokter</option>
-              {doctors.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.name}
-                </option>
-              ))}
-            </Select>
-          </FormField>
+            <FormField id="patient_id" label="Nama Pasien" required hint="Ketik untuk mencari pasien" error={errors.patient_id}>
+              <SearchSelect
+                id="patient_id"
+                options={patientOptions}
+                value={values.patient_id}
+                onChange={(v) => update('patient_id', v)}
+                placeholder="Pilih pasien"
+                disabled={locked}
+                invalid={Boolean(errors.patient_id)}
+                describedById={errors.patient_id ? 'patient_id-error' : 'patient_id-hint'}
+                emptyText="Pasien tidak ditemukan"
+              />
+            </FormField>
 
-          <FormField
-            id="appointment_date"
-            label="Tanggal Janji Temu"
-            required
-            hint="Tidak boleh sebelum hari ini"
-            error={errors.appointment_date}
-          >
-            <DateInput
+            <FormField id="doctor_id" label="Nama Dokter" required error={errors.doctor_id}>
+              <Select
+                id="doctor_id"
+                value={values.doctor_id ?? ''}
+                disabled={locked}
+                onChange={(e) => update('doctor_id', e.target.value ? Number(e.target.value) : null)}
+                {...describedBy('doctor_id', errors.doctor_id)}
+              >
+                <option value="">Pilih dokter</option>
+                {doctors.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.name}
+                  </option>
+                ))}
+              </Select>
+            </FormField>
+
+            <FormField
               id="appointment_date"
-              min={mode === 'create' ? todayIso() : undefined}
-              value={values.appointment_date}
-              disabled={locked}
-              onChange={(value) => update('appointment_date', value)}
-              {...describedBy('appointment_date', errors.appointment_date, 'hint')}
-            />
-          </FormField>
+              label="Tanggal Janji Temu"
+              required
+              hint="Tidak boleh sebelum hari ini"
+              error={errors.appointment_date}
+            >
+              <DateInput
+                id="appointment_date"
+                min={mode === 'create' ? todayIso() : undefined}
+                value={values.appointment_date}
+                disabled={locked}
+                onChange={(value) => update('appointment_date', value)}
+                {...describedBy('appointment_date', errors.appointment_date, 'hint')}
+              />
+            </FormField>
 
-          <FormField id="appointment_time" label="Waktu Janji Temu" required error={errors.appointment_time}>
-            <input
-              id="appointment_time"
-              type="time"
-              className="input"
-              value={values.appointment_time}
-              disabled={locked}
-              onChange={(e) => update('appointment_time', e.target.value)}
-              {...describedBy('appointment_time', errors.appointment_time)}
-            />
-          </FormField>
+            <FormField id="appointment_time" label="Waktu Janji Temu" required error={errors.appointment_time}>
+              <input
+                id="appointment_time"
+                type="time"
+                className="input"
+                value={values.appointment_time}
+                disabled={locked}
+                onChange={(e) => update('appointment_time', e.target.value)}
+                {...describedBy('appointment_time', errors.appointment_time)}
+              />
+            </FormField>
 
-          <FormField id="complaint" label="Keluhan Pasien" required error={errors.complaint} className="form-grid__full">
-            <textarea
-              id="complaint"
-              className="input"
-              maxLength={500}
-              placeholder="Keluhan utama pasien"
-              value={values.complaint}
-              disabled={locked}
-              onChange={(e) => update('complaint', e.target.value)}
-              {...describedBy('complaint', errors.complaint)}
-            />
-          </FormField>
+            <FormField id="complaint" label="Keluhan Pasien" required error={errors.complaint} className="form-grid__full">
+              <textarea
+                id="complaint"
+                className="input"
+                maxLength={500}
+                placeholder="Keluhan utama pasien"
+                value={values.complaint}
+                disabled={locked}
+                onChange={(e) => update('complaint', e.target.value)}
+                {...describedBy('complaint', errors.complaint)}
+              />
+            </FormField>
+          </div>
         </div>
-
-        <InfoNote icon={Ticket}>Nomor antrean dan status ditentukan otomatis oleh sistem.</InfoNote>
 
         <div className="form-actions">
           <Button variant="secondary" onClick={onCancel} disabled={submitting} className="btn--cancel">

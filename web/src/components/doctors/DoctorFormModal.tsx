@@ -68,7 +68,7 @@ export function DoctorFormModal({ doctor, onClose, onSubmit }: DoctorFormModalPr
         </>
       }
     >
-      <form id="doctor-form" className="modal__body" onSubmit={handleSubmit} noValidate>
+      <form id="doctor-form" className="modal__body doctor-form" onSubmit={handleSubmit} noValidate>
         {formError && <Alert message={formError} />}
         <FormField id="doctor-name" label="Nama Dokter" required error={errors.name}>
           <input
@@ -78,7 +78,8 @@ export function DoctorFormModal({ doctor, onClose, onSubmit }: DoctorFormModalPr
             placeholder="Contoh: dr. Nama Dokter"
             value={values.name}
             onChange={(e) => update('name', e.target.value)}
-            autoFocus
+            // Fokus awal diatur Modal (data-autofocus) agar fokus bisa kembali ke tombol pemicu saat ditutup.
+            data-autofocus
             {...describedBy('doctor-name', errors.name)}
           />
         </FormField>
@@ -94,7 +95,8 @@ export function DoctorFormModal({ doctor, onClose, onSubmit }: DoctorFormModalPr
             {...describedBy('doctor-email', errors.email)}
           />
         </FormField>
-        <FormField id="doctor-phone" label="No. HP" hint="Opsional" error={errors.phone}>
+        {/* Tidak wajib: cukup ditandai tanpa tanda *, tanpa tulisan "Opsional". */}
+        <FormField id="doctor-phone" label="No. HP" error={errors.phone}>
           <input
             id="doctor-phone"
             className="input"
@@ -103,7 +105,7 @@ export function DoctorFormModal({ doctor, onClose, onSubmit }: DoctorFormModalPr
             placeholder="Contoh: 081234567890"
             value={values.phone}
             onChange={(e) => update('phone', e.target.value.replace(/[^\d+]/g, ''))}
-            {...describedBy('doctor-phone', errors.phone, 'Opsional')}
+            {...describedBy('doctor-phone', errors.phone)}
           />
         </FormField>
         <FormField id="doctor-str" label="No. STR" required error={errors.str_number}>

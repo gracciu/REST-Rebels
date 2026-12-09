@@ -1,5 +1,6 @@
 import type { Patient } from '../../types/patient';
-import { PatientRow } from './PatientRow';
+import { formatDate, genderLabel, initials } from '../../utils/format';
+import { PatientActions, PatientRow } from './PatientRow';
 
 interface PatientTableProps {
   patients: Patient[];
@@ -9,33 +10,58 @@ interface PatientTableProps {
 }
 
 /**
- * Tabel data pasien (kolom sesuai desain HF-02; di tablet kolom diringkas sesuai HF-18).
+ * Tabel data pasien: Nama 28%, kolom lain masing-masing 18%, semua rata kiri.
+ * Di bawah 1100 px Jenis Kelamin dan Tanggal Lahir disembunyikan; di ponsel tabel menjadi kartu berlabel.
  * Kolom NIK tidak ditampilkan karena REST API tidak menyimpannya; keputusan finalnya menunggu usulan D-11.
  */
 export function PatientTable({ patients, onView, onEdit, onDelete }: PatientTableProps) {
   return (
-    <div className="table-wrap">
-      <table className="table">
-        <thead>
-          <tr>
-            {/* Lebar mengikuti HF-02; kolom nama memakai ruang kolom NIK yang tidak ditampilkan. */}
-            <th className="hide-tablet" style={{ width: 147 }}>No. RM</th>
-            <th style={{ width: 427 }}>
-              <span className="hide-tablet">Nama Pasien</span>
-              <span className="show-tablet">Pasien</span>
-            </th>
-            <th className="hide-tablet" style={{ width: 63 }}>JK</th>
-            <th className="hide-tablet" style={{ width: 147 }}>Tgl. Lahir</th>
-            <th style={{ width: 175 }}>No. HP</th>
-            <th style={{ width: 168 }}>Aksi</th>
-          </tr>
-        </thead>
-        <tbody>
-          {patients.map((p) => (
-            <PatientRow key={p.id} patient={p} onView={onView} onEdit={onEdit} onDelete={onDelete} />
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <>
+      <div className="table-wrap patient-table">
+        <table className="table">
+          <thead>
+            <tr>
+              <th className="patient-col--name">Nama Pasien</th>
+              <th className="patient-col--extra">Jenis Kelamin</th>
+              <th className="patient-col--extra">Tanggal Lahir</th>
+              <th className="patient-col--phone">No. HP</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {patients.map((p) => (
+              <PatientRow key={p.id} patient={p} onView={onView} onEdit={onEdit} onDelete={onDelete} />
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Ponsel: kartu berlabel, isi sama dengan tabel. */}
+      <ul className="patient-cards" aria-label="Daftar pasien">
+        {patients.map((p) => (
+          <li key={p.id} className="patient-card">
+            <span className="patient-initials" aria-hidden>
+              {initials(p.name)}
+            </span>
+            <span className="patient-card__name">{p.name}</span>
+            <PatientActions patient={p} onView={onView} onEdit={onEdit} onDelete={onDelete} />
+            <dl className="patient-card__info">
+              <div>
+                <dt>Jenis Kelamin</dt>
+                <dd>{genderLabel(p.gender)}</dd>
+              </div>
+              <div>
+                <dt>Tanggal Lahir</dt>
+                <dd>{formatDate(p.birth_date)}</dd>
+              </div>
+              <div>
+                <dt>No. HP</dt>
+                <dd>{p.phone || '-'}</dd>
+              </div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

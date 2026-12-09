@@ -3,7 +3,8 @@ import { Check, CircleX, ListOrdered, Megaphone, RefreshCw, Stethoscope } from '
 import { PageHeader } from '../components/ui/PageHeader';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
-import { AppointmentStatusBadge, Badge } from '../components/ui/Badge';
+import { AppointmentStatusBadge } from '../components/ui/Badge';
+import { QueueNumber } from '../components/ui/QueueNumber';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { EmptyState, ErrorState, Skeleton } from '../components/ui/States';
 import { useApi } from '../hooks/useApi';
@@ -37,6 +38,7 @@ function groupByDoctor(list: Appointment[]): DoctorQueue[] {
   return [...groups.values()];
 }
 
+/** Warna titik ringkasan status, sama dengan warna badge status. */
 const CHIP_TONE = { waiting: 'warning', called: 'info', done: 'success', cancelled: 'neutral' } as const;
 const STATUSES: AppointmentStatus[] = ['waiting', 'called', 'done', 'cancelled'];
 
@@ -87,8 +89,8 @@ export function Antrean() {
               <Skeleton width="60%" />
             </div>
             <div className="queue-column__body">
-              <Skeleton height={72} />
-              <Skeleton height={72} />
+              <Skeleton height={96} />
+              <Skeleton height={96} />
             </div>
           </Card>
         ))}
@@ -110,12 +112,16 @@ export function Antrean() {
         {groups.map((g) => (
           <Card key={g.doctorId} className="queue-column">
             <div className="queue-column__header">
-              <Stethoscope size={20} className="queue-column__icon" aria-hidden />
+              <span className="queue-column__icon" aria-hidden>
+                <Stethoscope size={20} />
+              </span>
               <div className="queue-column__doctor">
-                <span className="queue-column__name">{g.doctorName}</span>
-                <span className="text-muted">{g.specialization}</span>
+                <span className="queue-column__name" title={g.doctorName}>
+                  {g.doctorName}
+                </span>
+                {g.specialization && <span className="queue-column__spec">{g.specialization}</span>}
               </div>
-              <span className="queue-column__count">{g.items.length} pasien</span>
+              <span className="list-count queue-column__count">{g.items.length} pasien</span>
             </div>
             <div className="queue-column__body">
               {g.items.map((a) => (
@@ -147,13 +153,15 @@ export function Antrean() {
         }
       />
       {data && (
-        <div className="queue-chips" aria-label="Jumlah antrean per status">
+        <Card className="queue-sum" role="group" aria-label="Jumlah antrean per status">
           {counts.map(({ status, count }) => (
-            <Badge key={status} tone={CHIP_TONE[status]}>
-              {STATUS_LABEL[status]}: {count}
-            </Badge>
+            <div key={status} className="queue-sum__item">
+              <span className={`queue-sum__dot queue-sum__dot--${CHIP_TONE[status]}`} aria-hidden />
+              <span className="queue-sum__label">{STATUS_LABEL[status]}</span>
+              <span className="queue-sum__count">{count}</span>
+            </div>
           ))}
-        </div>
+        </Card>
       )}
       {body}
 
@@ -179,38 +187,38 @@ interface QueueCardProps {
   onCancel: () => void;
 }
 
+/** Kartu antrean. Selesai/Dibatalkan tampil ringkas satu baris tanpa keluhan. */
 function QueueCard({ appointment: a, busy, onCall, onDone, onCancel }: QueueCardProps) {
   const active = a.status === 'waiting' || a.status === 'called';
+  const tone = a.status === 'called' ? ' queue-card--called' : active ? '' : ' queue-card--closed';
   return (
-    <div className={`queue-card${a.status === 'called' ? ' queue-card--called' : ''}`}>
-      <div className="queue-card__top">
-        <span className="queue-card__number">{a.queue_number}</span>
-        <div className="queue-card__info">
-          <span className="queue-card__name">{a.patient_name}</span>
-          <span className="queue-card__detail" title={a.complaint ?? undefined}>
-            {a.medical_record_no}
-            {a.complaint ? ` · ${a.complaint}` : ''}
-          </span>
-          <AppointmentStatusBadge status={a.status} />
-        </div>
-      </div>
+    <div className={`queue-card${tone}`}>
+      <QueueNumber value={a.queue_number} />
+      {/* Nama lengkap, tidak dipotong, agar tidak salah panggil. */}
+      <span className="queue-card__name">{a.patient_name}</span>
+      <AppointmentStatusBadge status={a.status} />
+      {a.complaint && (
+        <p className="queue-card__detail" title={a.complaint}>
+          {a.complaint}
+        </p>
+      )}
       {active ? (
         <div className="queue-card__actions">
-          <Button variant="secondary" size="sm" icon={CircleX} onClick={onCancel} disabled={busy}>
+          <Button variant="secondary" icon={CircleX} onClick={onCancel} disabled={busy}>
             Batalkan
           </Button>
           {a.status === 'waiting' ? (
-            <Button size="sm" icon={Megaphone} onClick={onCall} loading={busy}>
+            <Button icon={Megaphone} onClick={onCall} loading={busy}>
               Panggil
             </Button>
           ) : (
-            <Button variant="success" size="sm" icon={Check} onClick={onDone} loading={busy}>
+            <Button variant="success" icon={Check} onClick={onDone} loading={busy}>
               Selesai
             </Button>
           )}
         </div>
       ) : (
-        <p className="queue-card__none">Tidak ada aksi untuk status ini</p>
+        <p className="queue-card__none sr-only">Tidak ada aksi untuk status ini</p>
       )}
     </div>
   );

@@ -4,6 +4,7 @@ import { formatDate } from '../../utils/format';
 import { AppointmentStatusBadge } from '../ui/Badge';
 import { IconButton } from '../ui/IconButton';
 import { QueueNumber } from '../ui/QueueNumber';
+import { canCancel, canEdit, hasActions } from './appointmentActions';
 
 interface AppointmentRowProps {
   appointment: Appointment;
@@ -11,29 +12,47 @@ interface AppointmentRowProps {
   onCancel: (appointment: Appointment) => void;
 }
 
-/**
- * Baris janji temu, aksi mengikuti HF-09.
- * Ubah: hanya Menunggu. Batalkan: Menunggu/Dipanggil. Status lain tanpa aksi.
- */
+/** Tombol Ubah dan Batalkan untuk satu janji temu (dipakai di tabel dan kartu ponsel). */
+export function AppointmentActions({ appointment: a, onEdit, onCancel }: AppointmentRowProps) {
+  return (
+    <div className="actions">
+      {canEdit(a) && (
+        <IconButton icon={Pencil} label={`Ubah janji temu ${a.patient_name}`} tip="Ubah" onClick={() => onEdit(a)} />
+      )}
+      {canCancel(a) && (
+        <IconButton
+          icon={CircleX}
+          tone="danger"
+          label={`Batalkan janji temu ${a.patient_name}`}
+          tip="Batalkan"
+          onClick={() => onCancel(a)}
+        />
+      )}
+    </div>
+  );
+}
+
+/** Baris tabel janji temu. Di bawah 1200 px tanggal pindah ke bawah nama pasien. */
 export function AppointmentRow({ appointment: a, onEdit, onCancel }: AppointmentRowProps) {
-  const canEdit = a.status === 'waiting';
-  const canCancel = a.status === 'waiting' || a.status === 'called';
   return (
     <tr>
       <td>
         <QueueNumber value={a.queue_number} />
       </td>
-      <td className="cell-nowrap">{formatDate(a.appointment_date)}</td>
+      <td className="cell-nowrap appointment-col--date">{formatDate(a.appointment_date)}</td>
       <td>
-        <span className="cell-main">{a.patient_name}</span>
-        <span className="cell-sub">{a.medical_record_no}</span>
+        <span className="cell-main cell-ellipsis" title={a.patient_name}>
+          {a.patient_name}
+        </span>
+        <span className="cell-sub appointment-subdate">{formatDate(a.appointment_date)}</span>
       </td>
       <td>
-        <span className="cell-main">{a.doctor_name}</span>
-        <span className="cell-sub">{a.doctor_specialization}</span>
+        <span className="cell-main cell-ellipsis">{a.doctor_name}</span>
+        <span className="cell-sub cell-ellipsis">{a.doctor_specialization}</span>
       </td>
       <td>
-        <span className="cell-truncate" title={a.complaint ?? undefined}>
+        {/* Keluhan maksimal dua baris; isi lengkap di tooltip. */}
+        <span className="cell-clamp2" title={a.complaint ?? undefined}>
           {a.complaint || '-'}
         </span>
       </td>
@@ -41,20 +60,10 @@ export function AppointmentRow({ appointment: a, onEdit, onCancel }: Appointment
         <AppointmentStatusBadge status={a.status} />
       </td>
       <td>
-        {canEdit || canCancel ? (
-          <div className="actions">
-            {canEdit && <IconButton icon={Pencil} label={`Ubah janji temu ${a.patient_name}`} onClick={() => onEdit(a)} />}
-            {canCancel && (
-              <IconButton
-                icon={CircleX}
-                tone="danger"
-                label={`Batalkan janji temu ${a.patient_name}`}
-                onClick={() => onCancel(a)}
-              />
-            )}
-          </div>
+        {hasActions(a) ? (
+          <AppointmentActions appointment={a} onEdit={onEdit} onCancel={onCancel} />
         ) : (
-          <span className="cell-muted" aria-label="Tidak ada aksi">
+          <span className="cell-muted cell-noaction" aria-label="Tidak ada aksi">
             —
           </span>
         )}

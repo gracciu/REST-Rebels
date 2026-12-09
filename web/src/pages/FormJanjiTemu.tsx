@@ -68,7 +68,6 @@ export function FormJanjiTemu() {
   }
 
   const title = isEdit ? 'Ubah Janji Temu' : 'Buat Janji Temu';
-  const subtitle = 'Daftarkan pasien ke dokter pada tanggal dan waktu kunjungan';
 
   let content;
   if (current.error?.status === 404) {
@@ -144,7 +143,8 @@ export function FormJanjiTemu() {
 
   return (
     <>
-      <PageHeader title={title} subtitle={subtitle} />
+      {/* Keterangan form ada di dalam kartu, di samping judul bagian. */}
+      <PageHeader title={title} />
       {content}
     </>
   );
