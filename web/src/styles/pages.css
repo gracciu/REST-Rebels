@@ -720,17 +720,60 @@
 }
 
 /* ---------- Antrean ---------- */
-.queue-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+/* Ringkasan status: satu kartu dibagi empat, angka terbaca sekilas. */
+.queue-sum {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-bottom: -4px;
+}
+.queue-sum__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 20px;
+}
+.queue-sum__item + .queue-sum__item {
+  border-left: 1px solid var(--color-border-default);
+}
+.queue-sum__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.queue-sum__dot--warning {
+  background: var(--color-warning-text);
+}
+.queue-sum__dot--info {
+  background: var(--color-info-text);
+}
+.queue-sum__dot--success {
+  background: var(--color-success-text);
+}
+.queue-sum__dot--neutral {
+  background: var(--color-neutral-text);
+}
+.queue-sum__label {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.queue-sum__count {
+  margin-left: auto;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
 }
 
 .queue-board {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 20px;
   align-items: start;
 }
 
@@ -740,18 +783,21 @@
 
 .queue-column__header {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  min-height: 76px;
-  padding: 18px 20px 16px;
-  background: var(--color-row-hover);
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
   border-bottom: 1px solid var(--color-border-default);
 }
 
 .queue-column__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-50);
   color: var(--color-primary-600);
-  flex-shrink: 0;
-  margin-top: 1px;
+  flex: none;
 }
 
 .queue-column__doctor {
@@ -765,113 +811,133 @@
   font-size: 15px;
   line-height: 20px;
   font-weight: 700;
+  color: var(--color-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.queue-column__doctor .text-muted {
+.queue-column__spec {
   font-size: 13px;
   line-height: 18px;
+  color: var(--color-text-secondary);
 }
 
 .queue-column__count {
-  font-size: 13px;
-  line-height: 20px;
-  font-weight: 500;
-  color: var(--color-text-muted);
-  white-space: nowrap;
+  flex: none;
 }
 
 .queue-column__body {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 16px;
+  gap: 12px;
+  padding: 14px;
 }
 
+/* Kartu: nomor | nama lengkap | badge; keluhan dua baris; aksi dipisah garis tipis. */
 .queue-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-height: 140px;
-  padding: 16px 16px 12px;
-  border: 1px solid var(--color-border-default);
-  border-radius: 12px;
-  background: var(--color-bg-surface);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
-}
-
-.queue-card:hover {
-  border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-raised);
-}
-
-.queue-card--called,
-.queue-card--called:hover {
-  background: var(--color-primary-50);
-  border: 1.5px solid var(--color-primary-600);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-600) 14%, transparent);
-}
-
-.queue-card__top {
-  display: flex;
-  gap: 16px;
-  min-width: 0;
-}
-
-.queue-card__number {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  background: var(--color-bg-subtle);
+  position: relative;
   display: grid;
-  place-items: center;
-  font-size: 22px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  flex-shrink: 0;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 12px;
+  row-gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
 }
 
-.queue-card--called .queue-card__number {
-  background: var(--color-primary-600);
-  color: var(--color-on-primary);
-}
-
-.queue-card__info {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  min-width: 0;
+.queue-card .queue-number {
+  grid-row: 1 / 3;
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
 }
 
 .queue-card__name {
   font-size: 15px;
-  line-height: 20px;
+  line-height: 22px;
   font-weight: 600;
+  color: var(--color-text-primary);
+  overflow-wrap: break-word;
+}
+
+.queue-card .badge {
+  align-self: start;
 }
 
 .queue-card__detail {
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--color-text-muted);
-  max-width: 100%;
+  grid-column: 2 / 4;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  margin-top: -4px;
 }
 
 .queue-card__actions {
+  grid-column: 1 / -1;
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-default);
 }
 
-.queue-card__none {
-  margin-top: 4px;
-  font-size: 12px;
-  line-height: 16px;
-  color: var(--color-text-subtle);
+.queue-card__actions .btn {
+  height: 40px;
+  padding: 0 14px;
+}
+
+/* Dipanggil: garis kiri 3 px, tepi dan nomor warna status Dipanggil (sama dengan badge). */
+.queue-card--called {
+  border-color: var(--color-info-text);
+  box-shadow: inset 3px 0 0 var(--color-info-text);
+  background: color-mix(in srgb, var(--color-info-soft) 45%, var(--color-bg-surface));
+}
+
+.queue-card--called .queue-number {
+  background: var(--color-info-text);
+  box-shadow: none;
+  color: var(--color-bg-surface);
+}
+
+/* Selesai/Dibatalkan: satu baris ringkas, latar redup, tanpa keluhan. */
+.queue-card--closed {
+  align-items: center;
+  row-gap: 0;
+  padding: 10px 14px;
+  background: var(--color-bg-subtle);
+}
+
+.queue-card--closed .queue-number {
+  grid-row: auto;
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+  background: var(--color-neutral-soft);
+  box-shadow: none;
+  color: var(--color-text-secondary);
+}
+
+.queue-card--closed .queue-card__name {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.queue-card--closed .queue-card__detail {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .queue-card__actions .btn {
+    height: 44px;
+  }
 }
 
 /* ---------- Responsif ---------- */
@@ -952,6 +1018,20 @@
 @media (max-width: 899px) {
   .appointment-table {
     display: none;
+  }
+  /* Papan antrean satu kolom agar nama lengkap tidak terpotong di tengah kata. */
+  .queue-board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .queue-sum {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .queue-sum__item:nth-child(3) {
+    border-left: 0;
+  }
+  .queue-sum__item:nth-child(n + 3) {
+    border-top: 1px solid var(--color-border-default);
   }
   .appointment-cards {
     display: block;
@@ -1059,6 +1139,17 @@
   }
   .appointment-list .toolbar-field {
     flex-basis: 100%;
+  }
+  .queue-sum__item {
+    padding: 12px 14px;
+  }
+  .queue-sum__count {
+    font-size: 20px;
+  }
+  .queue-card__actions .btn {
+    flex: 1;
+    height: 44px;
+    justify-content: center;
   }
   .doctor-table,
   .patient-table,
