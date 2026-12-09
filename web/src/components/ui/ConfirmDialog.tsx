@@ -50,7 +50,7 @@ export function ConfirmDialog({
       </div>
       <div className="confirm__actions">
         {/* Fokus awal ke Batal (pilihan aman): Enter tidak langsung menjalankan aksi yang tidak bisa dibatalkan. */}
-        <Button variant="secondary" onClick={onCancel} disabled={loading} autoFocus>
+        <Button variant="secondary" onClick={onCancel} disabled={loading} data-autofocus>
           Batal
         </Button>
         <Button variant={confirmVariant} onClick={onConfirm} loading={loading}>

@@ -78,7 +78,8 @@ export function DoctorFormModal({ doctor, onClose, onSubmit }: DoctorFormModalPr
             placeholder="Contoh: dr. Nama Dokter"
             value={values.name}
             onChange={(e) => update('name', e.target.value)}
-            autoFocus
+            // Fokus awal diatur Modal (data-autofocus) agar fokus bisa kembali ke tombol pemicu saat ditutup.
+            data-autofocus
             {...describedBy('doctor-name', errors.name)}
           />
         </FormField>
