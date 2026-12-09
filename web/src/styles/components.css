@@ -7,38 +7,39 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   height: var(--control-height);
-  padding: 0 16px;
+  padding: 0 18px;
   border-radius: var(--radius-md);
-  border: 1px solid transparent;
+  border: 0;
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.12s var(--ease-out);
+  transition: background-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease, transform 0.12s var(--ease-out);
 }
 
 .btn:active:not(:disabled) {
   transform: translateY(1px);
 }
 
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 .btn svg {
   flex-shrink: 0;
 }
 
-/* Tombol berikon: ruang kanan sedikit lebih lebar, mendekati HF-00. */
-.btn--md:has(> svg) {
-  padding-right: 20px;
-}
-
 .btn--sm {
   height: var(--control-height-sm);
-  gap: 8px;
+  gap: 6px;
   padding: 0 12px;
   font-size: 13px;
   line-height: 18px;
+  border-radius: var(--radius-sm);
 }
 
 .btn--block {
@@ -48,22 +49,24 @@
 .btn--primary {
   background: var(--color-primary-600);
   color: var(--color-on-primary);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-primary-600) 30%, transparent);
 }
 .btn--primary:hover:not(:disabled) {
   background: var(--color-primary-700);
-  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--color-primary-600) 55%, transparent);
+}
+.btn--primary:active:not(:disabled) {
+  background: var(--color-primary-800);
 }
 
 .btn--secondary {
   background: var(--color-bg-surface);
-  border-color: var(--color-border-strong);
   color: var(--color-text-primary);
-  box-shadow: 0 1px 2px rgb(15 23 42 / 4%);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
 }
 .btn--secondary:hover:not(:disabled) {
-  background: var(--color-row-hover);
-  border-color: var(--color-border-input);
+  background: var(--color-bg-subtle);
+}
+.btn--secondary:active:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--color-border-input);
 }
 
 .btn--danger {
@@ -72,7 +75,6 @@
 }
 .btn--danger:hover:not(:disabled) {
   background: var(--color-error-text);
-  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--color-error) 55%, transparent);
 }
 
 .btn--success {
@@ -81,21 +83,26 @@
 }
 .btn--success:hover:not(:disabled) {
   background: var(--color-success-text);
-  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--color-success) 55%, transparent);
 }
 
 .btn--ghost {
   background: transparent;
-  color: var(--color-primary-600);
-  padding: 0 8px;
+  color: var(--color-primary-700);
+  padding: 0 10px;
 }
 .btn--ghost:hover:not(:disabled) {
   background: var(--color-primary-50);
 }
 
 .btn:disabled {
-  opacity: 0.6;
+  opacity: 0.45;
   cursor: not-allowed;
+  transform: none;
+}
+
+.btn[aria-busy='true'] {
+  opacity: 0.8;
+  cursor: progress;
 }
 
 .spin {
@@ -110,58 +117,81 @@
 
 /* ---------- IconButton ---------- */
 .icon-btn {
-  width: 32px;
-  height: 32px;
+  position: relative;
+  width: 36px;
+  height: 36px;
   display: inline-grid;
   place-items: center;
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border-default);
-  background: var(--color-bg-surface);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s var(--ease-out);
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s var(--ease-out);
 }
 .icon-btn:active:not(:disabled) {
   transform: scale(0.94);
 }
-.icon-btn--default {
-  color: var(--color-text-muted);
-}
-.icon-btn--danger {
-  color: var(--color-error);
-}
-.icon-btn--warning {
-  color: var(--color-warning);
-}
-.icon-btn--success {
-  color: var(--color-success);
+.icon-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 .icon-btn--default:hover:not(:disabled) {
   background: var(--color-primary-50);
-  border-color: color-mix(in srgb, var(--color-primary-600) 28%, transparent);
-  color: var(--color-primary-600);
+  color: var(--color-primary-700);
 }
 .icon-btn--danger:hover:not(:disabled) {
   background: var(--color-error-soft);
-  border-color: color-mix(in srgb, var(--color-error) 30%, transparent);
+  color: var(--color-error-text);
 }
 .icon-btn--warning:hover:not(:disabled) {
   background: var(--color-warning-soft);
-  border-color: color-mix(in srgb, var(--color-warning) 35%, transparent);
+  color: var(--color-warning-text);
 }
 .icon-btn--success:hover:not(:disabled) {
   background: var(--color-success-soft);
-  border-color: color-mix(in srgb, var(--color-success) 30%, transparent);
+  color: var(--color-success-text);
 }
 .icon-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
+}
+
+/* Satu tooltip bergaya dari data-tip (menggantikan title bawaan browser). */
+.icon-btn[data-tip]:hover::after,
+.icon-btn[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 5;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--color-text-primary);
+  color: var(--color-bg-surface);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .icon-btn[data-tip]:hover::after {
+    content: none;
+  }
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 /* ---------- Badge ---------- */
@@ -169,9 +199,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  height: 24px;
+  padding: 0 10px;
   border-radius: var(--radius-full);
-  box-shadow: inset 0 0 0 1px rgb(15 23 42 / 5%);
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
@@ -182,6 +212,7 @@
   height: 6px;
   border-radius: 50%;
   background: currentColor;
+  opacity: 0.85;
 }
 .badge--warning {
   background: var(--color-warning-soft);
@@ -209,7 +240,6 @@
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
   min-width: 0;
 }
 
@@ -218,7 +248,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 20px 24px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.card__header .text-heading-card {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
 }
 
 .card--table {
@@ -304,9 +341,10 @@
 }
 
 .field__label {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 600;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--color-text-primary);
 }
 
 .field__required {
@@ -336,11 +374,12 @@
   color: var(--color-error-text);
 }
 
+/* Semua input, select, tanggal, waktu, dan combobox 44 px. */
 .input {
   width: 100%;
   height: var(--control-height);
   padding: 0 12px;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-border-input);
   border-radius: var(--radius-md);
   background: var(--color-bg-surface);
   font-size: 14px;
@@ -351,11 +390,11 @@
 
 .input:hover:not(:disabled, [readonly], :focus, :focus-within),
 .search-input:hover:not(:focus-within) {
-  border-color: var(--color-border-input);
+  border-color: var(--color-text-muted);
 }
 
 .input::placeholder {
-  color: var(--color-text-subtle);
+  color: var(--color-text-muted);
 }
 
 .input:focus,
@@ -366,10 +405,17 @@
 }
 
 .input:disabled,
-.input[readonly],
 .input.is-disabled {
   background: var(--color-bg-subtle);
+  border-color: var(--color-border-default);
   color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.input[readonly] {
+  background: var(--color-bg-subtle);
+  border-color: var(--color-border-default);
+  color: var(--color-text-secondary);
 }
 
 textarea.input {
@@ -380,7 +426,7 @@ textarea.input {
 
 .field--error .input,
 .input--invalid {
-  border: 1.5px solid var(--color-error);
+  border-color: var(--color-error);
 }
 
 .field--error .input:focus {
@@ -485,8 +531,8 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   align-items: center;
   gap: 10px;
   height: var(--control-height);
-  padding: 0 12px;
-  border: 1px solid var(--color-border-strong);
+  padding: 0 6px 0 14px;
+  border: 1px solid var(--color-border-input);
   border-radius: var(--radius-md);
   background: var(--color-bg-surface);
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
@@ -496,7 +542,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-600) 18%, transparent);
 }
 .search-input__icon {
-  color: var(--color-text-subtle);
+  color: var(--color-text-muted);
   flex-shrink: 0;
 }
 .search-input input {
@@ -508,21 +554,25 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   height: 100%;
 }
 .search-input input::placeholder {
-  color: var(--color-text-subtle);
+  color: var(--color-text-muted);
 }
 .search-input input::-webkit-search-cancel-button {
   display: none;
 }
 .search-input__clear {
+  width: 32px;
+  height: 32px;
   border: 0;
   background: transparent;
-  padding: 2px;
-  color: var(--color-text-subtle);
+  color: var(--color-text-muted);
   cursor: pointer;
   display: grid;
-  border-radius: 4px;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
 }
 .search-input__clear:hover {
+  background: var(--color-bg-subtle);
   color: var(--color-text-primary);
 }
 
@@ -546,7 +596,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   text-overflow: ellipsis;
 }
 .combobox__control input::placeholder {
-  color: var(--color-text-subtle);
+  color: var(--color-text-muted);
 }
 .combobox__chevron {
   color: var(--color-text-muted);
@@ -568,10 +618,10 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   padding: 4px;
   animation: pop-in 0.14s var(--ease-out);
   list-style: none;
-  background: var(--color-bg-surface);
+  background: var(--color-bg-elevated);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-modal);
+  box-shadow: var(--shadow-raised);
 }
 .combobox__option {
   display: flex;
@@ -659,9 +709,11 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   font-weight: 500;
 }
 .info-note {
-  background: var(--color-primary-50);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary-600) 18%, transparent);
-  color: var(--color-primary-700);
+  background: var(--color-info-soft);
+  color: var(--color-info-text);
+}
+.info-note p {
+  color: var(--color-text-primary);
 }
 .info-note svg,
 .alert svg {
@@ -690,24 +742,24 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 
 .table th {
   height: 44px;
-  background: var(--color-row-hover);
-  border-block: 1px solid var(--color-border-default);
+  border-bottom: 1px solid var(--color-border-strong);
   padding: 0 8px 0 16px;
   text-align: left;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 16px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-text-muted);
   white-space: nowrap;
 }
 
 .table td {
-  height: 56px;
+  height: 60px;
   padding: 8px 8px 8px 16px;
   border-bottom: 1px solid var(--color-border-default);
   vertical-align: middle;
+  color: var(--color-text-secondary);
 }
 
 /* Tepi tabel sejajar dengan isi kartu (24 px). */
@@ -743,12 +795,13 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 }
 
 .table tbody tr:hover {
-  background: var(--color-row-hover);
+  background: var(--color-bg-subtle);
 }
 
 .cell-main {
   display: block;
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--color-text-primary);
 }
 
 .cell-sub {
@@ -836,29 +889,34 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 .pagination {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
-  padding: 12px 24px;
+  padding: 14px 20px;
   border-top: 1px solid var(--color-border-default);
   flex-wrap: wrap;
 }
 .pagination__info {
-  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 .pagination__pages {
+  margin-left: auto;
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
 }
 .pagination__btn {
-  min-width: 32px;
-  height: 32px;
+  min-width: 36px;
+  height: 36px;
   padding: 0 8px;
   border-radius: var(--radius-md);
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
   border: 1px solid var(--color-border-default);
   background: var(--color-bg-surface);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -866,23 +924,71 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 .pagination__btn:hover:not(:disabled):not(.is-active) {
   background: var(--color-primary-50);
   border-color: color-mix(in srgb, var(--color-primary-600) 28%, transparent);
-  color: var(--color-primary-600);
+  color: var(--color-primary-700);
 }
 .pagination__btn.is-active {
   background: var(--color-primary-600);
   border-color: var(--color-primary-600);
   color: var(--color-on-primary);
 }
+.pagination__btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
 .pagination__btn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
+}
+.pagination__gap {
+  min-width: 20px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+/* "Halaman x dari y" hanya di ponsel. */
+.pagination__label {
+  display: none;
+  padding: 0 8px;
+  font-size: 13px;
+  line-height: 44px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pagination__label b {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .pagination {
+    justify-content: center;
+    padding: 12px 16px;
+  }
+  .pagination__info {
+    width: 100%;
+    text-align: center;
+  }
+  .pagination__pages {
+    margin: 0;
+  }
+  .pagination__num,
+  .pagination__gap {
+    display: none;
+  }
+  .pagination__label {
+    display: inline-block;
+  }
+  .pagination__btn {
+    min-width: 44px;
+    height: 44px;
+  }
 }
 
 /* ---------- Kondisi: skeleton, kosong, galat ---------- */
 .skeleton {
   display: inline-block;
-  height: 14px;
-  border-radius: var(--radius-full);
+  height: 12px;
+  border-radius: 6px;
   background: linear-gradient(90deg, var(--color-bg-subtle) 0%, var(--color-border-default) 50%, var(--color-bg-subtle) 100%);
   background-size: 200% 100%;
   animation: shimmer 1.2s ease-in-out infinite;
@@ -909,8 +1015,9 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 }
 .skeleton-table__label {
   text-align: center;
+  font-size: 12px;
   color: var(--color-text-muted);
-  padding-top: 16px;
+  padding-top: 14px;
 }
 
 .state {
@@ -918,36 +1025,48 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 56px 24px;
-  gap: 8px;
+  padding: 48px 24px;
+  gap: 6px;
 }
 .state__icon {
-  width: 76px;
-  height: 76px;
+  position: relative;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+}
+/* Cincin tipis di sekeliling ikon. */
+.state__icon::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px currentColor;
+  opacity: 0.14;
 }
 .state__icon--neutral {
-  background: var(--color-neutral-soft);
-  box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-neutral-soft) 50%, transparent);
-  color: var(--color-text-subtle);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
 }
 .state__icon--error {
   background: var(--color-error-soft);
-  box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-error-soft) 45%, transparent);
-  color: var(--color-error);
+  color: var(--color-error-text);
 }
 .state__title {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 24px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .state__message {
   max-width: 340px;
+  font-size: 13px;
+  line-height: 20px;
   color: var(--color-text-muted);
-  margin-bottom: 16px;
+}
+.state .btn {
+  margin-top: 14px;
 }
 
 /* ---------- Modal ---------- */
@@ -959,15 +1078,15 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   display: grid;
   place-items: center;
   padding: 16px;
-  backdrop-filter: blur(2px);
   animation: fade-in 0.18s ease;
 }
 .modal {
   width: 100%;
   max-height: calc(100vh - 32px);
   overflow-y: auto;
-  background: var(--color-bg-surface);
-  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-default);
+  border-radius: 20px;
   box-shadow: var(--shadow-modal);
   animation: pop-in 0.2s var(--ease-out);
 }
@@ -975,6 +1094,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 20px 24px 0;
 }
 .modal__title {
@@ -983,42 +1103,47 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   font-weight: 700;
 }
 .modal__close {
+  width: 36px;
+  height: 36px;
+  margin: -6px -8px -6px 0;
   border: 0;
   background: transparent;
   color: var(--color-text-muted);
-  padding: 4px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   cursor: pointer;
   display: grid;
+  place-items: center;
+  flex-shrink: 0;
   transition: background-color 0.16s ease, color 0.16s ease;
 }
-.modal__close:hover {
+.modal__close:hover:not(:disabled) {
   background: var(--color-bg-subtle);
   color: var(--color-text-primary);
 }
+.modal__close:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
 .modal__body {
-  padding: 18px 24px 4px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.modal__footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  padding: 15px 24px;
-  border-top: 1px solid var(--color-border-default);
-}
-
-.confirm {
-  padding: 20px 24px 0;
+  padding: 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--color-border-default);
+}
+
+.confirm {
+  padding: 24px 24px 0;
+}
 .confirm__header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
 }
@@ -1029,20 +1154,21 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 }
 .confirm__row {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   align-items: flex-start;
+  margin-top: 14px;
 }
 .confirm__icon {
   width: 44px;
   height: 44px;
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 .confirm__icon--error {
   background: var(--color-error-soft);
-  color: var(--color-error);
+  color: var(--color-error-text);
 }
 .confirm__icon--warning {
   background: var(--color-warning-soft);
@@ -1050,24 +1176,55 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 }
 .confirm__icon--primary {
   background: var(--color-primary-50);
-  color: var(--color-primary-600);
+  color: var(--color-primary-700);
 }
 .confirm__message {
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  padding-top: 2px;
 }
 .confirm__note {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
   font-size: 13px;
-  line-height: 18px;
-  color: var(--color-text-muted);
+  line-height: 20px;
+  color: var(--color-text-secondary);
 }
 .confirm__actions {
   display: flex;
   justify-content: flex-end;
-  gap: 12px;
-  padding: 24px 24px 20px;
+  gap: 10px;
+  padding: 24px;
+}
+
+/* Ponsel: modal menjadi lembar dari bawah selebar layar, tombol sama lebar. */
+@media (max-width: 767px) {
+  .modal-overlay {
+    place-items: end stretch;
+    padding: 0;
+  }
+  .modal {
+    max-width: none !important;
+    max-height: 92vh;
+    border-radius: 20px 20px 0 0;
+    border-bottom: 0;
+    animation: sheet-up 0.24s var(--ease-out);
+  }
+  .modal__footer .btn,
+  .confirm__actions .btn {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
 }
 
 @keyframes fade-in {
@@ -1091,40 +1248,24 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   z-index: 60;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   width: 380px;
   max-width: calc(100vw - 32px);
 }
 .toast {
-  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  padding: 16px 16px 16px 20px;
-  background: var(--color-bg-surface);
+  padding: 14px 12px 14px 16px;
+  background: var(--color-bg-elevated);
   border: 1px solid var(--color-border-default);
-  border-radius: 12px;
-  box-shadow: var(--shadow-modal);
-  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
   animation: slide-in 0.24s var(--ease-out);
-}
-.toast::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-}
-.toast--success::before {
-  background: var(--color-success);
-}
-.toast--error::before {
-  background: var(--color-error);
-}
-.toast--info::before {
-  background: var(--color-primary-600);
 }
 .toast__icon {
   flex-shrink: 0;
+  margin-top: 1px;
 }
 .toast--success .toast__icon {
   color: var(--color-success);
@@ -1146,22 +1287,28 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   font-size: 14px;
   line-height: 20px;
   font-weight: 600;
+  color: var(--color-text-primary);
 }
 .toast__message {
   font-size: 13px;
-  line-height: 18px;
-  color: var(--color-text-muted);
+  line-height: 20px;
+  color: var(--color-text-secondary);
 }
 .toast__close {
+  width: 32px;
+  height: 32px;
+  margin: -6px -4px -6px 0;
   border: 0;
   background: transparent;
-  color: var(--color-text-subtle);
-  padding: 2px;
+  color: var(--color-text-muted);
   cursor: pointer;
   display: grid;
-  border-radius: 4px;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
 }
 .toast__close:hover {
+  background: var(--color-bg-subtle);
   color: var(--color-text-primary);
 }
 

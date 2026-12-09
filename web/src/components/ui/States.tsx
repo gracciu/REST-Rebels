@@ -34,7 +34,7 @@ export function EmptyState({ title, message, icon: Icon = Inbox, action }: Empty
   return (
     <div className="state">
       <div className="state__icon state__icon--neutral">
-        <Icon size={40} aria-hidden />
+        <Icon size={28} aria-hidden />
       </div>
       <h3 className="state__title">{title}</h3>
       <p className="state__message">{message}</p>
@@ -52,7 +52,7 @@ export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
     <div className="state" role="alert">
       <div className="state__icon state__icon--error">
-        <WifiOff size={40} aria-hidden />
+        <WifiOff size={28} aria-hidden />
       </div>
       <h3 className="state__title">Gagal memuat data</h3>
       <p className="state__message">{message ?? 'Server tidak dapat dihubungi. Periksa koneksi Anda, lalu coba lagi.'}</p>
