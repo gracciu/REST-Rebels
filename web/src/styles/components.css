@@ -47,12 +47,12 @@
 
 .btn--primary {
   background: var(--color-primary-600);
-  color: #fff;
-  box-shadow: 0 1px 2px rgb(37 99 235 / 30%);
+  color: var(--color-on-primary);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-primary-600) 30%, transparent);
 }
 .btn--primary:hover:not(:disabled) {
   background: var(--color-primary-700);
-  box-shadow: 0 6px 14px -6px rgb(37 99 235 / 55%);
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--color-primary-600) 55%, transparent);
 }
 
 .btn--secondary {
@@ -63,25 +63,25 @@
 }
 .btn--secondary:hover:not(:disabled) {
   background: var(--color-row-hover);
-  border-color: #94a3b8;
+  border-color: var(--color-border-input);
 }
 
 .btn--danger {
   background: var(--color-error);
-  color: #fff;
+  color: var(--color-on-error);
 }
 .btn--danger:hover:not(:disabled) {
   background: var(--color-error-text);
-  box-shadow: 0 6px 14px -6px rgb(220 38 38 / 55%);
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--color-error) 55%, transparent);
 }
 
 .btn--success {
   background: var(--color-success);
-  color: #fff;
+  color: var(--color-on-success);
 }
 .btn--success:hover:not(:disabled) {
   background: var(--color-success-text);
-  box-shadow: 0 6px 14px -6px rgb(22 163 74 / 55%);
+  box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--color-success) 55%, transparent);
 }
 
 .btn--ghost {
@@ -138,20 +138,20 @@
 }
 .icon-btn--default:hover:not(:disabled) {
   background: var(--color-primary-50);
-  border-color: #bfdbfe;
+  border-color: color-mix(in srgb, var(--color-primary-600) 28%, transparent);
   color: var(--color-primary-600);
 }
 .icon-btn--danger:hover:not(:disabled) {
   background: var(--color-error-soft);
-  border-color: #fecaca;
+  border-color: color-mix(in srgb, var(--color-error) 30%, transparent);
 }
 .icon-btn--warning:hover:not(:disabled) {
   background: var(--color-warning-soft);
-  border-color: #fde68a;
+  border-color: color-mix(in srgb, var(--color-warning) 35%, transparent);
 }
 .icon-btn--success:hover:not(:disabled) {
   background: var(--color-success-soft);
-  border-color: #bbf7d0;
+  border-color: color-mix(in srgb, var(--color-success) 30%, transparent);
 }
 .icon-btn:disabled {
   opacity: 0.5;
@@ -351,7 +351,7 @@
 
 .input:hover:not(:disabled, [readonly], :focus, :focus-within),
 .search-input:hover:not(:focus-within) {
-  border-color: #94a3b8;
+  border-color: var(--color-border-input);
 }
 
 .input::placeholder {
@@ -362,7 +362,7 @@
 .input:focus-within {
   outline: none;
   border-color: var(--color-primary-600);
-  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-600) 18%, transparent);
 }
 
 .input:disabled,
@@ -384,7 +384,7 @@ textarea.input {
 }
 
 .field--error .input:focus {
-  box-shadow: 0 0 0 3px rgb(220 38 38 / 15%);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-error) 16%, transparent);
 }
 
 input[type='date'].input {
@@ -493,7 +493,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 }
 .search-input:focus-within {
   border-color: var(--color-primary-600);
-  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-600) 18%, transparent);
 }
 .search-input__icon {
   color: var(--color-text-subtle);
@@ -627,7 +627,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-toggle-thumb);
   transition: transform 0.15s ease;
 }
 .toggle.is-on .toggle__thumb {
@@ -660,7 +660,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 }
 .info-note {
   background: var(--color-primary-50);
-  box-shadow: inset 0 0 0 1px #dbeafe;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary-600) 18%, transparent);
   color: var(--color-primary-700);
 }
 .info-note svg,
@@ -668,8 +668,8 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   flex-shrink: 0;
 }
 .alert--error {
-  background: #fef2f2;
-  box-shadow: inset 0 0 0 1px #fecaca;
+  background: var(--color-error-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-error) 30%, transparent);
   color: var(--color-error-text);
   font-weight: 600;
 }
@@ -797,7 +797,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   height: 32px;
   border-radius: var(--radius-sm);
   background: var(--color-primary-50);
-  box-shadow: inset 0 0 0 1px #dbeafe;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary-600) 18%, transparent);
   color: var(--color-primary-600);
   font-size: 15px;
   font-weight: 700;
@@ -865,13 +865,13 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 }
 .pagination__btn:hover:not(:disabled):not(.is-active) {
   background: var(--color-primary-50);
-  border-color: #bfdbfe;
+  border-color: color-mix(in srgb, var(--color-primary-600) 28%, transparent);
   color: var(--color-primary-600);
 }
 .pagination__btn.is-active {
   background: var(--color-primary-600);
   border-color: var(--color-primary-600);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 .pagination__btn:disabled {
   opacity: 0.5;
@@ -883,7 +883,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   display: inline-block;
   height: 14px;
   border-radius: var(--radius-full);
-  background: linear-gradient(90deg, #eef2f7 0%, #e2e8f0 50%, #eef2f7 100%);
+  background: linear-gradient(90deg, var(--color-bg-subtle) 0%, var(--color-border-default) 50%, var(--color-bg-subtle) 100%);
   background-size: 200% 100%;
   animation: shimmer 1.2s ease-in-out infinite;
 }
@@ -931,12 +931,12 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 }
 .state__icon--neutral {
   background: var(--color-neutral-soft);
-  box-shadow: 0 0 0 8px rgb(241 245 249 / 50%);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-neutral-soft) 50%, transparent);
   color: var(--color-text-subtle);
 }
 .state__icon--error {
   background: var(--color-error-soft);
-  box-shadow: 0 0 0 8px rgb(254 226 226 / 45%);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-error-soft) 45%, transparent);
   color: var(--color-error);
 }
 .state__title {

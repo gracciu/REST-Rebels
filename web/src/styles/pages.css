@@ -189,7 +189,7 @@
 
 .avatar {
   border-radius: 50%;
-  box-shadow: 0 0 0 4px rgb(239 246 255 / 70%), inset 0 0 0 1px #dbeafe;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary-50) 70%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--color-primary-600) 18%, transparent);
   background: var(--color-primary-50);
   color: var(--color-primary-600);
   display: grid;
@@ -316,7 +316,7 @@
 .queue-card--called:hover {
   background: var(--color-primary-50);
   border: 1.5px solid var(--color-primary-600);
-  box-shadow: 0 0 0 3px rgb(37 99 235 / 12%);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-600) 14%, transparent);
 }
 
 .queue-card__top {
@@ -340,7 +340,7 @@
 
 .queue-card--called .queue-card__number {
   background: var(--color-primary-600);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 .queue-card__info {

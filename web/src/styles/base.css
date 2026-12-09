@@ -28,6 +28,15 @@ p {
   margin: 0;
 }
 
+/* Judul memakai Plus Jakarta Sans; teks lain tetap Inter. */
+h1,
+h2,
+h3,
+.text-heading-page,
+.text-heading-card {
+  font-family: var(--font-heading);
+}
+
 button,
 input,
 select,
@@ -42,11 +51,11 @@ a {
 }
 
 ::selection {
-  background: rgb(37 99 235 / 18%);
+  background: color-mix(in srgb, var(--color-primary-600) 22%, transparent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-primary-600);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
