@@ -4,7 +4,7 @@ import { ArrowLeft, Pencil, Trash2 } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Card, CardHeader } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
-import { AppointmentStatusBadge, Badge } from '../components/ui/Badge';
+import { AppointmentStatusBadge } from '../components/ui/Badge';
 import { QueueNumber } from '../components/ui/QueueNumber';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { EmptyState, ErrorState, Skeleton, TableSkeleton } from '../components/ui/States';
@@ -78,7 +78,7 @@ export function DetailPasien() {
         { label: 'Jenis Kelamin', value: genderLabel(p.gender) },
         { label: 'Tanggal Lahir', value: `${formatDate(p.birth_date)}${age !== null ? ` (${age} tahun)` : ''}` },
         { label: 'No. HP', value: p.phone || '-' },
-        { label: 'Alamat', value: p.address || '-' },
+        { label: 'Alamat', value: p.address || '-', wide: true },
         { label: 'Terdaftar pada', value: formatDate(p.created_at) },
       ]
     : [];
@@ -100,81 +100,97 @@ export function DetailPasien() {
         }
       />
 
-      <Card className="detail-card">
-        {!p ? (
-          <div className="detail-card__head">
-            <Skeleton width={64} height={64} />
-            <Skeleton width={220} height={20} />
-          </div>
-        ) : (
-          <>
-            <div className="detail-card__head">
-              <div className="avatar avatar--lg" aria-hidden>
-                {initials(p.name)}
-              </div>
-              <div className="detail-card__title">
-                <h2>{p.name}</h2>
-                {p.medical_record_no && <Badge tone="info">{p.medical_record_no}</Badge>}
-              </div>
+      <div className="patient-detail">
+        <Card className="patient-profile">
+          {!p ? (
+            <div className="patient-profile__head">
+              <Skeleton width={60} height={60} />
+              <Skeleton width={180} height={20} />
             </div>
-            <dl className="detail-grid">
-              {info.map((item) => (
-                <div key={item.label} className="detail-grid__item">
-                  <dt>{item.label}</dt>
-                  <dd>{item.value}</dd>
+          ) : (
+            <>
+              <div className="patient-profile__head">
+                <span className="patient-initials patient-initials--lg" aria-hidden>
+                  {initials(p.name)}
+                </span>
+                <div className="patient-profile__title">
+                  <h2>{p.name}</h2>
+                  <p>Pasien</p>
                 </div>
-              ))}
-            </dl>
-          </>
-        )}
-      </Card>
-
-      <Card className="card--table">
-        <CardHeader title="Riwayat Janji Temu" />
-        {history.error ? (
-          <ErrorState message={history.error.message} onRetry={history.reload} />
-        ) : !history.data ? (
-          <TableSkeleton rows={2} columns={5} label="Memuat riwayat janji temu…" />
-        ) : history.data.length === 0 ? (
-          <EmptyState title="Belum ada riwayat janji temu" message="Janji temu pasien ini akan tampil di sini." />
-        ) : (
-          <div className="table-wrap">
-            <table className="table">
-              <thead>
-                <tr>
-                  <th style={{ width: 160 }}>Tanggal</th>
-                  <th style={{ width: 240 }}>Dokter</th>
-                  <th style={{ width: 140 }}>No. Antrean</th>
-                  <th style={{ width: 250 }}>Keluhan</th>
-                  <th style={{ width: 140 }}>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {history.data.map((a) => (
-                  <tr key={a.id}>
-                    <td className="cell-nowrap">{formatDate(a.appointment_date)}</td>
-                    <td>
-                      <span className="cell-main">{a.doctor_name}</span>
-                      <span className="cell-sub">{a.doctor_specialization}</span>
-                    </td>
-                    <td>
-                      <QueueNumber value={a.queue_number} />
-                    </td>
-                    <td>
-                      <span className="cell-truncate" title={a.complaint ?? undefined}>
-                        {a.complaint || '-'}
-                      </span>
-                    </td>
-                    <td>
-                      <AppointmentStatusBadge status={a.status} />
-                    </td>
-                  </tr>
+              </div>
+              <dl className="patient-profile__info">
+                {info.map((item) => (
+                  <div key={item.label} className={item.wide ? 'is-wide' : undefined}>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Card>
+              </dl>
+            </>
+          )}
+        </Card>
+
+        <Card className="card--table patient-history">
+          <CardHeader title="Riwayat Janji Temu" />
+          {history.error ? (
+            <ErrorState message={history.error.message} onRetry={history.reload} />
+          ) : !history.data ? (
+            <TableSkeleton rows={2} columns={5} label="Memuat riwayat janji temu…" />
+          ) : history.data.length === 0 ? (
+            <EmptyState title="Belum ada riwayat janji temu" message="Janji temu pasien ini akan tampil di sini." />
+          ) : (
+            <>
+              <div className="table-wrap patient-history__table">
+                <table className="table">
+                  <thead>
+                    <tr>
+                      <th className="patient-history__date">Tanggal</th>
+                      <th className="patient-history__doctor">Dokter</th>
+                      <th className="patient-history__queue">No. Antrean</th>
+                      <th>Keluhan</th>
+                      <th className="patient-history__status">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {history.data.map((a) => (
+                      <tr key={a.id}>
+                        <td className="cell-nowrap">{formatDate(a.appointment_date)}</td>
+                        <td>
+                          <span className="cell-main">{a.doctor_name}</span>
+                          <span className="cell-sub">{a.doctor_specialization}</span>
+                        </td>
+                        <td>
+                          <QueueNumber value={a.queue_number} />
+                        </td>
+                        <td>
+                          <span className="cell-wrap">{a.complaint || '-'}</span>
+                        </td>
+                        <td>
+                          <AppointmentStatusBadge status={a.status} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {/* Ponsel: daftar riwayat, isi sama dengan tabel. */}
+              <ul className="patient-history__list" aria-label="Riwayat janji temu">
+                {history.data.map((a) => (
+                  <li key={a.id}>
+                    <QueueNumber value={a.queue_number} />
+                    <span className="cell-main">
+                      {formatDate(a.appointment_date)} · {a.doctor_name}
+                    </span>
+                    <AppointmentStatusBadge status={a.status} />
+                    <span className="cell-sub">{a.doctor_specialization}</span>
+                    <span className="cell-wrap">{a.complaint || '-'}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </Card>
+      </div>
 
       <ConfirmDialog
         open={confirmOpen}

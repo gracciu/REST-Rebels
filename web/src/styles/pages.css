@@ -210,73 +210,352 @@
   min-width: 90px;
 }
 
-/* ---------- Detail Pasien ---------- */
-.detail-card {
-  padding: 28px 24px 32px;
+/* ---------- Data Pasien ---------- */
+.list-toolbar {
+  gap: 12px 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-border-default);
+}
+.patient-list .toolbar-search--patient {
+  width: auto;
+  flex: 0 1 480px;
+  min-width: 0;
+}
+/* Jumlah data: label kecil tepat di samping pencarian. */
+.list-count {
+  margin-left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-subtle);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.list-count svg {
+  color: var(--color-text-muted);
+}
+.list-count:empty {
+  display: none;
+}
+
+/* Nama 28%, kolom lain 18%, semua rata kiri. */
+.patient-table .table {
+  table-layout: fixed;
+}
+.patient-col--name {
+  width: 28%;
+}
+.patient-col--extra,
+.patient-col--phone {
+  width: 18%;
+}
+.patient-table .actions {
+  margin-left: -10px;
+}
+
+.patient-name {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.patient-name__text,
+.patient-card__name {
+  min-width: 0;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.patient-initials {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.patient-initials--lg {
+  width: 60px;
+  height: 60px;
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* Kartu pasien di ponsel. */
+.patient-cards {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0 16px;
+}
+.patient-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 14px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border-default);
+}
+.patient-card:last-child {
+  border-bottom: 0;
+}
+.patient-card .patient-initials {
+  grid-row: 1 / 3;
+  align-self: start;
+  margin-top: 2px;
+}
+.patient-card__name {
+  grid-column: 2;
+  grid-row: 1;
+}
+.patient-card .actions {
+  grid-column: 3;
+  grid-row: 1;
+  margin: -4px -6px -4px 0;
+}
+.patient-card__info {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin: 8px 0 0;
+}
+.patient-card__info div {
+  min-width: 0;
+}
+.patient-card__info dt {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.patient-card__info dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Detail Pasien ---------- */
+.patient-detail {
+  display: grid;
   gap: 24px;
 }
 
-.detail-card__head {
+.patient-profile {
+  overflow: hidden;
+}
+.patient-profile__head {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 0 0 24px;
-  border-bottom: 1px solid var(--color-bg-subtle);
+  gap: 18px;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--color-border-default);
 }
-
-.detail-card__title {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+.patient-profile__title {
+  min-width: 0;
 }
-
-.detail-card__title h2 {
-  font-size: 20px;
-  line-height: 28px;
+.patient-profile__title h2 {
+  font-size: 26px;
+  line-height: 34px;
   font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
-
-.avatar {
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary-50) 70%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--color-primary-600) 18%, transparent);
-  background: var(--color-primary-50);
-  color: var(--color-primary-600);
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.avatar--lg {
-  width: 64px;
-  height: 64px;
-  font-size: 18px;
-}
-
-.detail-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px 24px;
-  margin: 0;
-}
-
-.detail-grid__item dt {
+.patient-profile__title p {
+  margin-top: 2px;
   font-size: 13px;
   line-height: 18px;
-  font-weight: 500;
   color: var(--color-text-muted);
-  margin-bottom: 4px;
 }
-
-.detail-grid__item dd {
+.patient-profile__info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 32px;
   margin: 0;
+  padding: 24px 28px;
+}
+.patient-profile__info div {
+  min-width: 0;
+}
+.patient-profile__info .is-wide {
+  grid-column: span 2;
+}
+.patient-profile__info dt {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.patient-profile__info dd {
+  margin: 6px 0 0;
   font-size: 15px;
   line-height: 22px;
-  font-weight: 500;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
+}
+
+.patient-history__date {
+  width: 120px;
+}
+.patient-history__doctor {
+  width: 26%;
+}
+.patient-history__queue {
+  width: 116px;
+}
+.patient-history__status {
+  width: 132px;
+}
+.patient-history .table td {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+/* Keluhan dibungkus utuh, tidak dipotong. */
+.cell-wrap {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+}
+.patient-history__list {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0 16px;
+}
+.patient-history__list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 2px 14px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border-default);
+}
+.patient-history__list li:last-child {
+  border-bottom: 0;
+}
+.patient-history__list .queue-number {
+  grid-row: 1 / 4;
+}
+.patient-history__list .badge {
+  grid-column: 3;
+  grid-row: 1;
+}
+.patient-history__list .cell-sub,
+.patient-history__list .cell-wrap {
+  grid-column: 2 / 4;
+}
+
+/* Layar lebar: profil 300 px di kiri, riwayat di kanan. */
+@media (min-width: 1200px) {
+  .patient-detail {
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: start;
+  }
+  .patient-profile__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 24px;
+  }
+  .patient-profile__title h2 {
+    font-size: 22px;
+    line-height: 30px;
+  }
+  .patient-profile__info {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 22px 24px 24px;
+  }
+  .patient-profile__info .is-wide {
+    grid-column: auto;
+  }
+  .patient-history__date {
+    width: 100px;
+  }
+  .patient-history__doctor {
+    width: 22%;
+  }
+  .patient-history__queue {
+    width: 100px;
+  }
+  .patient-history__status {
+    width: 118px;
+  }
+}
+
+/* ---------- Form dua bagian: judul + keterangan di kiri, field di kanan ---------- */
+.form-card--sectioned {
+  max-width: none;
+  padding: 32px;
+}
+.form-section {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 40px;
+}
+.form-section__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--color-primary-50);
+  color: var(--color-primary-700);
+}
+.form-section__intro h2 {
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 26px;
+}
+.form-section__intro p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-text-secondary);
+}
+.form-card--sectioned .form-grid {
+  gap: 20px 24px;
+}
+.form-card--sectioned .field__label {
+  font-size: 14px;
+  line-height: 20px;
+}
+.form-card--sectioned textarea.input {
+  min-height: 104px;
+}
+.form-card--sectioned .form-actions {
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border-default);
+}
+.form-card--sectioned .form-actions .btn {
+  min-width: 128px;
 }
 
 /* ---------- Antrean ---------- */
@@ -435,7 +714,43 @@
 }
 
 /* ---------- Responsif ---------- */
+/* Di bawah 1100 px: daftar pasien hanya Nama, No. HP, Aksi; form bertumpuk. */
+@media (max-width: 1099px) {
+  .patient-col--extra {
+    display: none;
+  }
+  .patient-col--name {
+    width: 46%;
+  }
+  .patient-col--phone {
+    width: 27%;
+  }
+  .form-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .form-section__intro {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+  }
+  .form-section__intro h2 {
+    margin: 0;
+  }
+  .form-section__intro p {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+  }
+}
+
 @media (max-width: 1199px) {
+  .patient-profile__info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .patient-profile__info .is-wide {
+    grid-column: 1 / -1;
+  }
   .dashboard-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -539,14 +854,43 @@
   .form-actions .btn {
     flex: 1;
   }
-  .detail-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .list-toolbar {
+    padding: 12px 16px;
   }
-  .detail-card {
+  .patient-list .toolbar-search--patient {
+    flex: 1 1 100%;
+  }
+  .patient-table,
+  .patient-history__table {
+    display: none;
+  }
+  .patient-cards,
+  .patient-history__list {
+    display: block;
+  }
+  .patient-detail {
+    gap: 20px;
+  }
+  .patient-profile__head {
     padding: 20px;
   }
-  .detail-card__head {
-    padding-bottom: 20px;
+  .patient-profile__title h2 {
+    font-size: 22px;
+    line-height: 30px;
+  }
+  .patient-profile__info {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px;
+  }
+  .form-card--sectioned {
+    padding: 20px;
+  }
+  .form-card--sectioned .form-actions {
+    flex-direction: column-reverse;
+  }
+  .form-card--sectioned .form-actions .btn {
+    width: 100%;
   }
   .pagination {
     padding: 12px 16px;

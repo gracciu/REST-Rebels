@@ -57,9 +57,9 @@ export function genderLabel(g: Gender | null | undefined): string {
   return '-';
 }
 
-/** Nama pasien untuk pesan, ditambah No. RM bila tersedia. */
-export function patientLabel(p: Pick<Patient, 'name' | 'medical_record_no'>): string {
-  return p.medical_record_no ? `${p.name} (${p.medical_record_no})` : p.name;
+/** Nama pasien untuk pesan. No. RM tidak ditampilkan di Web. */
+export function patientLabel(p: Pick<Patient, 'name'>): string {
+  return p.name;
 }
 
 /** Umur dalam tahun dari tanggal lahir YYYY-MM-DD */

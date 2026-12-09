@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { SearchX, UserPlus } from 'lucide-react';
+import { SearchX, UserPlus, Users } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -26,11 +26,9 @@ export function DaftarPasien() {
   const debouncedSearch = useDebounce(search.trim());
   const fetcher = useCallback(() => patientService.getAll(), []);
   const { data, error, loading, reload } = useApi(fetcher);
-  // REST API saat ini belum mendukung pencarian, jadi data disaring di sisi Web.
+  // REST API saat ini belum mendukung pencarian, jadi data disaring di sisi Web (nama dan No. HP).
   const keyword = debouncedSearch.toLowerCase();
-  const patients = (data ?? []).filter(
-    (p) => !keyword || `${p.name} ${p.phone ?? ''} ${p.medical_record_no ?? ''}`.toLowerCase().includes(keyword),
-  );
+  const patients = (data ?? []).filter((p) => !keyword || `${p.name} ${p.phone ?? ''}`.toLowerCase().includes(keyword));
   const { page, setPage, pageItems, pageSize, total } = usePagination(patients);
 
   const [toDelete, setToDelete] = useState<Patient | null>(null);
@@ -113,8 +111,8 @@ export function DaftarPasien() {
         }
       />
 
-      <Card className="card--table">
-        <div className="table-toolbar">
+      <Card className="card--table patient-list">
+        <div className="table-toolbar list-toolbar">
           <SearchInput
             className="toolbar-search toolbar-search--patient"
             value={search}
@@ -122,7 +120,8 @@ export function DaftarPasien() {
             label="Cari pasien"
             placeholder="Cari nama atau No. HP…"
           />
-          <span className="table-toolbar__count" aria-live="polite">
+          <span className="table-toolbar__count list-count" aria-live="polite">
+            {data && <Users size={14} aria-hidden />}
             {loading && data ? 'Memuat…' : data ? `${patients.length} pasien` : ''}
           </span>
         </div>

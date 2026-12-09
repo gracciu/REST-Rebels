@@ -38,13 +38,8 @@ export function FormPasien() {
     try {
       // Respons sukses tidak selalu berisi data, jadi pesan memakai isian form.
       // Halaman daftar mengambil ulang data dari API saat dibuka.
-      const { data } = await patientService.create(values);
-      const name = values.name.trim();
-      showToast(
-        'success',
-        'Pasien berhasil ditambahkan',
-        data?.medical_record_no ? `${name} tersimpan dengan No. RM ${data.medical_record_no}` : `${name} tersimpan`,
-      );
+      await patientService.create(values);
+      showToast('success', 'Pasien berhasil ditambahkan', `${values.name.trim()} tersimpan`);
       navigate('/pasien');
       return undefined;
     } catch (err) {
@@ -65,10 +60,8 @@ export function FormPasien() {
 
   return (
     <>
-      <PageHeader
-        title={isEdit ? 'Ubah Data Pasien' : 'Tambah Pasien'}
-        subtitle="Lengkapi identitas pasien. Kolom bertanda * wajib diisi."
-      />
+      {/* Keterangan pengisian ada di dalam kartu form, di samping judul bagian. */}
+      <PageHeader title={isEdit ? 'Ubah Data Pasien' : 'Tambah Pasien'} />
       {isEdit ? (
         <EditPatient id={patientId} onSubmit={handleUpdate} onCancel={() => navigate(-1)} />
       ) : (
@@ -123,7 +116,6 @@ function EditPatient({ id, onSubmit, onCancel }: EditPatientProps) {
       key={data.id}
       mode="edit"
       initialValues={toInput(data)}
-      medicalRecordNo={data.medical_record_no ?? undefined}
       onSubmit={onSubmit}
       onCancel={onCancel}
     />
