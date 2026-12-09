@@ -775,15 +775,21 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 .combobox__option {
   display: flex;
   flex-direction: column;
-  padding: 8px 10px;
-  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 20px;
   cursor: pointer;
 }
+/* Opsi aktif (keyboard/hover) dan opsi terpilih ditandai jelas. */
 .combobox__option.is-active {
   background: var(--color-bg-subtle);
 }
+.combobox__option.is-selected {
+  background: var(--color-primary-50);
+}
 .combobox__option.is-selected .combobox__option-label {
-  color: var(--color-primary-600);
+  color: var(--color-primary-700);
   font-weight: 600;
 }
 .combobox__option-label {
@@ -1031,7 +1037,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 /* ---------- Pagination ---------- */

@@ -138,10 +138,10 @@
   width: 200px;
 }
 .toolbar-field--date {
-  width: 180px;
+  width: 184px;
 }
 .toolbar-field--status {
-  width: 180px;
+  width: 184px;
 }
 .toolbar-field--doctor {
   width: 240px;
@@ -150,10 +150,6 @@
   align-items: flex-end;
   padding-top: 18px;
   padding-bottom: 18px;
-}
-/* HF-09 menampilkan "Reset filter" dengan warna penuh saat filter masih bawaan. */
-.toolbar-reset:disabled {
-  opacity: 1;
 }
 .table-toolbar--filters .toolbar-reset,
 .table-toolbar--filters .table-toolbar__count {
@@ -408,6 +404,119 @@
 }
 .modal:has(.doctor-form) .modal__footer .btn {
   min-width: 128px;
+}
+
+/* ---------- Janji Temu ---------- */
+/* "Reset filter" pudar (gaya tombol nonaktif bawaan) saat filter masih bawaan. */
+.appointment-list .list-count {
+  height: 28px;
+  margin-left: auto;
+  margin-bottom: 8px;
+}
+.appointment-table .table {
+  table-layout: fixed;
+}
+.appointment-col--no {
+  width: 84px;
+}
+.appointment-col--date {
+  width: 120px;
+}
+.appointment-col--patient {
+  width: 18%;
+}
+.appointment-col--doctor {
+  width: 19%;
+}
+.appointment-col--status {
+  width: 136px;
+}
+.appointment-col--actions {
+  width: 112px;
+}
+.appointment-table .table td {
+  height: 68px;
+}
+.appointment-table .actions {
+  margin-left: -10px;
+}
+.cell-noaction {
+  padding-left: 4px;
+}
+/* Tanggal di bawah nama pasien hanya saat kolom Tanggal disembunyikan (< 1200 px). */
+.appointment-subdate {
+  display: none;
+}
+.cell-clamp2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+}
+
+/* Kartu janji temu di ponsel. */
+.appointment-cards {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0 16px;
+}
+.appointment-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 14px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border-default);
+}
+.appointment-card:last-child {
+  border-bottom: 0;
+}
+.appointment-card .queue-number {
+  grid-row: 1 / 3;
+  align-self: start;
+}
+.appointment-card__name {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 15px;
+  line-height: 22px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.appointment-card .badge {
+  grid-column: 3;
+  grid-row: 1;
+}
+.appointment-card__meta {
+  grid-column: 2 / 4;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-text-secondary);
+}
+.appointment-card__meta p + p {
+  margin-top: 2px;
+}
+.appointment-card__foot {
+  grid-column: 2 / 4;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+.appointment-card__foot .actions {
+  margin: -4px -6px -4px 0;
+}
+
+/* Form janji temu: info antrean di bawah keterangan, pesan galat selebar field. */
+.form-section__intro .info-note {
+  margin-top: 16px;
+}
+.form-section .form-grid > .alert {
+  grid-column: 1 / -1;
 }
 
 /* ---------- Detail Pasien ---------- */
@@ -790,13 +899,31 @@
   .form-section__intro h2 {
     margin: 0;
   }
-  .form-section__intro p {
+  .form-section__intro p,
+  .form-section__intro .info-note {
     grid-column: 1 / -1;
+  }
+  .form-section__intro p {
     margin-top: 10px;
+  }
+  /* Tanggal dan Status berdampingan; flex mengisi sisa agar pembulatan subpiksel tidak membuatnya turun baris. */
+  .appointment-list .toolbar-field--date,
+  .appointment-list .toolbar-field--status {
+    flex: 1 1 calc(50% - 12px);
+    width: auto;
+  }
+  .appointment-list .toolbar-field--doctor {
+    width: 100%;
   }
 }
 
 @media (max-width: 1199px) {
+  .appointment-col--date {
+    display: none;
+  }
+  .appointment-subdate {
+    display: block;
+  }
   .patient-profile__info {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -818,6 +945,17 @@
   }
   .table-toolbar--filters .table-toolbar__count {
     margin-left: auto;
+  }
+}
+
+/* Tablet sempit: tabel janji temu 7 kolom terlalu sempit untuk Keluhan, jadi memakai kartu. */
+@media (max-width: 899px) {
+  .appointment-table {
+    display: none;
+  }
+  .appointment-cards {
+    display: block;
+    padding: 0 24px;
   }
 }
 
@@ -912,6 +1050,15 @@
   .patient-list .toolbar-search--patient,
   .doctor-list .toolbar-search--doctor {
     flex: 1 1 100%;
+  }
+  .appointment-list .toolbar-reset {
+    width: 100%;
+  }
+  .appointment-cards {
+    padding: 0 16px;
+  }
+  .appointment-list .toolbar-field {
+    flex-basis: 100%;
   }
   .doctor-table,
   .patient-table,

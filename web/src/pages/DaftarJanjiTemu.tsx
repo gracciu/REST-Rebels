@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CalendarPlus, CircleX, RefreshCw, SearchX } from 'lucide-react';
+import { CalendarCheck, CalendarPlus, CircleX, RefreshCw, SearchX } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -129,8 +129,8 @@ export function DaftarJanjiTemu() {
         }
       />
 
-      <Card className="card--table">
-        <div className="table-toolbar table-toolbar--filters">
+      <Card className="card--table appointment-list">
+        <div className="table-toolbar table-toolbar--filters list-toolbar">
           <div className="toolbar-field toolbar-field--date">
             <label className="toolbar-field__label" htmlFor="filter-date">
               Tanggal
@@ -180,7 +180,8 @@ export function DaftarJanjiTemu() {
           <Button variant="ghost" icon={RefreshCw} onClick={resetFilter} disabled={isDefault} className="toolbar-reset">
             Reset filter
           </Button>
-          <span className="table-toolbar__count toolbar-count--bottom" aria-live="polite">
+          <span className="table-toolbar__count list-count" aria-live="polite">
+            {data && <CalendarCheck size={14} aria-hidden />}
             {loading && data ? 'Memuat…' : data ? `${appointments.length} janji temu` : ''}
           </span>
         </div>
