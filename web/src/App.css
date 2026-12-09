@@ -118,7 +118,8 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   color: var(--color-sidebar-text-muted);
-  padding: 0 10px 6px;
+  /* Ruang 12 px di bawah label agar tidak menempel ke sorotan menu aktif. */
+  padding: 0 10px 12px;
 }
 
 .sidebar__nav {
