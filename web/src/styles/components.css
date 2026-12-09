@@ -186,6 +186,19 @@
   .icon-btn[data-tip]:hover::after {
     content: none;
   }
+  /* Tombol tutup modal dan notifikasi 44 px, tombol kalender 40 px. Selektor dibuat lebih spesifik
+     karena aturan dasarnya ditulis sesudah blok ini. */
+  .modal .modal__close,
+  .toast .toast__close {
+    width: 44px;
+    height: 44px;
+  }
+  .date-input .date-input__button {
+    top: 2px;
+    right: 2px;
+    width: 40px;
+    height: 40px;
+  }
 }
 
 .actions {

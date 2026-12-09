@@ -940,6 +940,15 @@
   }
 }
 
+/* Layar sentuh: tautan teks di kepala kartu punya area sentuh 44 px. */
+@media (pointer: coarse) {
+  .card__header .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 /* ---------- Responsif ---------- */
 /* Di bawah 1100 px: daftar pasien hanya Nama, No. HP, Aksi; form bertumpuk. */
 @media (max-width: 1099px) {
@@ -1182,7 +1191,9 @@
   .form-card--sectioned .form-actions {
     flex-direction: column-reverse;
   }
+  /* flex: none agar tinggi tombol tetap 44 px saat ditumpuk vertikal. */
   .form-card--sectioned .form-actions .btn {
+    flex: none;
     width: 100%;
   }
   .pagination {
