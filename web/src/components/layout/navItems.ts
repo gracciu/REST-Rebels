@@ -8,7 +8,7 @@ export interface NavItem {
   end?: boolean;
 }
 
-/** Menu sidebar — urutan dan ikon sesuai desain Hi-Fi. */
+// Menu di sidebar
 export const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/pasien', label: 'Data Pasien', icon: Users },

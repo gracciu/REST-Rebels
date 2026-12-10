@@ -12,7 +12,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   block?: boolean;
 }
 
-/** Tombol sesuai komponen "Button" di Figma (Primary/Secondary/Danger/Success/Ghost, ukuran md & sm). */
+// Tombol (primary, secondary, danger, success, ghost)
 export function Button({
   variant = 'primary',
   size = 'md',

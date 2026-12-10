@@ -6,7 +6,7 @@ interface PageHeaderProps {
   actions?: ReactNode;
 }
 
-/** Judul halaman 36/700 (28 di ponsel) + subjudul, dengan tombol aksi di kanan. */
+// Judul + subjudul halaman, tombol aksi di kanan
 export function PageHeader({ title, subtitle, actions }: PageHeaderProps) {
   return (
     <div className="page-header">

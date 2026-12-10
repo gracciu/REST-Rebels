@@ -11,7 +11,7 @@ import { FormJanjiTemu } from './pages/FormJanjiTemu';
 import { Antrean } from './pages/Antrean';
 import { NotFound } from './pages/NotFound';
 
-/** Daftar rute Web Client MediCare Clinic. */
+// Daftar halaman (route) Web
 function App() {
   return (
     <Routes>

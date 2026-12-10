@@ -1,9 +1,9 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  /** Alamat REST API, mis. http://localhost:3000/api */
+  // alamat API
   readonly VITE_API_BASE_URL?: string;
-  /** "true" = pakai data dummy untuk preview UI (tidak menyentuh database). */
+  // "true" = pakai data dummy
   readonly VITE_USE_DUMMY_DATA?: string;
 }
 

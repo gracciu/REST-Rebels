@@ -2,15 +2,11 @@ import axios, { AxiosError } from 'axios';
 import type { ApiError, ApiFailure, ApiSuccess } from '../types/api';
 import { dummyAdapter } from './dummy/dummyAdapter';
 
-/** Alamat REST API, dibaca dari file .env (VITE_API_BASE_URL). */
+// Alamat API dari file .env
 export const API_BASE_URL: string =
   import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000/api';
 
-/**
- * Mode data dummy (hanya untuk preview UI selama REST API belum tersedia).
- * Aktif bila VITE_USE_DUMMY_DATA=true. Saat aktif, request tidak dikirim ke server
- * dan data TIDAK tersimpan di database. Halaman menampilkan banner peringatan.
- */
+// Mode data dummy (VITE_USE_DUMMY_DATA=true), data tidak masuk database
 export const USE_DUMMY_DATA: boolean = import.meta.env.VITE_USE_DUMMY_DATA === 'true';
 
 export const api = axios.create({
@@ -20,7 +16,7 @@ export const api = axios.create({
   ...(USE_DUMMY_DATA ? { adapter: dummyAdapter } : {}),
 });
 
-/** Mengubah galat Axios menjadi satu bentuk (ApiError) yang mudah ditampilkan. */
+// Ubah error dari axios jadi satu format
 export function toApiError(err: unknown): ApiError {
   if (axios.isAxiosError(err)) {
     const axiosErr = err as AxiosError<ApiFailure>;
@@ -36,12 +32,12 @@ export function toApiError(err: unknown): ApiError {
     }
     const body = axiosErr.response.data;
     const status = axiosErr.response.status;
-    // Detail teknis galat server (mis. teks SQLite) hanya dicatat di console, tidak ditampilkan ke pengguna.
+    // error server cukup di console, user lihat pesan umum
     if (status >= 500) {
       console.error('[API]', status, body?.error ?? body?.message);
       return { status, message: 'Terjadi gangguan pada server. Coba lagi beberapa saat.', fieldErrors: {} };
     }
-    // Pesan dari handler 404 server, yaitu endpoint yang belum tersedia di REST API.
+    // endpoint belum ada di API
     if (status === 404 && body?.message === 'Endpoint tidak ditemukan') {
       return { status, message: 'Fitur ini belum tersedia di server.', fieldErrors: {} };
     }
@@ -56,7 +52,7 @@ export function toApiError(err: unknown): ApiError {
   return { status: 0, message: 'Terjadi kesalahan yang tidak terduga.', fieldErrors: {} };
 }
 
-/** Menjalankan request lalu mengembalikan field `data` dari respons standar API. */
+// Jalankan request lalu ambil isi data
 export async function request<T>(promise: Promise<{ data: ApiSuccess<T> }>): Promise<T> {
   try {
     const res = await promise;
@@ -66,7 +62,7 @@ export async function request<T>(promise: Promise<{ data: ApiSuccess<T> }>): Pro
   }
 }
 
-/** Menjalankan request dan mengembalikan pesan sukses dari server beserta datanya. */
+// Sama seperti request, tapi ikut ambil pesan dari server
 export async function requestWithMessage<T>(
   promise: Promise<{ data: ApiSuccess<T> }>,
 ): Promise<{ data: T; message: string }> {

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Info } from 'lucide-react';
 
-/** Kotak informasi biru muda (mis. "No. Rekam Medis dibuat otomatis…"). */
+// Kotak info warna biru muda
 export function InfoNote({ icon: Icon = Info, children }: { icon?: LucideIcon; children: ReactNode }) {
   return (
     <div className="info-note">

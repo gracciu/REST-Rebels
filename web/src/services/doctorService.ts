@@ -11,28 +11,28 @@ function toBody(input: DoctorInput) {
   };
 }
 
-/** Route API memakai id dokter sebagai parameter. */
+// alamat endpoint dokter berdasarkan id
 function doctorPath(id: number) {
   return `/doctors/${id}`;
 }
 
 export const doctorService = {
-  /** GET /doctors. API belum mendukung pencarian, jadi penyaringan dilakukan di Web. */
+  // GET /doctors, pencarian di sisi Web
   async getAll(params: { search?: string } = {}) {
     const doctors = await request(api.get<ApiSuccess<Doctor[]>>('/doctors'));
     const search = params.search?.toLowerCase();
     if (!search) return doctors;
     return doctors.filter((d) => `${d.name} ${d.email} ${d.str_number}`.toLowerCase().includes(search));
   },
-  /** POST /doctors */
+  // POST /doctors
   create(input: DoctorInput) {
     return requestWithMessage(api.post<ApiSuccess<Doctor>>('/doctors', toBody(input)));
   },
-  /** PUT /doctors/:id */
+  // PUT /doctors/:id
   update(id: number, input: DoctorInput) {
     return requestWithMessage(api.put<ApiSuccess<Doctor>>(doctorPath(id), toBody(input)));
   },
-  /** DELETE /doctors/:id */
+  // DELETE /doctors/:id
   remove(id: number) {
     return requestWithMessage(api.delete<ApiSuccess<null>>(doctorPath(id)));
   },

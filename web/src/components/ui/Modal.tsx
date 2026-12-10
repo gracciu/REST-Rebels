@@ -9,18 +9,16 @@ interface ModalProps {
   width?: number;
   footer?: ReactNode;
   children: ReactNode;
-  /** Mencegah menutup modal saat proses simpan berjalan. */
+  // modal tidak bisa ditutup saat sedang menyimpan
   busy?: boolean;
   labelledBy?: string;
 }
 
-/** Modal dengan overlay gelap; tertutup dengan Esc atau klik di luar. */
+// Modal, bisa ditutup dengan Esc atau klik di luar
 export function Modal({ open, title, onClose, width = 520, footer, children, busy = false, labelledBy }: ModalProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
 
-  // Saat dibuka: ingat tombol pemicu, lalu fokus ke elemen bertanda data-autofocus (bila ada).
-  // Saat ditutup: fokus kembali ke tombol pemicu (bila tombol itu masih ada di halaman).
-  // Efek terpisah yang hanya bergantung pada `open`, agar perubahan `busy` tidak memindahkan fokus.
+  // waktu dibuka fokus ke input, waktu ditutup fokus balik ke tombol awal
   useEffect(() => {
     if (!open) return;
     const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;

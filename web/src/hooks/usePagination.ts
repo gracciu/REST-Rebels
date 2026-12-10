@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-/** Pagination di sisi klien. Halaman otomatis dibatasi jika jumlah data berkurang. */
+// Pagination di sisi Web
 export function usePagination<T>(items: T[], pageSize = 10) {
   const [page, setPage] = useState(1);
   const pageCount = Math.max(1, Math.ceil(items.length / pageSize));

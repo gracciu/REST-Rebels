@@ -1,8 +1,6 @@
-/* =========================================================
- * Komponen reusable — mengikuti komponen Figma
- * ========================================================= */
+/* Style komponen */
 
-/* ---------- Button ---------- */
+/* Button */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -115,7 +113,7 @@
   }
 }
 
-/* ---------- IconButton ---------- */
+/* IconButton */
 .icon-btn {
   position: relative;
   width: 36px;
@@ -158,7 +156,7 @@
   cursor: not-allowed;
 }
 
-/* Satu tooltip bergaya dari data-tip (menggantikan title bawaan browser). */
+/* tooltip dari data-tip */
 .icon-btn[data-tip]:hover::after,
 .icon-btn[data-tip]:focus-visible::after {
   content: attr(data-tip);
@@ -186,8 +184,7 @@
   .icon-btn[data-tip]:hover::after {
     content: none;
   }
-  /* Tombol tutup modal dan notifikasi 44 px, tombol kalender 40 px. Selektor dibuat lebih spesifik
-     karena aturan dasarnya ditulis sesudah blok ini. */
+  /* ukuran tombol tutup modal / toast / kalender */
   .modal .modal__close,
   .toast .toast__close {
     width: 44px;
@@ -207,7 +204,7 @@
   gap: 4px;
 }
 
-/* ---------- Badge ---------- */
+/* Badge */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -248,7 +245,7 @@
   color: var(--color-error-text);
 }
 
-/* ---------- Card ---------- */
+/* Card */
 .card {
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border-default);
@@ -275,13 +272,13 @@
   overflow: hidden;
 }
 
-/* Tabel tanpa pagination punya ruang bawah 16 px (HF-01, HF-05). */
+/* jarak bawah tabel tanpa pagination */
 .card--table:has(.table-wrap):not(:has(.pagination)) {
   padding-bottom: 16px;
 }
 
-/* ---------- StatCard ---------- */
-/* Kartu ringkas 96 px: ikon, label + keterangan, angka di kanan. */
+/* StatCard */
+/* kartu statistik: ikon, label, angka */
 .stat-card {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -350,7 +347,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Kartu navy yang ditonjolkan: sama di tema terang dan gelap, seperti ubin logo. */
+/* kartu navy */
 .stat-card--highlight {
   position: relative;
   isolation: isolate;
@@ -376,7 +373,7 @@
   display: flex;
   flex-direction: column;
 }
-/* Tata letak grid kartu ringkas tidak berlaku di kartu ini. */
+/* kartu navy tidak pakai grid */
 .stat-card--highlight .stat-card__icon,
 .stat-card--highlight .stat-card__label,
 .stat-card--highlight .stat-card__value,
@@ -447,8 +444,8 @@
   padding: 24px;
 }
 
-/* ---------- Form ---------- */
-/* Tinggi minimum menyamakan jarak baris form (96 px pada HF-03, 92 px pada HF-07). */
+/* Form */
+/* tinggi minimal baris form */
 .field {
   display: flex;
   flex-direction: column;
@@ -491,7 +488,7 @@
   color: var(--color-error-text);
 }
 
-/* Semua input, select, tanggal, waktu, dan combobox 44 px. */
+/* tinggi semua input 44px */
 .input {
   width: 100%;
   height: var(--control-height);
@@ -559,7 +556,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   opacity: 0.6;
 }
 
-/* Input tanggal DD/MM/YYYY */
+/* Input tanggal */
 .date-input {
   position: relative;
 }
@@ -589,7 +586,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   cursor: not-allowed;
   opacity: 0.5;
 }
-/* Hanya penentu posisi date picker bawaan; tidak terlihat dan tidak menerima klik. */
+/* input date asli disembunyikan, cuma untuk posisi kalender */
 .date-input__native {
   position: absolute;
   inset: 0;
@@ -606,7 +603,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   gap: 10px;
 }
 
-/* Pilihan berbentuk kotak 44 px; pilihan aktif bergaris biru dan tebal. */
+/* pilihan kotak (radio) */
 .radio {
   flex: 1;
   display: flex;
@@ -794,7 +791,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   line-height: 20px;
   cursor: pointer;
 }
-/* Opsi aktif (keyboard/hover) dan opsi terpilih ditandai jelas. */
+/* opsi aktif dan terpilih */
 .combobox__option.is-active {
   background: var(--color-bg-subtle);
 }
@@ -864,7 +861,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   margin-top: 6px;
 }
 
-/* InfoNote & Alert */
+/* InfoNote dan Alert */
 .info-note,
 .alert {
   display: flex;
@@ -894,7 +891,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   font-weight: 600;
 }
 
-/* ---------- Tabel ---------- */
+/* Tabel */
 .table-wrap {
   overflow-x: auto;
   scrollbar-width: thin;
@@ -930,7 +927,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   color: var(--color-text-secondary);
 }
 
-/* Tepi tabel sejajar dengan isi kartu (24 px). */
+/* jarak tepi tabel */
 .table th:first-child,
 .table td:first-child {
   padding-left: 24px;
@@ -944,7 +941,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
 }
 
 .table--tall {
-  /* Tabel janji temu: 7 kolom, digulir horizontal di layar sempit */
+  /* tabel janji temu bisa di-scroll ke samping */
   min-width: 980px;
 }
 
@@ -1053,7 +1050,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   color: var(--color-text-secondary);
 }
 
-/* ---------- Pagination ---------- */
+/* Pagination */
 .pagination {
   display: flex;
   align-items: center;
@@ -1112,7 +1109,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   text-align: center;
   color: var(--color-text-muted);
 }
-/* "Halaman x dari y" hanya di ponsel. */
+/* "Halaman x dari y" khusus HP */
 .pagination__label {
   display: none;
   padding: 0 8px;
@@ -1152,7 +1149,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   }
 }
 
-/* ---------- Kondisi: skeleton, kosong, galat ---------- */
+/* Loading, data kosong, error */
 .skeleton {
   display: inline-block;
   height: 12px;
@@ -1205,7 +1202,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   place-items: center;
   margin-bottom: 10px;
 }
-/* Cincin tipis di sekeliling ikon. */
+/* lingkaran di sekitar ikon */
 .state__icon::after {
   content: '';
   position: absolute;
@@ -1237,7 +1234,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   margin-top: 14px;
 }
 
-/* ---------- Modal ---------- */
+/* Modal */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1368,7 +1365,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   padding: 24px;
 }
 
-/* Ponsel: modal menjadi lembar dari bawah selebar layar, tombol sama lebar. */
+/* di HP modal muncul dari bawah */
 @media (max-width: 767px) {
   .modal-overlay {
     place-items: end stretch;
@@ -1408,7 +1405,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator {
   }
 }
 
-/* ---------- Toast ---------- */
+/* Toast */
 .toast-region {
   position: fixed;
   top: 84px;

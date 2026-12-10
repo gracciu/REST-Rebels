@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-/** Menunda perubahan nilai (dipakai pada kolom pencarian agar tidak request setiap ketikan). */
+// Menunda nilai pencarian supaya tidak request tiap ketik
 export function useDebounce<T>(value: T, delay = 300): T {
   const [debounced, setDebounced] = useState(value);
   useEffect(() => {

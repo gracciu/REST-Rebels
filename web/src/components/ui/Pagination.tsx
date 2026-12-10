@@ -4,19 +4,19 @@ interface PaginationProps {
   page: number;
   pageSize: number;
   total: number;
-  /** Kata benda untuk info, mis. "pasien". */
+  // contoh: "pasien"
   noun: string;
   onPageChange: (page: number) => void;
 }
 
 type PageItem = number | 'gap-start' | 'gap-end';
 
-/** Nomor halaman ringkas: 1 … 4 5 6 … 30. Semua nomor tampil bila halaman sedikit. */
+// Nomor halaman, contoh: 1 … 4 5 6 … 30
 function pageItems(page: number, pageCount: number): PageItem[] {
   if (pageCount <= 7) return Array.from({ length: pageCount }, (_, i) => i + 1);
   let from = Math.max(2, Math.min(page - 1, pageCount - 4));
   let to = Math.min(pageCount - 1, Math.max(page + 1, 5));
-  // Tanda … hanya dipakai bila menggantikan lebih dari satu nomor.
+  // tanda … dipakai kalau nomor yang disembunyikan lebih dari 1
   if (from === 3) from = 2;
   if (to === pageCount - 2) to = pageCount - 1;
   const items: PageItem[] = [1];
@@ -27,7 +27,7 @@ function pageItems(page: number, pageCount: number): PageItem[] {
   return items;
 }
 
-/** Footer tabel: "Menampilkan 1–6 dari 6 pasien" + tombol halaman. Di ponsel: "Halaman x dari y". */
+// Footer tabel: info jumlah data + tombol halaman
 export function Pagination({ page, pageSize, total, noun, onPageChange }: PaginationProps) {
   const pageCount = Math.max(1, Math.ceil(total / pageSize));
   const start = total === 0 ? 0 : (page - 1) * pageSize + 1;

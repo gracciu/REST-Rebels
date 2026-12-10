@@ -1,4 +1,4 @@
-/** Atribut aria yang menghubungkan input dengan pesan galat/petunjuk. */
+// Atribut aria untuk hubungkan input dengan pesan error
 export function describedBy(id: string, error?: string, hint?: string) {
   return {
     'aria-invalid': error ? true : undefined,

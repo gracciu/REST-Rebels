@@ -1,4 +1,4 @@
-/** Hasil pengiriman form: undefined jika berhasil, berisi galat jika gagal. */
+// undefined = berhasil, ada isi = error
 export interface SubmitResult {
   message?: string;
   fieldErrors?: Record<string, string>;

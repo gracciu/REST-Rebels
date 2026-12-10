@@ -1,6 +1,6 @@
 import type { Crumb } from './Topbar';
 
-/** Menentukan breadcrumb dari alamat halaman. */
+// Breadcrumb diambil dari alamat halaman
 export function crumbsFor(pathname: string): Crumb[] {
   const parts = pathname.split('/').filter(Boolean);
   const [section, second, third] = parts;

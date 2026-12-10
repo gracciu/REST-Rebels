@@ -11,10 +11,7 @@ interface AppointmentTableProps {
   onCancel: (appointment: Appointment) => void;
 }
 
-/**
- * Tabel janji temu (HF-09): No. 84 · Tanggal 120 · Pasien 18% · Dokter 19% · Keluhan sisa · Status 136 · Aksi 112.
- * Di ponsel tabel menjadi kartu.
- */
+// Tabel janji temu, di HP berubah jadi kartu
 export function AppointmentTable({ appointments, onEdit, onCancel }: AppointmentTableProps) {
   return (
     <>
@@ -39,7 +36,7 @@ export function AppointmentTable({ appointments, onEdit, onCancel }: Appointment
         </table>
       </div>
 
-      {/* Ponsel: nomor, nama, status; lalu dokter, tanggal, keluhan; aksi di bawah. */}
+      {/* tampilan HP */}
       <ul className="appointment-cards" aria-label="Daftar janji temu">
         {appointments.map((a) => (
           <li key={a.id} className="appointment-card">

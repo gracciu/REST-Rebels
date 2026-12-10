@@ -5,7 +5,7 @@ export interface SearchSelectOption {
   value: number;
   label: string;
   description?: string;
-  /** Teks tambahan yang ikut dicari (mis. NIK, No. RM). */
+  // teks tambahan yang ikut dicari
   keywords?: string;
 }
 
@@ -21,7 +21,7 @@ interface SearchSelectProps {
   emptyText?: string;
 }
 
-/** Combobox: pilih satu opsi sambil mengetik untuk mencari (dipakai untuk memilih pasien). */
+// Dropdown yang bisa dicari (untuk pilih pasien)
 export function SearchSelect({
   id,
   options,

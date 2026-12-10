@@ -7,7 +7,7 @@ import { DummyDataBanner } from '../components/ui/DummyDataBanner';
 import { ErrorBoundary } from '../components/ui/ErrorBoundary';
 import { USE_DUMMY_DATA } from '../services/api';
 
-/** Kerangka halaman admin: sidebar gelap + topbar + area konten (sesuai Hi-Fi). */
+// Layout halaman: sidebar + topbar + konten
 export function AppLayout() {
   const { pathname } = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -19,7 +19,7 @@ export function AppLayout() {
         <Topbar crumbs={crumbsFor(pathname)} onMenuClick={() => setDrawerOpen(true)} />
         {USE_DUMMY_DATA && <DummyDataBanner />}
         <main className="content" id="konten">
-          {/* key: pindah halaman mereset galat, sehingga menu lain tetap dapat dibuka. */}
+          {/* key supaya error reset saat pindah halaman */}
           <ErrorBoundary key={pathname}>
             <Outlet />
           </ErrorBoundary>

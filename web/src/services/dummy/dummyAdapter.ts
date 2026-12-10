@@ -1,12 +1,5 @@
-/* =========================================================
- * ⚠️ ADAPTER DATA DUMMY — HANYA UNTUK PREVIEW UI
- * Menggantikan request HTTP Axios dengan data di memori browser
- * ketika VITE_USE_DUMMY_DATA=true. Perubahan data hilang saat
- * halaman dimuat ulang dan TIDAK menyentuh database.
- * Bentuk respons mengikuti kontrak API sementara (PROVISIONAL):
- *   sukses: { success: true, message, data }
- *   gagal : { success: false, message, error, errors? }
- * ========================================================= */
+// DATA DUMMY, hanya untuk preview tampilan (VITE_USE_DUMMY_DATA=true).
+// Data disimpan di memori browser, hilang saat refresh, tidak masuk database.
 import { AxiosError, type AxiosAdapter, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios';
 import type { Appointment, AppointmentStatus } from '../../types/appointment';
 import type { Patient } from '../../types/patient';
@@ -83,7 +76,7 @@ function withRelations(a: AppointmentRecord): Appointment {
   };
 }
 
-/* ---------- Pasien ---------- */
+// Pasien
 function patientPayload(body: Body, current?: Patient) {
   const data = {
     nik: str(body.nik ?? current?.nik),
@@ -102,7 +95,7 @@ function patientPayload(body: Body, current?: Patient) {
   return data;
 }
 
-/* ---------- Dokter ---------- */
+// Dokter
 function doctorPayload(body: Body, current?: DummyDoctor) {
   const data = {
     name: str(body.name ?? current?.name),
@@ -119,7 +112,7 @@ function doctorPayload(body: Body, current?: DummyDoctor) {
   return data;
 }
 
-/* ---------- Janji temu ---------- */
+// Janji temu
 function appointmentPayload(body: Body, current?: AppointmentRecord) {
   const data = {
     patient_id: Number(body.patient_id ?? current?.patient_id),
@@ -158,7 +151,7 @@ function nextQueueNumber(doctorId: number, date: string) {
   );
 }
 
-/* ---------- Router sederhana ---------- */
+// Router sederhana
 type Result = { status: number; message: string; data: unknown };
 
 function handle(method: string, path: string, params: Record<string, unknown>, body: Body): Result {
@@ -339,7 +332,7 @@ function handle(method: string, path: string, params: Record<string, unknown>, b
   throw new HttpError(404, 'Endpoint tidak ditemukan', `${method.toUpperCase()} /${seg.join('/')} tidak tersedia`);
 }
 
-/** Adapter Axios yang menjawab request dari data dummy (dengan jeda agar loading state terlihat). */
+// Adapter axios yang menjawab request pakai data dummy
 export const dummyAdapter: AxiosAdapter = async (config: InternalAxiosRequestConfig) => {
   await new Promise((resolve) => setTimeout(resolve, 350));
   const method = (config.method ?? 'get').toLowerCase();

@@ -20,12 +20,12 @@ interface SupportData {
   doctors: Awaited<ReturnType<typeof doctorService.getAll>>;
 }
 
-/** Nomor antrean dibuat sistem; API saat ini belum tentu mengembalikannya. */
+// nomor antrean dibuat oleh sistem
 function queueDetail(a: Appointment) {
   return a.queue_number ? `Nomor antrean ${a.patient_name}: ${a.queue_number}` : a.patient_name;
 }
 
-/** Buat Janji Temu (POST) dan Ubah Janji Temu (PUT) — HF-10. */
+// Halaman buat / ubah janji temu
 export function FormJanjiTemu() {
   const { id } = useParams();
   const isEdit = id !== undefined;
@@ -33,8 +33,7 @@ export function FormJanjiTemu() {
   const navigate = useNavigate();
   const { showToast } = useToast();
 
-  // Data pendukung form dan janji temu diambil terpisah, agar galat daftar pasien/dokter
-  // tidak terbaca sebagai "janji temu tidak ditemukan".
+  // data pasien/dokter dan janji temu diambil terpisah
   const supportFetcher = useCallback(async (): Promise<SupportData> => {
     const [patients, doctors] = await Promise.all([patientService.getAll(), doctorService.getAll()]);
     return { patients, doctors };
@@ -85,7 +84,7 @@ export function FormJanjiTemu() {
       </Card>
     );
   } else if (support.error) {
-    // Status 0 berarti server tidak dapat dihubungi; pesannya sudah jelas.
+    // status 0 = server tidak bisa dihubungi
     const message =
       support.error.status === 0
         ? support.error.message
@@ -109,7 +108,7 @@ export function FormJanjiTemu() {
     );
   } else {
     const a = current.data;
-    // Pada mode ubah, dokter saat ini tetap ditampilkan meskipun sudah tidak ada di daftar.
+    // waktu ubah, dokter lama tetap ditampilkan
     const doctors =
       a && !support.data.doctors.some((d) => d.id === a.doctor_id)
         ? [...support.data.doctors, { id: a.doctor_id, name: a.doctor_name }]
@@ -143,7 +142,7 @@ export function FormJanjiTemu() {
 
   return (
     <>
-      {/* Keterangan form ada di dalam kartu, di samping judul bagian. */}
+      {/* keterangan form */}
       <PageHeader title={title} />
       {content}
     </>

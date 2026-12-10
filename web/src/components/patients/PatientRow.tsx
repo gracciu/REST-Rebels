@@ -10,7 +10,7 @@ interface PatientRowProps {
   onDelete: (patient: Patient) => void;
 }
 
-/** Tombol Detail, Ubah, dan Hapus untuk satu pasien (dipakai di tabel dan kartu ponsel). */
+// Tombol Detail, Ubah, dan Hapus pasien
 export function PatientActions({ patient, onView, onEdit, onDelete }: PatientRowProps) {
   return (
     <div className="actions">
@@ -21,7 +21,7 @@ export function PatientActions({ patient, onView, onEdit, onDelete }: PatientRow
   );
 }
 
-/** Nama pasien dengan inisial. Nama panjang dipotong dengan elipsis; nama lengkap ada di tooltip. */
+// Nama pasien + inisial, nama panjang dipotong
 export function PatientName({ name }: { name: string }) {
   return (
     <div className="patient-name">
@@ -35,7 +35,7 @@ export function PatientName({ name }: { name: string }) {
   );
 }
 
-/** Satu baris tabel pasien. Field yang belum dikirim API ditampilkan sebagai "-". */
+// Satu baris tabel pasien, data kosong ditampilkan "-"
 export function PatientRow({ patient, onView, onEdit, onDelete }: PatientRowProps) {
   return (
     <tr>

@@ -13,7 +13,7 @@ interface TopbarProps {
   onMenuClick: () => void;
 }
 
-/** Bar atas: breadcrumb di kiri, tanggal hari ini dan tombol tema di kanan. Di ponsel: tombol menu + judul halaman. */
+// Bar atas: breadcrumb, tanggal, dan tombol tema
 export function Topbar({ crumbs, onMenuClick }: TopbarProps) {
   const pageTitle = crumbs.length > 0 ? crumbs[crumbs.length - 1].label : 'MediCare Clinic';
 

@@ -3,7 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 import { Inbox, RefreshCw, WifiOff } from 'lucide-react';
 import { Button } from './Button';
 
-/** Kerangka tabel berkedip saat data sedang dimuat. */
+// Loading tabel (skeleton)
 export function TableSkeleton({ rows = 5, columns, label = 'Memuat data…' }: { rows?: number; columns: number; label?: string }) {
   return (
     <div className="skeleton-table" aria-busy="true" aria-label={label}>

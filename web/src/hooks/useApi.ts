@@ -9,11 +9,8 @@ interface Result<T> {
   error?: ApiError;
 }
 
-/**
- * Mengambil data dari API dan menyimpannya di state React.
- * - `fetcher` harus dibungkus useCallback agar request hanya diulang saat parameternya berubah.
- * - `reload()` mengambil ulang data (dipakai setelah tambah/ubah/hapus).
- */
+// Hook ambil data dari API.
+// fetcher dibungkus useCallback, reload() untuk ambil ulang data
 export function useApi<T>(fetcher: () => Promise<T>) {
   const [version, setVersion] = useState(0);
   const [result, setResult] = useState<Result<T> | null>(null);
@@ -39,8 +36,8 @@ export function useApi<T>(fetcher: () => Promise<T>) {
 
   const reload = useCallback(() => setVersion((v) => v + 1), []);
 
-  // Sedang memuat jika hasil terakhir belum sesuai dengan request yang aktif.
+  // masih loading kalau hasil belum sesuai request terakhir
   const loading = !result || result.fetcher !== fetcher || result.version !== version;
-  // Data terakhir tetap ditampilkan saat memuat ulang (mis. saat mengetik pencarian).
+  // data lama tetap tampil saat loading ulang
   return { data: result?.data, error: loading ? undefined : result?.error, loading, reload };
 }

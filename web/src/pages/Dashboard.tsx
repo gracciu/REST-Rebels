@@ -21,7 +21,7 @@ const QUEUE_ROWS: { status: AppointmentStatus; key: 'waiting' | 'called' | 'done
   { status: 'cancelled', key: 'cancelled', color: 'var(--color-text-muted)' },
 ];
 
-/** Dashboard Admin (HF-01): ringkasan, janji temu hari ini, dan ringkasan antrean. */
+// Halaman Dashboard
 export function Dashboard() {
   const navigate = useNavigate();
   const summaryFetcher = useCallback(() => dashboardService.getSummary(), []);
@@ -144,7 +144,7 @@ export function Dashboard() {
                   </tbody>
                 </table>
               </div>
-              {/* Ponsel: daftar ringkas, isi sama dengan tabel. */}
+              {/* tampilan HP */}
               <ul className="dashboard-list" aria-label="Janji temu hari ini">
                 {todayRows.map((a) => (
                   <li key={a.id}>

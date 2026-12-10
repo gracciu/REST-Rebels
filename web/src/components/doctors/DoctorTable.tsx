@@ -8,11 +8,7 @@ interface DoctorTableProps {
   onDelete: (doctor: Doctor) => void;
 }
 
-/**
- * Tabel data dokter (HF-06), kolom mengikuti data API.
- * Lebar dalam persen (Nama 26% · Email 30% · No. HP 18% · No. STR 26% · Aksi 112 px) agar pas tanpa geser;
- * di ponsel tabel menjadi kartu berlabel.
- */
+// Tabel data dokter, di HP berubah jadi kartu
 export function DoctorTable({ doctors, onEdit, onDelete }: DoctorTableProps) {
   return (
     <>
@@ -35,7 +31,7 @@ export function DoctorTable({ doctors, onEdit, onDelete }: DoctorTableProps) {
         </table>
       </div>
 
-      {/* Ponsel: kartu berlabel; email selebar kartu, No. HP dan No. STR berdampingan. */}
+      {/* tampilan HP */}
       <ul className="patient-cards doctor-cards" aria-label="Daftar dokter">
         {doctors.map((d) => (
           <li key={d.id} className="patient-card">

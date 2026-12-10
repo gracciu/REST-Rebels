@@ -12,7 +12,7 @@ interface ErrorBoundaryState {
   hasError: boolean;
 }
 
-/** Menangkap galat saat render agar satu halaman yang bermasalah tidak membuat seluruh aplikasi blank. */
+// Menangkap error supaya halaman tidak blank
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   state: ErrorBoundaryState = { hasError: false };
 

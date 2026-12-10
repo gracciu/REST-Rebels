@@ -18,7 +18,7 @@ import type { Patient } from '../types/patient';
 import { errorMessage } from '../utils/apiErrors';
 import { patientLabel } from '../utils/format';
 
-/** Data Pasien (HF-02): GET daftar pasien + pencarian di sisi Web, hapus dengan konfirmasi. */
+// Halaman Data Pasien
 export function DaftarPasien() {
   const navigate = useNavigate();
   const { showToast } = useToast();
@@ -26,7 +26,7 @@ export function DaftarPasien() {
   const debouncedSearch = useDebounce(search.trim());
   const fetcher = useCallback(() => patientService.getAll(), []);
   const { data, error, loading, reload } = useApi(fetcher);
-  // REST API saat ini belum mendukung pencarian, jadi data disaring di sisi Web (nama dan No. HP).
+  // pencarian di sisi Web (nama dan No. HP) karena API belum ada fitur search
   const keyword = debouncedSearch.toLowerCase();
   const patients = (data ?? []).filter((p) => !keyword || `${p.name} ${p.phone ?? ''}`.toLowerCase().includes(keyword));
   const { page, setPage, pageItems, pageSize, total } = usePagination(patients);

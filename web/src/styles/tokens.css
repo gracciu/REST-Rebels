@@ -1,14 +1,9 @@
-/* =========================================================
- * Design token MediCare Clinic — Design System v0.5
- * Palet "Langit Logo": navy sebagai identitas, sky blue sebagai aksen,
- * cool white untuk permukaan tema terang, dark navy untuk tema gelap.
- * Nama variabel lama (--color-*) dipertahankan agar komponen tetap bekerja.
- * Tema gelap aktif lewat atribut data-theme="dark" pada <html>.
- * ========================================================= */
+/* Variabel warna, ukuran, dan font MediCare.
+   Tema gelap aktif lewat data-theme="dark" di <html>. */
 :root {
   color-scheme: light;
 
-  /* Merek & aksi */
+  /* Warna utama */
   --color-primary-600: #0369a1;
   --color-primary-700: #075985;
   --color-primary-800: #0c4a6e;
@@ -18,7 +13,7 @@
   --color-navy: #0b1e33;
   --color-focus: #0369a1;
 
-  /* Sidebar navy (sama di kedua tema) */
+  /* Sidebar */
   --color-sidebar-bg: #0b1e33;
   --color-sidebar-text: #c4d0de;
   --color-sidebar-text-muted: #8a9bb0;
@@ -27,7 +22,7 @@
   --color-sidebar-hover: rgb(255 255 255 / 6%);
   --color-sidebar-active: rgb(125 211 252 / 12%);
 
-  /* Permukaan & garis */
+  /* Background dan garis */
   --color-bg-page: #f4f7fa;
   --color-bg-surface: #ffffff;
   --color-bg-elevated: #ffffff;
@@ -62,7 +57,7 @@
   --color-overlay: rgb(8 17 30 / 48%);
   --color-toggle-thumb: #ffffff;
 
-  /* Ukuran — MediCare / Size */
+  /* Ukuran */
   --space-4: 4px;
   --space-8: 8px;
   --space-12: 12px;
@@ -81,21 +76,21 @@
   --control-height: 44px;
   --control-height-sm: 34px;
 
-  /* Efek — elevasi 1/2/3 */
+  /* Shadow */
   --shadow-card: 0 1px 2px rgb(15 28 43 / 5%), 0 1px 1px rgb(15 28 43 / 3%);
   --shadow-raised: 0 2px 4px rgb(15 28 43 / 4%), 0 8px 20px -8px rgb(15 28 43 / 12%);
   --shadow-modal: 0 4px 8px rgb(15 28 43 / 4%), 0 24px 48px -16px rgb(15 28 43 / 22%);
 
-  /* Gerak */
+  /* Animasi */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  /* Tipografi — Plus Jakarta Sans untuk judul, Inter untuk isi */
+  /* Font */
   --font-fallback: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-family: 'Inter Variable', Inter, var(--font-fallback);
   --font-heading: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Inter Variable', Inter, var(--font-fallback);
 }
 
-/* Tema gelap (dipilih lewat tombol tema di topbar). */
+/* Tema gelap */
 :root[data-theme='dark'] {
   color-scheme: dark;
 

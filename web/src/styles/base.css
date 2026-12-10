@@ -1,4 +1,4 @@
-/* Reset & tipografi dasar */
+/* Reset dan font dasar */
 *,
 *::before,
 *::after {
@@ -28,7 +28,7 @@ p {
   margin: 0;
 }
 
-/* Judul memakai Plus Jakarta Sans; teks lain tetap Inter. */
+/* judul pakai Plus Jakarta Sans, teks lain Inter */
 h1,
 h2,
 h3,
@@ -59,7 +59,7 @@ a {
   outline-offset: 2px;
 }
 
-/* Text styles (sesuai Text Styles Figma) */
+/* Ukuran teks */
 .text-heading-page {
   font-size: 24px;
   line-height: 32px;

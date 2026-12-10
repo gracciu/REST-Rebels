@@ -5,19 +5,16 @@ import { displayToIso, formatDate, isValidIsoDate, maskDateInput } from '../../u
 type NativeProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange' | 'type' | 'min' | 'max'>;
 
 interface DateInputProps extends NativeProps {
-  /** YYYY-MM-DD bila tanggal lengkap dan valid; selain itu teks yang sedang diketik. */
+  // format YYYY-MM-DD kalau tanggal sudah lengkap
   value: string;
   onChange: (value: string) => void;
-  /** Tanggal pertama yang dapat dipilih di kalender (YYYY-MM-DD). */
+  // tanggal paling awal yang bisa dipilih
   min?: string;
-  /** Tanggal terakhir yang dapat dipilih di kalender (YYYY-MM-DD). */
+  // tanggal paling akhir yang bisa dipilih
   max?: string;
 }
 
-/**
- * Input tanggal dengan format tampilan DD/MM/YYYY di semua browser.
- * Kalender memakai date picker bawaan browser lewat input tersembunyi.
- */
+// Input tanggal format DD/MM/YYYY, kalender pakai date picker bawaan browser
 export function DateInput({ value, onChange, min, max, disabled, className = '', ...rest }: DateInputProps) {
   const pickerRef = useRef<HTMLInputElement>(null);
   const isComplete = isValidIsoDate(value);

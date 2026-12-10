@@ -9,11 +9,8 @@ interface PatientTableProps {
   onDelete: (patient: Patient) => void;
 }
 
-/**
- * Tabel data pasien: Nama 28%, kolom lain masing-masing 18%, semua rata kiri.
- * Di bawah 1100 px Jenis Kelamin dan Tanggal Lahir disembunyikan; di ponsel tabel menjadi kartu berlabel.
- * Kolom NIK tidak ditampilkan karena REST API tidak menyimpannya; keputusan finalnya menunggu usulan D-11.
- */
+// Tabel data pasien, di HP berubah jadi kartu.
+// NIK tidak ditampilkan karena belum ada di API
 export function PatientTable({ patients, onView, onEdit, onDelete }: PatientTableProps) {
   return (
     <>
@@ -36,7 +33,7 @@ export function PatientTable({ patients, onView, onEdit, onDelete }: PatientTabl
         </table>
       </div>
 
-      {/* Ponsel: kartu berlabel, isi sama dengan tabel. */}
+      {/* tampilan HP */}
       <ul className="patient-cards" aria-label="Daftar pasien">
         {patients.map((p) => (
           <li key={p.id} className="patient-card">
