@@ -10,7 +10,7 @@ import { Alert } from '../ui/Alert';
 import type { SubmitResult } from '../../types/form';
 
 interface DoctorFormModalProps {
-  /** null = tambah dokter, berisi data = ubah dokter */
+  // null = tambah dokter, ada isi = ubah dokter
   doctor: Doctor | null;
   onClose: () => void;
   onSubmit: (values: DoctorInput) => Promise<SubmitResult | undefined>;
@@ -22,7 +22,7 @@ function toInput(doctor: Doctor | null): DoctorInput {
     : { name: '', email: '', phone: '', str_number: '' };
 }
 
-/** Modal tambah/ubah dokter (HF-07/HF-08). Dirender ulang (key) setiap kali dibuka. */
+// Modal tambah / ubah dokter
 export function DoctorFormModal({ doctor, onClose, onSubmit }: DoctorFormModalProps) {
   const [values, setValues] = useState<DoctorInput>(() => toInput(doctor));
   const [errors, setErrors] = useState<FieldErrors<DoctorInput>>({});
@@ -78,7 +78,7 @@ export function DoctorFormModal({ doctor, onClose, onSubmit }: DoctorFormModalPr
             placeholder="Contoh: dr. Nama Dokter"
             value={values.name}
             onChange={(e) => update('name', e.target.value)}
-            // Fokus awal diatur Modal (data-autofocus) agar fokus bisa kembali ke tombol pemicu saat ditutup.
+            // fokus awal diatur di Modal (data-autofocus)
             data-autofocus
             {...describedBy('doctor-name', errors.name)}
           />
@@ -95,7 +95,7 @@ export function DoctorFormModal({ doctor, onClose, onSubmit }: DoctorFormModalPr
             {...describedBy('doctor-email', errors.email)}
           />
         </FormField>
-        {/* Tidak wajib: cukup ditandai tanpa tanda *, tanpa tulisan "Opsional". */}
+        {/* No. HP tidak wajib */}
         <FormField id="doctor-phone" label="No. HP" error={errors.phone}>
           <input
             id="doctor-phone"

@@ -15,7 +15,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const showToast = useCallback(
     (type: ToastType, title: string, message?: string) => {
       const id = nextId.current++;
-      // Maksimal 3 toast tampil bersamaan.
+      // maksimal 3 toast
       setToasts((list) => [...list, { id, type, title, message }].slice(-3));
       window.setTimeout(() => dismiss(id), DURATION);
     },

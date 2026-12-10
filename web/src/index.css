@@ -1,5 +1,4 @@
-/* Gaya global MediCare Clinic (diimpor oleh main.tsx).
- * Gaya kerangka aplikasi ada di App.css (diimpor oleh App.tsx). */
+/* Style global (layout utama ada di App.css) */
 @import './styles/tokens.css';
 @import './styles/base.css';
 @import './styles/components.css';

@@ -19,12 +19,12 @@ import type { Appointment, AppointmentStatus } from '../types/appointment';
 import { STATUS_OPTIONS, isValidIsoDate, todayIso } from '../utils/format';
 import { errorMessage } from '../utils/apiErrors';
 
-/** Janji Temu (HF-09): daftar janji temu dengan filter tanggal, status, dan dokter. */
+// Halaman Janji Temu + filter tanggal, status, dokter
 export function DaftarJanjiTemu() {
   const navigate = useNavigate();
   const { showToast } = useToast();
   const [date, setDate] = useState(todayIso());
-  // Teks di kolom tanggal. Filter baru diterapkan saat tanggal lengkap atau dikosongkan.
+  // filter tanggal jalan kalau tanggal sudah lengkap / dikosongkan
   const [dateInput, setDateInput] = useState(todayIso());
   const [status, setStatus] = useState<AppointmentStatus | ''>('');
   const [doctorId, setDoctorId] = useState<number | ''>('');

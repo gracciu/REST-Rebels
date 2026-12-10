@@ -4,16 +4,16 @@ export interface Appointment {
   id: number;
   patient_id: number;
   doctor_id: number;
-  /** Format YYYY-MM-DD */
+  // format YYYY-MM-DD
   appointment_date: string;
-  /** Format HH:mm */
+  // format HH:mm
   appointment_time?: string | null;
   complaint: string | null;
   queue_number: number;
   status: AppointmentStatus;
   created_at: string;
   updated_at: string;
-  /** Field gabungan dari tabel pasien & dokter */
+  // data tambahan dari tabel pasien & dokter
   patient_name: string;
   medical_record_no: string;
   doctor_name: string;

@@ -1,6 +1,6 @@
 import { CircleAlert } from 'lucide-react';
 
-/** Kotak pesan galat di atas form (mis. "NIK sudah terdaftar"). */
+// Kotak pesan error di atas form
 export function Alert({ message }: { message: string }) {
   return (
     <div className="alert alert--error" role="alert">

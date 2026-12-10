@@ -20,15 +20,15 @@ interface AppointmentFormProps {
   mode: 'create' | 'edit';
   initialValues: AppointmentInput;
   patients: Patient[];
-  /** Dokter dari API (ditambah dokter saat ini pada mode ubah). */
+  // daftar dokter dari API
   doctors: Pick<Doctor, 'id' | 'name'>[];
-  /** Pesan bila form tidak boleh diubah (mis. status bukan Menunggu). */
+  // pesan kalau form tidak boleh diubah
   lockedReason?: string;
   onSubmit: (values: AppointmentInput) => Promise<SubmitResult | undefined>;
   onCancel: () => void;
 }
 
-/** Form janji temu (HF-10). Nomor antrean dan status ditentukan sistem, bukan diisi di form. */
+// Form janji temu. Nomor antrean dan status diisi otomatis oleh sistem
 export function AppointmentForm({
   mode,
   initialValues,
@@ -53,7 +53,7 @@ export function AppointmentForm({
     e.preventDefault();
     if (locked) return;
     setFormError(null);
-    // Pada mode ubah, tanggal lama boleh dipertahankan meskipun sudah lewat.
+    // waktu ubah data, tanggal lama boleh tetap dipakai walau sudah lewat
     const clientErrors = validateAppointment(values, {
       allowPastDate: mode === 'edit' && values.appointment_date === initialValues.appointment_date,
     });
@@ -70,7 +70,7 @@ export function AppointmentForm({
     }
   }
 
-  // Opsi pasien hanya nama (No. RM tidak ditampilkan di Web).
+  // pilihan pasien cukup nama saja
   const patientOptions = patients.map((p) => ({
     value: p.id,
     label: p.name,

@@ -8,7 +8,7 @@ interface StatCardProps {
   label: string;
   value: number | string;
   caption: string;
-  /** Kartu navy yang ditonjolkan (Antrean Hari Ini). */
+  // kartu warna navy (untuk Antrean Hari Ini)
   highlight?: boolean;
 }
 
@@ -18,7 +18,7 @@ const RINGS = [
   { r: 85, opacity: 0.14 },
 ];
 
-/** Kartu statistik Dashboard (ikon, label, nilai, keterangan). */
+// Kartu statistik di Dashboard
 export function StatCard({ icon: Icon, tone, label, value, caption, highlight = false }: StatCardProps) {
   return (
     <div className={`card stat-card${highlight ? ' stat-card--highlight' : ''}`}>

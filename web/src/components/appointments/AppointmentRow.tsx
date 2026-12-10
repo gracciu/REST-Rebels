@@ -12,7 +12,7 @@ interface AppointmentRowProps {
   onCancel: (appointment: Appointment) => void;
 }
 
-/** Tombol Ubah dan Batalkan untuk satu janji temu (dipakai di tabel dan kartu ponsel). */
+// Tombol Ubah dan Batalkan (dipakai di tabel dan tampilan HP)
 export function AppointmentActions({ appointment: a, onEdit, onCancel }: AppointmentRowProps) {
   return (
     <div className="actions">
@@ -32,7 +32,7 @@ export function AppointmentActions({ appointment: a, onEdit, onCancel }: Appoint
   );
 }
 
-/** Baris tabel janji temu. Di bawah 1200 px tanggal pindah ke bawah nama pasien. */
+// Satu baris tabel janji temu
 export function AppointmentRow({ appointment: a, onEdit, onCancel }: AppointmentRowProps) {
   return (
     <tr>
@@ -51,7 +51,7 @@ export function AppointmentRow({ appointment: a, onEdit, onCancel }: Appointment
         <span className="cell-sub cell-ellipsis">{a.doctor_specialization}</span>
       </td>
       <td>
-        {/* Keluhan maksimal dua baris; isi lengkap di tooltip. */}
+        {/* keluhan maks 2 baris, lengkapnya di tooltip */}
         <span className="cell-clamp2" title={a.complaint ?? undefined}>
           {a.complaint || '-'}
         </span>

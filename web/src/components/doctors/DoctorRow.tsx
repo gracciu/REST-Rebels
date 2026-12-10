@@ -9,7 +9,7 @@ interface DoctorRowProps {
   onDelete: (doctor: Doctor) => void;
 }
 
-/** Tombol Ubah dan Hapus untuk satu dokter (dipakai di tabel dan kartu ponsel). */
+// Tombol Ubah dan Hapus dokter
 export function DoctorActions({ doctor, onEdit, onDelete }: DoctorRowProps) {
   return (
     <div className="actions">
@@ -33,7 +33,7 @@ export function DoctorRow({ doctor, onEdit, onDelete }: DoctorRowProps) {
         </div>
       </td>
       <td>
-        {/* Email panjang dipotong; email lengkap ada di tooltip. */}
+        {/* email panjang dipotong, lengkapnya di tooltip */}
         <span className="cell-ellipsis" title={doctor.email}>
           {doctor.email}
         </span>

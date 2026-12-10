@@ -1,4 +1,4 @@
-/** Mengikuti kolom tabel `doctors` dan respons GET /Doctor. */
+// Sesuai kolom tabel doctors
 export interface Doctor {
   id: number;
   name: string;

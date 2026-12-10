@@ -2,7 +2,7 @@ import { api, request, requestWithMessage } from './api';
 import type { ApiSuccess } from '../types/api';
 import type { Patient, PatientInput } from '../types/patient';
 
-/** Mengubah isian form menjadi body JSON yang diterima API. */
+// Ubah data form jadi body untuk API
 function toBody(input: PatientInput) {
   return {
     name: input.name.trim(),
@@ -14,23 +14,23 @@ function toBody(input: PatientInput) {
 }
 
 export const patientService = {
-  /** GET /patients. API belum mendukung parameter pencarian, jadi penyaringan dilakukan di halaman. */
+  // GET /patients, pencarian di sisi Web
   getAll() {
     return request(api.get<ApiSuccess<Patient[]>>('/patients'));
   },
-  /** GET /patients/:id */
+  // GET /patients/:id
   getById(id: number) {
     return request(api.get<ApiSuccess<Patient>>(`/patients/${id}`));
   },
-  /** POST /patients. API mengembalikan data pasien yang tersimpan. */
+  // POST /patients
   create(input: PatientInput) {
     return requestWithMessage(api.post<ApiSuccess<Patient | null>>('/patients', toBody(input)));
   },
-  /** PUT /patients/:id. Field `data` bisa null, sama seperti POST. */
+  // PUT /patients/:id
   update(id: number, input: PatientInput) {
     return requestWithMessage(api.put<ApiSuccess<Patient | null>>(`/patients/${id}`, toBody(input)));
   },
-  /** DELETE /patients/:id */
+  // DELETE /patients/:id
   remove(id: number) {
     return requestWithMessage(api.delete<ApiSuccess<{ id: number }>>(`/patients/${id}`));
   },

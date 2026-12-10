@@ -1,6 +1,4 @@
-/* =========================================================
- * Gaya khusus halaman
- * ========================================================= */
+/* Style tiap halaman */
 .link {
   color: var(--color-primary-600);
   font-weight: 600;
@@ -9,14 +7,14 @@
   text-decoration: underline;
 }
 
-/* ---------- Dashboard ---------- */
+/* Dashboard */
 .stat-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
-/* Tabel di kiri, kolom antrean 360 px di kanan. */
+/* tabel di kiri, antrean di kanan */
 .dashboard-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;
@@ -35,7 +33,7 @@
   height: 64px;
 }
 
-/* Daftar ringkas janji temu, hanya di ponsel. */
+/* daftar janji temu versi HP */
 .dashboard-list {
   display: none;
   list-style: none;
@@ -85,7 +83,7 @@
   padding: 20px;
 }
 
-/* Satu bar bersegmen; warna segmen = warna status. */
+/* bar status antrean */
 .queue-summary__bar {
   display: flex;
   gap: 3px;
@@ -127,7 +125,7 @@
   margin-top: auto;
 }
 
-/* ---------- Toolbar ---------- */
+/* Toolbar */
 .toolbar-search--patient {
   width: 380px;
 }
@@ -158,7 +156,7 @@
   align-items: center;
 }
 
-/* ---------- Form ---------- */
+/* Form */
 .form-card {
   max-width: 880px;
   padding: 24px 32px 32px;
@@ -206,7 +204,7 @@
   min-width: 90px;
 }
 
-/* ---------- Data Pasien ---------- */
+/* Data Pasien */
 .list-toolbar {
   gap: 12px 16px;
   padding: 16px 24px;
@@ -217,7 +215,7 @@
   flex: 0 1 480px;
   min-width: 0;
 }
-/* Jumlah data: label kecil tepat di samping pencarian. */
+/* jumlah data di samping pencarian */
 .list-count {
   margin-left: 0;
   display: inline-flex;
@@ -240,7 +238,7 @@
   display: none;
 }
 
-/* Nama 28%, kolom lain 18%, semua rata kiri. */
+/* lebar kolom tabel pasien */
 .patient-table .table {
   table-layout: fixed;
 }
@@ -293,7 +291,7 @@
   font-weight: 700;
 }
 
-/* Kartu pasien di ponsel. */
+/* kartu pasien (HP) */
 .patient-cards {
   display: none;
   list-style: none;
@@ -354,7 +352,7 @@
   white-space: nowrap;
 }
 
-/* ---------- Data Dokter ---------- */
+/* Data Dokter */
 .doctor-list .toolbar-search--doctor {
   width: auto;
   flex: 0 1 480px;
@@ -387,7 +385,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* Kartu ponsel: email selebar kartu; isi kartu dokter boleh turun baris. */
+/* kartu dokter (HP) */
 .patient-card__info .is-wide {
   grid-column: 1 / -1;
 }
@@ -397,7 +395,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Modal dokter: label 14 px, tombol 44 px minimal 128 px. */
+/* modal dokter */
 .doctor-form .field__label {
   font-size: 14px;
   line-height: 20px;
@@ -406,8 +404,8 @@
   min-width: 128px;
 }
 
-/* ---------- Janji Temu ---------- */
-/* "Reset filter" pudar (gaya tombol nonaktif bawaan) saat filter masih bawaan. */
+/* Janji Temu */
+/* tombol reset filter pudar kalau filter belum diubah */
 .appointment-list .list-count {
   height: 28px;
   margin-left: auto;
@@ -443,7 +441,7 @@
 .cell-noaction {
   padding-left: 4px;
 }
-/* Tanggal di bawah nama pasien hanya saat kolom Tanggal disembunyikan (< 1200 px). */
+/* tanggal pindah ke bawah nama kalau layar < 1200px */
 .appointment-subdate {
   display: none;
 }
@@ -456,7 +454,7 @@
   color: var(--color-text-secondary);
 }
 
-/* Kartu janji temu di ponsel. */
+/* kartu janji temu (HP) */
 .appointment-cards {
   display: none;
   list-style: none;
@@ -511,7 +509,7 @@
   margin: -4px -6px -4px 0;
 }
 
-/* Form janji temu: info antrean di bawah keterangan, pesan galat selebar field. */
+/* form janji temu */
 .form-section__intro .info-note {
   margin-top: 16px;
 }
@@ -519,7 +517,7 @@
   grid-column: 1 / -1;
 }
 
-/* ---------- Detail Pasien ---------- */
+/* Detail Pasien */
 .patient-detail {
   display: grid;
   gap: 24px;
@@ -595,7 +593,7 @@
   padding-top: 12px;
   padding-bottom: 12px;
 }
-/* Keluhan dibungkus utuh, tidak dipotong. */
+/* keluhan ditampilkan lengkap */
 .cell-wrap {
   display: block;
   white-space: normal;
@@ -632,7 +630,7 @@
   grid-column: 2 / 4;
 }
 
-/* Layar lebar: profil 300 px di kiri, riwayat di kanan. */
+/* layar lebar: profil di kiri, riwayat di kanan */
 @media (min-width: 1200px) {
   .patient-detail {
     grid-template-columns: 300px minmax(0, 1fr);
@@ -670,7 +668,7 @@
   }
 }
 
-/* ---------- Form dua bagian: judul + keterangan di kiri, field di kanan ---------- */
+/* Form dua kolom: judul di kiri, input di kanan */
 .form-card--sectioned {
   max-width: none;
   padding: 32px;
@@ -719,8 +717,8 @@
   min-width: 128px;
 }
 
-/* ---------- Antrean ---------- */
-/* Ringkasan status: satu kartu dibagi empat, angka terbaca sekilas. */
+/* Antrean */
+/* ringkasan status antrean */
 .queue-sum {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -834,7 +832,7 @@
   padding: 14px;
 }
 
-/* Kartu: nomor | nama lengkap | badge; keluhan dua baris; aksi dipisah garis tipis. */
+/* kartu antrean */
 .queue-card {
   position: relative;
   display: grid;
@@ -892,7 +890,7 @@
   padding: 0 14px;
 }
 
-/* Dipanggil: garis kiri 3 px, tepi dan nomor warna status Dipanggil (sama dengan badge). */
+/* status Dipanggil */
 .queue-card--called {
   border-color: var(--color-info-text);
   box-shadow: inset 3px 0 0 var(--color-info-text);
@@ -905,7 +903,7 @@
   color: var(--color-bg-surface);
 }
 
-/* Selesai/Dibatalkan: satu baris ringkas, latar redup, tanpa keluhan. */
+/* status Selesai / Dibatalkan dibuat ringkas */
 .queue-card--closed {
   align-items: center;
   row-gap: 0;
@@ -940,7 +938,7 @@
   }
 }
 
-/* Layar sentuh: tautan teks di kepala kartu punya area sentuh 44 px. */
+/* area sentuh link 44px di layar sentuh */
 @media (pointer: coarse) {
   .card__header .link {
     display: inline-flex;
@@ -949,8 +947,8 @@
   }
 }
 
-/* ---------- Responsif ---------- */
-/* Di bawah 1100 px: daftar pasien hanya Nama, No. HP, Aksi; form bertumpuk. */
+/* Responsif */
+/* layar < 1100px */
 @media (max-width: 1099px) {
   .patient-col--extra {
     display: none;
@@ -981,7 +979,7 @@
   .form-section__intro p {
     margin-top: 10px;
   }
-  /* Tanggal dan Status berdampingan; flex mengisi sisa agar pembulatan subpiksel tidak membuatnya turun baris. */
+  /* tanggal dan status sejajar */
   .appointment-list .toolbar-field--date,
   .appointment-list .toolbar-field--status {
     flex: 1 1 calc(50% - 12px);
@@ -1008,7 +1006,7 @@
   .dashboard-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* Kolom antrean pindah ke atas tabel, berdampingan. */
+  /* kolom antrean pindah ke atas tabel */
   .dashboard-side {
     order: -1;
     display: grid;
@@ -1023,12 +1021,12 @@
   }
 }
 
-/* Tablet sempit: tabel janji temu 7 kolom terlalu sempit untuk Keluhan, jadi memakai kartu. */
+/* tablet: tabel janji temu jadi kartu */
 @media (max-width: 899px) {
   .appointment-table {
     display: none;
   }
-  /* Papan antrean satu kolom agar nama lengkap tidak terpotong di tengah kata. */
+  /* antrean jadi satu kolom */
   .queue-board {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
@@ -1191,7 +1189,7 @@
   .form-card--sectioned .form-actions {
     flex-direction: column-reverse;
   }
-  /* flex: none agar tinggi tombol tetap 44 px saat ditumpuk vertikal. */
+  /* tinggi tombol tetap 44px */
   .form-card--sectioned .form-actions .btn {
     flex: none;
     width: 100%;

@@ -8,7 +8,7 @@ interface SearchInputProps {
   className?: string;
 }
 
-/** Kolom pencarian dengan ikon kaca pembesar dan tombol hapus. */
+// Kolom pencarian
 export function SearchInput({ value, onChange, placeholder, label, className = '' }: SearchInputProps) {
   return (
     <div className={`search-input ${className}`.trim()}>

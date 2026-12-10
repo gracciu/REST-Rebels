@@ -9,17 +9,14 @@ function deviceTheme(): Theme {
   return window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
 }
 
-/**
- * Tombol tema terang/gelap di topbar.
- * Awalnya mengikuti pengaturan perangkat. Pilihan hanya disimpan di state
- * selama halaman terbuka (tidak ada penyimpanan permanen).
- */
+// Tombol ganti tema terang / gelap.
+// Awalnya ikut tema perangkat, pilihan tidak disimpan permanen
 export function ThemeToggle() {
   const [chosen, setChosen] = useState<Theme | null>(null);
   const [device, setDevice] = useState<Theme>(deviceTheme);
   const theme = chosen ?? device;
 
-  // Selama pengguna belum memilih, tema ikut berubah bila pengaturan perangkat berubah.
+  // kalau user belum pilih, tema ikut pengaturan perangkat
   useEffect(() => {
     const media = window.matchMedia(DARK_QUERY);
     const onChange = () => setDevice(media.matches ? 'dark' : 'light');

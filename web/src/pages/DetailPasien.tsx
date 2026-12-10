@@ -15,7 +15,7 @@ import { appointmentService } from '../services/appointmentService';
 import { ageFrom, formatDate, genderLabel, initials, patientLabel } from '../utils/format';
 import { errorMessage } from '../utils/apiErrors';
 
-/** Detail Pasien (HF-05): identitas lengkap + riwayat janji temu. */
+// Halaman Detail Pasien + riwayat janji temu
 export function DetailPasien() {
   const { id } = useParams();
   const patientId = Number(id);
@@ -173,7 +173,7 @@ export function DetailPasien() {
                   </tbody>
                 </table>
               </div>
-              {/* Ponsel: daftar riwayat, isi sama dengan tabel. */}
+              {/* tampilan HP */}
               <ul className="patient-history__list" aria-label="Riwayat janji temu">
                 {history.data.map((a) => (
                   <li key={a.id}>

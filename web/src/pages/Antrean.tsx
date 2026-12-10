@@ -38,11 +38,11 @@ function groupByDoctor(list: Appointment[]): DoctorQueue[] {
   return [...groups.values()];
 }
 
-/** Warna titik ringkasan status, sama dengan warna badge status. */
+// warna titik status (sama dengan badge)
 const CHIP_TONE = { waiting: 'warning', called: 'info', done: 'success', cancelled: 'neutral' } as const;
 const STATUSES: AppointmentStatus[] = ['waiting', 'called', 'done', 'cancelled'];
 
-/** Antrean Hari Ini (HF-11): panggil, selesaikan, atau batalkan antrean per dokter. */
+// Halaman Antrean Hari Ini: panggil, selesai, batalkan
 export function Antrean() {
   const { showToast } = useToast();
   const fetcher = useCallback(() => appointmentService.getAll({ date: todayIso() }), []);
@@ -187,14 +187,14 @@ interface QueueCardProps {
   onCancel: () => void;
 }
 
-/** Kartu antrean. Selesai/Dibatalkan tampil ringkas satu baris tanpa keluhan. */
+// Kartu antrean
 function QueueCard({ appointment: a, busy, onCall, onDone, onCancel }: QueueCardProps) {
   const active = a.status === 'waiting' || a.status === 'called';
   const tone = a.status === 'called' ? ' queue-card--called' : active ? '' : ' queue-card--closed';
   return (
     <div className={`queue-card${tone}`}>
       <QueueNumber value={a.queue_number} />
-      {/* Nama lengkap, tidak dipotong, agar tidak salah panggil. */}
+      {/* nama lengkap supaya tidak salah panggil */}
       <span className="queue-card__name">{a.patient_name}</span>
       <AppointmentStatusBadge status={a.status} />
       {a.complaint && (

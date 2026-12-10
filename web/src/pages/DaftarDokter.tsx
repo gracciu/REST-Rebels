@@ -17,7 +17,7 @@ import { doctorService } from '../services/doctorService';
 import type { Doctor, DoctorInput } from '../types/doctor';
 import { errorMessage, toSubmitResult } from '../utils/apiErrors';
 
-/** Data Dokter (HF-06): CRUD dokter dengan modal dan pencarian. */
+// Halaman Data Dokter
 export function DaftarDokter() {
   const { showToast } = useToast();
   const [search, setSearch] = useState('');
@@ -28,7 +28,7 @@ export function DaftarDokter() {
   const doctors = data ?? [];
   const { page, setPage, pageItems, pageSize, total } = usePagination(doctors);
 
-  // Modal form: undefined = tertutup, null = tambah, Doctor = ubah
+  // undefined = modal tutup, null = tambah, Doctor = ubah
   const [editing, setEditing] = useState<Doctor | null | undefined>(undefined);
   const [modalKey, setModalKey] = useState(0);
   const [toDelete, setToDelete] = useState<Doctor | null>(null);
@@ -40,7 +40,7 @@ export function DaftarDokter() {
   }
 
   async function handleSubmit(values: DoctorInput) {
-    // Kolom email unik di database. Dicek lebih dulu di Web agar galat muncul langsung di field email.
+    // cek email kembar dulu di Web
     const email = values.email.trim();
     if (doctors.some((d) => d.email === email && d.id !== editing?.id)) {
       return { fieldErrors: { email: 'Email sudah digunakan dokter lain' } };

@@ -17,7 +17,7 @@ interface ConfirmDialogProps {
   onCancel: () => void;
 }
 
-/** Dialog konfirmasi sebelum aksi yang tidak bisa dibatalkan (hapus, batalkan janji temu). */
+// Dialog konfirmasi sebelum hapus / batalkan
 export function ConfirmDialog({
   open,
   title,
@@ -49,7 +49,7 @@ export function ConfirmDialog({
         </div>
       </div>
       <div className="confirm__actions">
-        {/* Fokus awal ke Batal (pilihan aman): Enter tidak langsung menjalankan aksi yang tidak bisa dibatalkan. */}
+        {/* fokus awal ke tombol Batal biar aman */}
         <Button variant="secondary" onClick={onCancel} disabled={loading} data-autofocus>
           Batal
         </Button>

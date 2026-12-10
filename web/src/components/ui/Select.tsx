@@ -1,7 +1,7 @@
 import type { SelectHTMLAttributes } from 'react';
 import { ChevronDown } from 'lucide-react';
 
-/** Select bawaan browser dengan gaya input MediCare dan ikon panah. */
+// Select dengan style MediCare
 export function Select({ className = '', children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <div className={`select ${className}`.trim()}>

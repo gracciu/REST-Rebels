@@ -7,7 +7,7 @@ interface ToggleProps {
   disabled?: boolean;
 }
 
-/** Saklar on/off (dipakai untuk status "Dokter aktif"). Keterangan rata kiri di bawah saklar (HF-07). */
+// Tombol on/off
 export function Toggle({ id, checked, onChange, label, description, disabled }: ToggleProps) {
   return (
     <div>

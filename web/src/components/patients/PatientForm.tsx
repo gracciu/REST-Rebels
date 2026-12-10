@@ -15,12 +15,12 @@ import type { SubmitResult } from '../../types/form';
 interface PatientFormProps {
   mode: 'create' | 'edit';
   initialValues: PatientInput;
-  /** Mengirim data ke API. Kembalikan galat bila gagal, atau undefined bila berhasil. */
+  // kirim data ke API, return error kalau gagal
   onSubmit: (values: PatientInput) => Promise<SubmitResult | undefined>;
   onCancel: () => void;
 }
 
-/** Form identitas pasien untuk tambah (HF-03) dan ubah (HF-04). */
+// Form tambah / ubah pasien
 export function PatientForm({ mode, initialValues, onSubmit, onCancel }: PatientFormProps) {
   const [values, setValues] = useState<PatientInput>(initialValues);
   const [errors, setErrors] = useState<FieldErrors<PatientInput>>({});
@@ -29,7 +29,7 @@ export function PatientForm({ mode, initialValues, onSubmit, onCancel }: Patient
 
   function update<K extends keyof PatientInput>(key: K, value: PatientInput[K]) {
     setValues((v) => ({ ...v, [key]: value }));
-    // Hapus pesan galat field saat pengguna memperbaikinya.
+    // hapus pesan error saat input diubah
     if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }));
   }
 

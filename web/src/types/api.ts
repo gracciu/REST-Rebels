@@ -1,4 +1,4 @@
-/** Format respons standar API (mengikuti template server dosen). */
+// Format respons API (sama dengan template dosen)
 export interface ApiSuccess<T> {
   success: true;
   message: string;
@@ -9,18 +9,18 @@ export interface ApiFailure {
   success: false;
   message: string;
   error: string | null;
-  /** Detail galat per field (dikirim API saat validasi gagal / 400). */
+  // error per field (validasi 400)
   errors?: Record<string, string>;
 }
 
-/** Galat yang sudah dinormalisasi oleh lapisan service. */
+// Format error yang dipakai di Web
 export interface ApiError {
-  /** Kode status HTTP; 0 jika server tidak dapat dihubungi. */
+  // kode status HTTP, 0 = server tidak bisa dihubungi
   status: number;
-  /** Pesan utama yang siap ditampilkan ke pengguna (detail galat dari server bila ada). */
+  // pesan yang ditampilkan ke user
   message: string;
-  /** Ringkasan galat dari server (field `message`), mis. "NIK sudah terdaftar". */
+  // judul error dari server
   title?: string;
-  /** Galat per field untuk ditampilkan di bawah input form. */
+  // error per field untuk ditampilkan di bawah input
   fieldErrors: Record<string, string>;
 }

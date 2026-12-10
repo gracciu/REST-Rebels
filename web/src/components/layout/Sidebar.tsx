@@ -4,7 +4,7 @@ import { MedicareLogo } from '../ui/MedicareLogo';
 import { NAV_ITEMS } from './navItems';
 
 interface SidebarProps {
-  /** Drawer terbuka (hanya berlaku di layar ponsel). */
+  // sidebar terbuka atau tidak (khusus HP)
   open: boolean;
   onClose: () => void;
 }

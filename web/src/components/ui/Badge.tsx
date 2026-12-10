@@ -10,7 +10,7 @@ interface BadgeProps {
   dot?: boolean;
 }
 
-/** Badge status berbentuk pil dengan titik warna. */
+// Badge status
 export function Badge({ tone, children, dot = true }: BadgeProps) {
   return (
     <span className={`badge badge--${tone}`}>
@@ -27,7 +27,7 @@ const STATUS_TONE: Record<AppointmentStatus, BadgeTone> = {
   cancelled: 'neutral',
 };
 
-/** Status di luar daftar Web ditampilkan dengan teks asli dari API dan warna netral. */
+// status lain dari API ditampilkan apa adanya
 export function AppointmentStatusBadge({ status }: { status: AppointmentStatus }) {
   const tone = (STATUS_TONE as Record<string, BadgeTone>)[status] ?? 'neutral';
   return <Badge tone={tone}>{statusLabel(status)}</Badge>;

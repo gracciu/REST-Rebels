@@ -3,7 +3,7 @@ import type { DoctorInput } from '../types/doctor';
 import type { PatientInput } from '../types/patient';
 import { isValidIsoDate, todayIso } from './format';
 
-/** Aturan validasi di sisi Web — selaras dengan validasi API agar pesan muncul sebelum request dikirim. */
+// Validasi form di Web (disamakan dengan validasi API)
 export type FieldErrors<T> = Partial<Record<keyof T, string>>;
 
 const PHONE_RE = /^(\+62|0)\d{8,13}$/;
@@ -18,7 +18,7 @@ export function validatePatient(p: PatientInput): FieldErrors<PatientInput> {
   if (!p.birth_date) e.birth_date = 'Tanggal lahir wajib diisi';
   else if (!isValidIsoDate(p.birth_date)) e.birth_date = 'Tanggal lahir tidak valid (format: dd/mm/yyyy)';
   else if (p.birth_date > todayIso()) e.birth_date = 'Tanggal lahir tidak boleh melebihi hari ini';
-  // REST API saat ini mewajibkan nomor HP pasien.
+  // No. HP pasien wajib di API
   if (!p.phone.trim()) e.phone = 'Nomor HP wajib diisi';
   else if (!PHONE_RE.test(p.phone.trim())) e.phone = 'Nomor HP tidak valid (contoh: 081234567890)';
   if (p.address.trim().length > 255) e.address = 'Alamat maksimal 255 karakter';
@@ -44,7 +44,7 @@ export function validateAppointment(a: AppointmentInput, opts: { allowPastDate?:
   if (!a.appointment_date) e.appointment_date = 'Tanggal janji temu wajib diisi';
   else if (!opts.allowPastDate && a.appointment_date < todayIso()) e.appointment_date = 'Tanggal janji temu tidak boleh sebelum hari ini';
   if (!a.appointment_time) e.appointment_time = 'Waktu janji temu wajib diisi';
-  // Kolom complaint wajib (NOT NULL) di database; keluhan kosong ditolak server dengan 500.
+  // keluhan wajib diisi (kalau kosong server error)
   if (!a.complaint.trim()) e.complaint = 'Keluhan pasien wajib diisi';
   else if (a.complaint.trim().length > 500) e.complaint = 'Keluhan maksimal 500 karakter';
   return e;

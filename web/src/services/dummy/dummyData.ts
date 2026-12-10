@@ -1,15 +1,11 @@
-/* =========================================================
- * ⚠️ DATA DUMMY — HANYA UNTUK PREVIEW UI
- * Data di file ini fiktif dan TIDAK berasal dari database.
- * Hanya dipakai bila VITE_USE_DUMMY_DATA=true (lihat .env.example),
- * yaitu selama REST API kelompok belum tersedia.
- * ========================================================= */
+// DATA DUMMY, hanya untuk preview tampilan.
+// Data fiktif, tidak diambil dari database.
 import type { Doctor } from '../../types/doctor';
 import type { Patient } from '../../types/patient';
 import type { AppointmentStatus } from '../../types/appointment';
 import { todayIso } from '../../utils/format';
 
-/** Baris janji temu seperti tersimpan di tabel (tanpa field gabungan). */
+// Data janji temu seperti di tabel database
 export interface AppointmentRecord {
   id: number;
   patient_id: number;
@@ -25,7 +21,7 @@ export interface AppointmentRecord {
 const now = new Date().toISOString();
 const today = todayIso();
 
-/** `specialization` hanya untuk tampilan janji temu di mode dummy; tidak ada di API. */
+// specialization hanya untuk tampilan mode dummy
 export type DummyDoctor = Doctor & { specialization: string };
 
 export const DUMMY_DOCTORS: DummyDoctor[] = [

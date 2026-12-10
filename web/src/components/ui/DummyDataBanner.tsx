@@ -1,6 +1,6 @@
 import { TriangleAlert } from 'lucide-react';
 
-/** Penanda jelas bahwa aplikasi sedang memakai data dummy, bukan data database. */
+// Banner tanda sedang pakai data dummy
 export function DummyDataBanner() {
   return (
     <div className="dummy-banner" role="status">

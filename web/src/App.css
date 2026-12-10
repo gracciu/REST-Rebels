@@ -1,8 +1,4 @@
-/* =========================================================
- * App.css — gaya kerangka aplikasi (shell): sidebar, topbar,
- * area konten, header halaman, dan banner mode data dummy.
- * Diimpor oleh App.tsx. Token warna/ukuran ada di styles/tokens.css.
- * ========================================================= */
+/* Style layout utama: sidebar, topbar, konten */
 .app-shell {
   display: flex;
   min-height: 100vh;
@@ -16,13 +12,13 @@
   flex-direction: column;
 }
 
-/* ---------- Sidebar navy ---------- */
+/* Sidebar */
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
   z-index: 40;
   width: var(--sidebar-width);
-  /* Cincin dekoratif samar di pojok kiri bawah (gambar latar, tidak ikut digulir). */
+  /* hiasan lingkaran di pojok bawah */
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 440'%3E%3Ccircle cx='220' cy='220' r='219' fill='none' stroke='%237dd3fc' stroke-opacity='0.05' stroke-width='1.2'/%3E%3Ccircle cx='220' cy='220' r='171' fill='none' stroke='%237dd3fc' stroke-opacity='0.07' stroke-width='1.2'/%3E%3Ccircle cx='220' cy='220' r='123' fill='none' stroke='%237dd3fc' stroke-opacity='0.09' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat left -190px bottom -150px / 440px 440px, var(--color-sidebar-bg);
   box-shadow: inset -1px 0 0 var(--color-sidebar-divider);
   color: var(--color-sidebar-text);
@@ -30,7 +26,7 @@
   flex-direction: column;
   gap: 4px;
   padding: 20px 14px;
-  /* Layar pendek: isi digulir, bukan terpotong. */
+  /* kalau layar pendek, sidebar bisa di-scroll */
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -47,7 +43,7 @@
   padding: 2px 8px 22px;
 }
 
-/* Logo dalam kotak navy bergradasi (sama di kedua tema). */
+/* Logo */
 .sidebar__logo {
   width: 40px;
   height: 40px;
@@ -118,7 +114,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   color: var(--color-sidebar-text-muted);
-  /* Ruang 12 px di bawah label agar tidak menempel ke sorotan menu aktif. */
+  /* jarak bawah label menu */
   padding: 0 10px 12px;
 }
 
@@ -153,7 +149,7 @@
   color: var(--color-sidebar-text-active);
 }
 
-/* Menu aktif: latar biru muda samar, ikon aksen, garis aksen 3 px di tepi kiri. */
+/* Menu aktif */
 .sidebar__link.is-active {
   background: var(--color-sidebar-active);
   color: var(--color-sidebar-text-active);
@@ -181,7 +177,7 @@
   outline-offset: -2px;
 }
 
-/* Akun di bawah, dipisah garis tipis selebar sidebar. */
+/* Akun di bagian bawah sidebar */
 .sidebar__footer {
   flex-shrink: 0;
   margin: auto -14px -20px;
@@ -241,7 +237,7 @@
   }
 }
 
-/* ---------- Topbar ---------- */
+/* Topbar */
 .topbar {
   position: sticky;
   top: 0;
@@ -277,7 +273,7 @@
   color: var(--color-text-primary);
 }
 
-/* Judul halaman hanya tampil di ponsel (breadcrumb disembunyikan). */
+/* judul halaman khusus HP */
 .topbar__title {
   display: none;
   margin-right: auto;
@@ -339,7 +335,7 @@ a.breadcrumb__link:hover {
   white-space: nowrap;
 }
 
-/* Tombol tema terang/gelap. */
+/* Tombol tema */
 .theme-toggle {
   flex-shrink: 0;
   width: 40px;
@@ -365,7 +361,7 @@ a.breadcrumb__link:hover {
   outline-offset: 2px;
 }
 
-/* ---------- Konten ---------- */
+/* Konten */
 .content {
   flex: 1;
   padding: 36px 56px 56px;
@@ -375,7 +371,7 @@ a.breadcrumb__link:hover {
   min-width: 0;
 }
 
-/* Konten masuk halus saat berpindah halaman. */
+/* animasi saat pindah halaman */
 .content > *:not(.modal-overlay) {
   animation: page-in 0.22s var(--ease-out);
 }
@@ -425,7 +421,7 @@ a.breadcrumb__link:hover {
   padding: 0 18px;
 }
 
-/* ---------- Tablet: sidebar rel 72 px ---------- */
+/* Tablet: sidebar kecil */
 @media (max-width: 1199px) {
   .app-shell__main {
     margin-left: var(--sidebar-width-collapsed);
@@ -474,14 +470,14 @@ a.breadcrumb__link:hover {
 
 }
 
-/* Mode rel: cincin dekoratif disembunyikan. */
+/* hiasan disembunyikan di sidebar kecil */
 @media (min-width: 768px) and (max-width: 1199px) {
   .sidebar {
     background-image: none;
   }
 }
 
-/* ---------- Ponsel: laci menu ---------- */
+/* HP: menu samping */
 @media (max-width: 767px) {
   .app-shell__main {
     margin-left: 0;
@@ -580,7 +576,7 @@ a.breadcrumb__link:hover {
   }
 }
 
-/* ---------- Banner mode data dummy ---------- */
+/* Banner data dummy */
 .dummy-banner {
   display: flex;
   align-items: center;

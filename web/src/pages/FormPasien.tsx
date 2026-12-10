@@ -26,7 +26,7 @@ function toInput(p: Patient): PatientInput {
   };
 }
 
-/** Tambah Pasien (POST) dan Ubah Data Pasien (PUT) — HF-03/HF-04. */
+// Halaman tambah / ubah pasien
 export function FormPasien() {
   const { id } = useParams();
   const isEdit = id !== undefined;
@@ -36,8 +36,7 @@ export function FormPasien() {
 
   async function handleCreate(values: PatientInput) {
     try {
-      // Respons sukses tidak selalu berisi data, jadi pesan memakai isian form.
-      // Halaman daftar mengambil ulang data dari API saat dibuka.
+      // pesan pakai data dari form karena respons API bisa kosong
       await patientService.create(values);
       showToast('success', 'Pasien berhasil ditambahkan', `${values.name.trim()} tersimpan`);
       navigate('/pasien');
@@ -60,7 +59,7 @@ export function FormPasien() {
 
   return (
     <>
-      {/* Keterangan pengisian ada di dalam kartu form, di samping judul bagian. */}
+      {/* keterangan form */}
       <PageHeader title={isEdit ? 'Ubah Data Pasien' : 'Tambah Pasien'} />
       {isEdit ? (
         <EditPatient id={patientId} onSubmit={handleUpdate} onCancel={() => navigate(-1)} />

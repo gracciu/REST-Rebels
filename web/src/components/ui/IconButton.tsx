@@ -3,14 +3,14 @@ import type { LucideIcon } from 'lucide-react';
 
 interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon: LucideIcon;
-  /** Teks aksi untuk tooltip bergaya dan pembaca layar, mis. "Ubah". */
+  // teks untuk tooltip dan screen reader
   label: string;
-  /** Teks tooltip yang lebih ringkas, mis. "Ubah". Bawaan: sama dengan label. */
+  // teks tooltip versi pendek (default sama dengan label)
   tip?: string;
   tone?: 'default' | 'danger' | 'warning' | 'success';
 }
 
-/** Tombol ikon 36×36 (44×44 di layar sentuh) untuk kolom Aksi pada tabel. */
+// Tombol ikon untuk kolom Aksi di tabel
 export function IconButton({ icon: Icon, label, tip, tone = 'default', className = '', ...rest }: IconButtonProps) {
   return (
     <button

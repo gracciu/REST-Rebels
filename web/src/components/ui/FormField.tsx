@@ -5,7 +5,7 @@ interface FormFieldProps {
   id: string;
   label: string;
   required?: boolean;
-  /** Teks kecil di samping label, mis. "Opsional". */
+  // teks kecil di samping label
   labelHint?: string;
   hint?: string;
   error?: string;
@@ -13,7 +13,7 @@ interface FormFieldProps {
   children: ReactNode;
 }
 
-/** Pembungkus input: label (+ tanda * wajib), input, pesan galat, dan petunjuk. */
+// Pembungkus input: label, input, pesan error, dan hint
 export function FormField({ id, label, required, labelHint, hint, error, className = '', children }: FormFieldProps) {
   return (
     <div className={`field${error ? ' field--error' : ''} ${className}`.trim()}>
