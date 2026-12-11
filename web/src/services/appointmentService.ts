@@ -38,7 +38,6 @@ function fromApi(raw: ApiAppointment): Appointment {
     patient_name: raw.patientname ?? '',
     medical_record_no: '',
     doctor_name: raw.doctorname ?? '',
-    doctor_specialization: '',
   };
 }
 

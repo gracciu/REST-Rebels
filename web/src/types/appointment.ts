@@ -17,7 +17,6 @@ export interface Appointment {
   patient_name: string;
   medical_record_no: string;
   doctor_name: string;
-  doctor_specialization: string;
 }
 
 export interface AppointmentInput {

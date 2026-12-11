@@ -48,7 +48,6 @@ export function AppointmentRow({ appointment: a, onEdit, onCancel }: Appointment
       </td>
       <td>
         <span className="cell-main cell-ellipsis">{a.doctor_name}</span>
-        <span className="cell-sub cell-ellipsis">{a.doctor_specialization}</span>
       </td>
       <td>
         {/* keluhan maks 2 baris, lengkapnya di tooltip */}

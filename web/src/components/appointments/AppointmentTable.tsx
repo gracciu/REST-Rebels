@@ -44,10 +44,7 @@ export function AppointmentTable({ appointments, onEdit, onCancel }: Appointment
             <span className="cell-main appointment-card__name">{a.patient_name}</span>
             <AppointmentStatusBadge status={a.status} />
             <div className="appointment-card__meta">
-              <p>
-                {a.doctor_name}
-                {a.doctor_specialization ? ` · ${a.doctor_specialization}` : ''}
-              </p>
+              <p>{a.doctor_name}</p>
               <p>{formatDate(a.appointment_date)}</p>
               <p className="cell-clamp2">{a.complaint || '-'}</p>
             </div>
