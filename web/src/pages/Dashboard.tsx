@@ -134,7 +134,6 @@ export function Dashboard() {
                         </td>
                         <td>
                           <span className="cell-main">{a.doctor_name}</span>
-                          <span className="cell-sub">{a.doctor_specialization}</span>
                         </td>
                         <td>
                           <AppointmentStatusBadge status={a.status} />
@@ -150,9 +149,7 @@ export function Dashboard() {
                   <li key={a.id}>
                     <QueueNumber value={a.queue_number} />
                     <span className="cell-main">{a.patient_name}</span>
-                    <span className="cell-sub">
-                      {a.doctor_name} · {a.doctor_specialization}
-                    </span>
+                    <span className="cell-sub">{a.doctor_name}</span>
                     <AppointmentStatusBadge status={a.status} />
                   </li>
                 ))}

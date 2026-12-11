@@ -17,7 +17,6 @@ import { errorMessage } from '../utils/apiErrors';
 interface DoctorQueue {
   doctorId: number;
   doctorName: string;
-  specialization: string;
   items: Appointment[];
 }
 
@@ -29,7 +28,6 @@ function groupByDoctor(list: Appointment[]): DoctorQueue[] {
       const g = groups.get(a.doctor_id) ?? {
         doctorId: a.doctor_id,
         doctorName: a.doctor_name,
-        specialization: a.doctor_specialization,
         items: [],
       };
       g.items.push(a);
@@ -119,7 +117,6 @@ export function Antrean() {
                 <span className="queue-column__name" title={g.doctorName}>
                   {g.doctorName}
                 </span>
-                {g.specialization && <span className="queue-column__spec">{g.specialization}</span>}
               </div>
               <span className="list-count queue-column__count">{g.items.length} pasien</span>
             </div>

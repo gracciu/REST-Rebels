@@ -1,7 +1,7 @@
 // DATA DUMMY, hanya untuk preview tampilan (VITE_USE_DUMMY_DATA=true).
 // Data disimpan di memori browser, hilang saat refresh, tidak masuk database.
 import { AxiosError, type AxiosAdapter, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios';
-import type { Appointment, AppointmentStatus } from '../../types/appointment';
+import type { AppointmentStatus } from '../../types/appointment';
 import type { Patient } from '../../types/patient';
 import { todayIso } from '../../utils/format';
 import { DUMMY_APPOINTMENTS, DUMMY_DOCTORS, DUMMY_PATIENTS, type AppointmentRecord, type DummyDoctor } from './dummyData';
@@ -64,15 +64,20 @@ function findAppointment(id: number) {
   return a;
 }
 
-function withRelations(a: AppointmentRecord): Appointment {
+// Bentuk data janji temu disamakan dengan respons REST API
+function toApiShape(a: AppointmentRecord) {
   const p = db.patients.find((x) => x.id === a.patient_id);
   const d = db.doctors.find((x) => x.id === a.doctor_id);
   return {
-    ...a,
-    patient_name: p?.name ?? '-',
-    medical_record_no: p?.medical_record_no ?? '-',
-    doctor_name: d?.name ?? '-',
-    doctor_specialization: d?.specialization ?? '-',
+    Queue: a.id,
+    appointment_date: a.appointment_date,
+    appointment_time: a.appointment_time ?? null,
+    status: a.status,
+    patientname: p?.name ?? null,
+    doctorname: d?.name ?? null,
+    complaint: a.complaint,
+    patients_id: a.patient_id,
+    doctors_id: a.doctor_id,
   };
 }
 
@@ -100,7 +105,6 @@ function doctorPayload(body: Body, current?: DummyDoctor) {
   const data = {
     name: str(body.name ?? current?.name),
     email: str(body.email ?? current?.email),
-    specialization: current?.specialization ?? '-',
     phone: body.phone === undefined ? (current?.phone ?? null) : optional(body.phone),
     str_number: str(body.str_number ?? current?.str_number),
   };
@@ -115,9 +119,11 @@ function doctorPayload(body: Body, current?: DummyDoctor) {
 // Janji temu
 function appointmentPayload(body: Body, current?: AppointmentRecord) {
   const data = {
-    patient_id: Number(body.patient_id ?? current?.patient_id),
-    doctor_id: Number(body.doctor_id ?? current?.doctor_id),
+    // API memakai patients_id dan doctors_id
+    patient_id: Number(body.patients_id ?? body.patient_id ?? current?.patient_id),
+    doctor_id: Number(body.doctors_id ?? body.doctor_id ?? current?.doctor_id),
     appointment_date: str(body.appointment_date ?? current?.appointment_date),
+    appointment_time: body.appointment_time === undefined ? (current?.appointment_time ?? null) : optional(body.appointment_time),
     complaint: body.complaint === undefined ? (current?.complaint ?? null) : optional(body.complaint),
   };
   const errors: Record<string, string> = {};
@@ -226,7 +232,7 @@ function handle(method: string, path: string, params: Record<string, unknown>, b
     }
   }
 
-  if (seg[0] === 'Doctor') {
+  if (seg[0] === 'doctors') {
     if (seg[1] === undefined && method === 'get') {
       const list = [...db.doctors].sort((a, b) => a.name.localeCompare(b.name));
       return { status: 200, message: 'Berhasil mengambil data dokter', data: list };
@@ -236,10 +242,8 @@ function handle(method: string, path: string, params: Record<string, unknown>, b
       db.doctors.push(doctor);
       return { status: 201, message: 'Dokter berhasil ditambahkan', data: doctor };
     }
-    if (seg[1] !== undefined) {
-      const name = decodeURIComponent(seg[1]);
-      const doctor = db.doctors.find((d) => d.name === name);
-      if (!doctor) throw new HttpError(404, 'Dokter tidak ditemukan', `Dokter ${name} tidak ditemukan`);
+    if (id !== undefined) {
+      const doctor = findDoctor(id);
       if (method === 'get') return { status: 200, message: 'Berhasil mengambil detail dokter', data: doctor };
       if (method === 'put') {
         Object.assign(doctor, doctorPayload(body, doctor));
@@ -256,7 +260,8 @@ function handle(method: string, path: string, params: Record<string, unknown>, b
   }
 
   if (seg[0] === 'appointments') {
-    if (id === undefined && method === 'get') {
+    // GET /appointments dan GET /appointments/filter
+    if ((id === undefined || seg[1] === 'filter') && method === 'get') {
       const date = q('date');
       const status = q('status');
       const doctorId = q('doctor_id');
@@ -270,7 +275,7 @@ function handle(method: string, path: string, params: Record<string, unknown>, b
           (a, b) =>
             b.appointment_date.localeCompare(a.appointment_date) || a.doctor_id - b.doctor_id || a.queue_number - b.queue_number,
         )
-        .map(withRelations);
+        .map(toApiShape);
       return { status: 200, message: 'Berhasil mengambil data janji temu', data: list };
     }
     if (id === undefined && method === 'post') {
@@ -284,7 +289,7 @@ function handle(method: string, path: string, params: Record<string, unknown>, b
         updated_at: stamp(),
       };
       db.appointments.push(record);
-      return { status: 201, message: 'Janji temu berhasil dibuat', data: withRelations(record) };
+      return { status: 201, message: 'Janji temu berhasil dibuat', data: toApiShape(record) };
     }
     if (id !== undefined) {
       const record = findAppointment(id);
@@ -298,9 +303,9 @@ function handle(method: string, path: string, params: Record<string, unknown>, b
             `Status tidak dapat diubah dari ${STATUS_LABEL[record.status]} ke ${STATUS_LABEL[status]}`,
           );
         Object.assign(record, { status, updated_at: stamp() });
-        return { status: 200, message: `Status janji temu diubah menjadi ${STATUS_LABEL[status]}`, data: withRelations(record) };
+        return { status: 200, message: `Status janji temu diubah menjadi ${STATUS_LABEL[status]}`, data: toApiShape(record) };
       }
-      if (method === 'get') return { status: 200, message: 'Berhasil mengambil detail janji temu', data: withRelations(record) };
+      if (method === 'get') return { status: 200, message: 'Berhasil mengambil detail janji temu', data: toApiShape(record) };
       if (method === 'put') {
         if (record.status !== 'waiting')
           throw new HttpError(
@@ -314,7 +319,7 @@ function handle(method: string, path: string, params: Record<string, unknown>, b
           queue_number: moved ? nextQueueNumber(data.doctor_id, data.appointment_date) : record.queue_number,
           updated_at: stamp(),
         });
-        return { status: 200, message: 'Janji temu berhasil diperbarui', data: withRelations(record) };
+        return { status: 200, message: 'Janji temu berhasil diperbarui', data: toApiShape(record) };
       }
       if (method === 'delete') {
         if (record.status !== 'waiting' && record.status !== 'cancelled')

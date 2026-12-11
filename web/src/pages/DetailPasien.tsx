@@ -157,7 +157,6 @@ export function DetailPasien() {
                         <td className="cell-nowrap">{formatDate(a.appointment_date)}</td>
                         <td>
                           <span className="cell-main">{a.doctor_name}</span>
-                          <span className="cell-sub">{a.doctor_specialization}</span>
                         </td>
                         <td>
                           <QueueNumber value={a.queue_number} />
@@ -182,7 +181,6 @@ export function DetailPasien() {
                       {formatDate(a.appointment_date)} · {a.doctor_name}
                     </span>
                     <AppointmentStatusBadge status={a.status} />
-                    <span className="cell-sub">{a.doctor_specialization}</span>
                     <span className="cell-wrap">{a.complaint || '-'}</span>
                   </li>
                 ))}

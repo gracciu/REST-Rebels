@@ -815,12 +815,6 @@
   white-space: nowrap;
 }
 
-.queue-column__spec {
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--color-text-secondary);
-}
-
 .queue-column__count {
   flex: none;
 }
