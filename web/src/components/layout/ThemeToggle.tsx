@@ -3,26 +3,12 @@ import { Moon, Sun } from 'lucide-react';
 
 type Theme = 'light' | 'dark';
 
-const DARK_QUERY = '(prefers-color-scheme: dark)';
-
-function deviceTheme(): Theme {
-  return window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
-}
-
 // Tombol ganti tema terang / gelap.
-// Awalnya ikut tema perangkat, pilihan tidak disimpan permanen
+// Awalnya selalu terang, pilihan tidak disimpan permanen
+// (hilang saat halaman di-refresh)
 export function ThemeToggle() {
-  const [chosen, setChosen] = useState<Theme | null>(null);
-  const [device, setDevice] = useState<Theme>(deviceTheme);
-  const theme = chosen ?? device;
-
-  // kalau user belum pilih, tema ikut pengaturan perangkat
-  useEffect(() => {
-    const media = window.matchMedia(DARK_QUERY);
-    const onChange = () => setDevice(media.matches ? 'dark' : 'light');
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
-  }, []);
+  // ikut tema yang sedang dipakai, mis. setelah pindah dari halaman login
+  const [theme, setTheme] = useState<Theme>(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -38,7 +24,7 @@ export function ThemeToggle() {
       type="button"
       className="theme-toggle"
       aria-label={label}
-      onClick={() => setChosen(isDark ? 'light' : 'dark')}
+      onClick={() => setTheme(isDark ? 'light' : 'dark')}
     >
       {isDark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
     </button>

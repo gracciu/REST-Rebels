@@ -6,13 +6,16 @@ import '@fontsource-variable/plus-jakarta-sans';
 import './index.css';
 import App from './App.tsx';
 import { ToastProvider } from './context/ToastProvider.tsx';
+import { AuthProvider } from './context/AuthProvider.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <ToastProvider>
-        <App />
-      </ToastProvider>
+      <AuthProvider>
+        <ToastProvider>
+          <App />
+        </ToastProvider>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>,
 );
