@@ -1192,3 +1192,435 @@
     padding: 12px 16px;
   }
 }
+
+/* Login: panel navy di kiri, form di kanan */
+.login {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-bg-page);
+}
+
+.login__brand {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 56px 64px;
+  background: var(--color-navy);
+  color: #c4d0de;
+}
+
+/* tepi kanan melengkung */
+.login__brand::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -1px;
+  width: 37px;
+  z-index: 2;
+  background: var(--color-bg-page);
+  /* setengah elips, ikut tinggi layar */
+  clip-path: ellipse(100% 50% at 100% 50%);
+}
+
+.login__rings {
+  position: absolute;
+  z-index: -1;
+  width: 880px;
+  height: 880px;
+  right: -360px;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+.login__rings circle {
+  fill: none;
+  stroke: #7dd3fc;
+  stroke-width: 1.2;
+}
+
+.login__glow {
+  position: absolute;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  right: -140px;
+  top: 50%;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(125 211 252 / 16%), transparent);
+}
+
+.login__logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.login__logo-tile {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #16365a 0%, #0b1e33 70%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 10%),
+    inset 0 0 0 1px rgb(125 211 252 / 14%),
+    0 1px 2px rgb(11 30 51 / 18%);
+}
+
+.login__logo-tile svg {
+  display: block;
+  width: 60%;
+  height: 60%;
+  filter: drop-shadow(0 0 6px rgb(125 211 252 / 22%));
+}
+
+.login__logo b {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 24px;
+  color: #fff;
+}
+
+/* teks "Clinic" (bukan kotak logo) */
+.login__logo div span {
+  display: block;
+  font-size: 13px;
+  line-height: 16px;
+  color: #8a9bb0;
+}
+
+.login__hero {
+  max-width: 460px;
+}
+
+.login__kick {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.login__hero h2 {
+  margin-top: 14px;
+  font-family: var(--font-heading);
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+
+.login__hero h2 em {
+  font-style: normal;
+  color: #7dd3fc;
+}
+
+.login__hero > p:not(.login__kick) {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 26px;
+  color: #c4d0de;
+}
+
+.login__mods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 440px;
+  margin-top: 36px;
+  padding: 0;
+  list-style: none;
+}
+
+.login__mods li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 5%);
+  box-shadow:
+    inset 0 0 0 1px rgb(125 211 252 / 14%),
+    inset 0 1px 0 rgb(255 255 255 / 6%);
+  color: #e6edf5;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.login__mods li span {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgb(125 211 252 / 12%);
+  color: #7dd3fc;
+}
+
+.login__note {
+  max-width: 420px;
+  font-size: 13px;
+  line-height: 20px;
+  color: #8a9bb0;
+}
+
+.login__side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 56px 40px;
+}
+
+.login__top {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.login__formwrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 24px 0;
+}
+
+.login__form {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  gap: 20px;
+}
+
+.login__form h1 {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+}
+
+.login__lead {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--color-text-secondary);
+}
+
+.login__form .field {
+  min-height: 0;
+}
+
+.login__form .field__label {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.login__form .input {
+  height: 48px;
+  font-size: 15px;
+}
+
+.login__pw {
+  position: relative;
+}
+
+.login__pw .input {
+  padding-right: 52px;
+}
+
+.login__eye {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+/* fokus keyboard dibuat halus: latar tipis + ikon biru */
+.login__eye:focus-visible {
+  outline: none;
+  background: var(--color-primary-50);
+  color: var(--color-primary-600);
+}
+
+.login__submit {
+  height: 48px;
+  margin-top: 4px;
+  font-size: 15px;
+}
+
+.login__msg {
+  display: flex;
+  background: var(--color-error-soft);
+  color: var(--color-error);
+  box-shadow: inset 3px 0 0 var(--color-error);
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.login__msg svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.login__msg p {
+  color: var(--color-text-primary);
+}
+
+.login__msg b {
+  display: block;
+  font-weight: 600;
+}
+
+.login__help {
+  text-align: center;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-text-secondary);
+}
+
+.login__foot {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* Tablet: panel kiri menyempit */
+@media (max-width: 1199px) {
+  .login {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  }
+  .login__brand {
+    padding: 48px 40px;
+  }
+  .login__hero h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .login__mods {
+    grid-template-columns: 1fr;
+    max-width: 260px;
+  }
+  .login__side {
+    padding: 24px 40px 32px;
+  }
+}
+
+/* Tablet tegak dan HP: panel navy di atas, form di bawah */
+@media (max-width: 899px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+  .login__brand {
+    gap: 20px;
+    padding: 32px 40px 64px;
+  }
+  .login__brand::after {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    width: auto;
+    height: 40px;
+    clip-path: ellipse(70% 100% at 50% 100%);
+  }
+  .login__rings {
+    width: 620px;
+    height: 620px;
+    right: -220px;
+    top: 40%;
+  }
+  .login__glow {
+    right: -120px;
+    top: 30%;
+  }
+  .login__hero h2 {
+    margin-top: 10px;
+    font-size: 28px;
+    line-height: 36px;
+  }
+  .login__hero > p:not(.login__kick) {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .login__mods,
+  .login__note {
+    display: none;
+  }
+  .login__side {
+    position: static;
+    margin-top: -8px;
+    padding: 8px 40px 40px;
+  }
+  .login__top {
+    position: absolute;
+    top: 30px;
+    right: 28px;
+    z-index: 3;
+  }
+  .login__top .theme-toggle {
+    color: #c4d0de;
+  }
+  .login__formwrap {
+    padding: 16px 0 8px;
+  }
+}
+
+@media (max-width: 519px) {
+  .login__brand {
+    padding: 24px 20px 52px;
+  }
+  .login__logo-tile {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .login__logo b {
+    font-size: 18px;
+  }
+  .login__hero h2 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  .login__hero > p:not(.login__kick) {
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .login__side {
+    padding: 4px 20px 28px;
+  }
+  .login__top {
+    top: 22px;
+    right: 12px;
+  }
+  .login__form h1 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+  .login__lead {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}
+
+@media (pointer: coarse) {
+  .login__eye {
+    right: 2px;
+  }
+}

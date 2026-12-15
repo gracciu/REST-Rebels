@@ -10,12 +10,21 @@ import { DaftarJanjiTemu } from './pages/DaftarJanjiTemu';
 import { FormJanjiTemu } from './pages/FormJanjiTemu';
 import { Antrean } from './pages/Antrean';
 import { NotFound } from './pages/NotFound';
+import { Login } from './pages/Login';
+import { RequireAuth } from './components/auth/RequireAuth';
 
 // Daftar halaman (route) Web
 function App() {
   return (
     <Routes>
-      <Route element={<AppLayout />}>
+      <Route path="login" element={<Login />} />
+      <Route
+        element={
+          <RequireAuth>
+            <AppLayout />
+          </RequireAuth>
+        }
+      >
         <Route index element={<Dashboard />} />
         <Route path="pasien" element={<DaftarPasien />} />
         <Route path="pasien/baru" element={<FormPasien />} />

@@ -1,7 +1,8 @@
-import { NavLink } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { LogOut, X } from 'lucide-react';
 import { MedicareLogo } from '../ui/MedicareLogo';
 import { NAV_ITEMS } from './navItems';
+import { useAuth } from '../../context/useAuth';
 
 interface SidebarProps {
   // sidebar terbuka atau tidak (khusus HP)
@@ -10,6 +11,14 @@ interface SidebarProps {
 }
 
 export function Sidebar({ open, onClose }: SidebarProps) {
+  const { admin, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate('/login', { replace: true });
+  }
+
   return (
     <>
       <aside className={`sidebar${open ? ' is-open' : ''}`} aria-label="Navigasi utama">
@@ -48,9 +57,12 @@ export function Sidebar({ open, onClose }: SidebarProps) {
             AK
           </div>
           <div className="sidebar__user">
-            <span className="sidebar__user-name">Admin Klinik</span>
-            <span className="sidebar__user-role">Administrator</span>
+            <span className="sidebar__user-name">{admin?.name}</span>
+            <span className="sidebar__user-role">{admin?.role}</span>
           </div>
+          <button type="button" className="sidebar__logout" aria-label="Keluar" title="Keluar" onClick={handleLogout}>
+            <LogOut size={18} aria-hidden />
+          </button>
         </div>
       </aside>
       {open && <div className="sidebar-backdrop" onClick={onClose} aria-hidden />}
