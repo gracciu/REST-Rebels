@@ -1,27 +1,33 @@
-export interface User {
-  nama: string;
-  jenisKelamin: 'Laki-laki' | 'Perempuan';
-  tanggalLahir: string;
-  alamat: string;
-  noTelp: string;
-  password: string;
+// Tipe data mengikuti tabel di API (patients, doctors, appointments)
+
+export type Gender = 'L' | 'P';
+
+export interface Patient {
+  id: number;
+  name: string;
+  phone: string;
+  birth_date: string; // YYYY-MM-DD
+  gender: Gender;
+  address: string;
 }
 
 export interface Doctor {
   id: number;
   name: string;
-  specialty: string;
   days: number[]; // 0 = Minggu ... 6 = Sabtu
-  dayLabel: string;
   hours: string;
-  blockedDates: number[]; // tanggal (November 2026) yang penuh
+  // tanggal cuti dokter (YYYY-MM-DD)
+  leave_dates: string[];
 }
 
+export type AppointmentStatus = 'waiting' | 'called' | 'done' | 'cancelled';
+
 export interface Appointment {
-  doctor: Doctor;
-  dateLabel: string;
-  time: string;
-  queue: string;
+  id: number;
+  doctor_id: number;
+  appointment_date: string; // YYYY-MM-DD
+  appointment_time: string; // HH:MM (sama dengan Web)
   complaint: string;
-  status: 'Dikonfirmasi';
+  queue_number: number;
+  status: AppointmentStatus;
 }
